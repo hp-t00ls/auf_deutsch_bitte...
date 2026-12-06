@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#16121a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Deutsch">
+<title>Auf Deutsch, bitte</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, cosy evening study: calm, few words, one card at a time
+   IDEA a Karteikarte on a dark desk, with the classroom colour code for the four cases
+   PICTURE the drill card itself, large; after each answer the gap lights up in its case colour
+   COLOUR deep plum-black ground, warm paper ink; Nom blue, Akk coral, Dat green, Gen gold
+   TYPE Barlow Semi Condensed (DIN-like German signage) + Barlow
+   LAYOUT phone: tabs, card, keys, stats below. Wide: card column + stats column side by side */
+:root{color-scheme:dark;--bg:#16121a;--sf:#221b27;--sf2:#2c2332;--line:#3d3346;--ink:#f3ece6;--mute:#b9adbb;--nom:#8ab4ff;--akk:#ff8f7d;--dat:#7fd9a5;--gen:#f3c76a;--ok:#7fd9a5;--bad:#ff8f7d}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+button,select,input{font:inherit;color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-left,0px)) 40px max(16px,env(safe-area-inset-right,0px))}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin-bottom:14px}
+h1{font:600 clamp(28px,6vw,40px)/1.05 "Barlow Semi Condensed",Barlow,sans-serif;letter-spacing:-.02em;margin:0}
+h2{font:600 20px/1.2 "Barlow Semi Condensed",Barlow,sans-serif;margin:0 0 10px}
+.sync{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:14px}
+.sync span{max-width:22em}
+.btn{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--sf2);cursor:pointer;font-weight:500}
+.btn:hover{border-color:var(--mute)}
+.btn:focus-visible,select:focus-visible,input:focus-visible,.tab:focus-visible,.key:focus-visible{outline:2px solid var(--nom);outline-offset:2px}
+.btn.main{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+.btn.small{min-height:36px;padding:0 12px;font-size:14px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+@media(min-width:900px){.grid{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:start}.side{position:sticky;top:16px}}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:var(--sf);padding:5px;border-radius:14px;margin-bottom:12px}
+.tab{min-height:44px;border:0;border-radius:10px;background:none;cursor:pointer;color:var(--mute);font-weight:500;line-height:1.15}
+.tab small{display:block;font-size:13px;opacity:.85}
+.tab[aria-selected=true]{background:var(--sf2);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+details.filters{margin-bottom:12px}
+details.filters summary{cursor:pointer;color:var(--mute);font-size:14px;padding:6px 2px;list-style:none}
+details.filters summary::-webkit-details-marker{display:none}
+details.filters summary::before{content:"▸ ";}
+details.filters[open] summary::before{content:"▾ ";}
+.frow{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:8px;margin-top:6px}
+.frow label{display:grid;gap:3px;font-size:13px;color:var(--mute)}
+select{min-height:44px;font-size:16px;border-radius:10px;border:1px solid var(--line);background:var(--sf);padding:0 10px;width:100%}
+.check{display:flex!important;align-items:center;gap:8px;grid-template-columns:none!important;font-size:14px!important;color:var(--ink)!important;min-height:44px}
+.check input{width:20px;height:20px;accent-color:var(--nom)}
+.card{background:var(--sf);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,4vw,28px);position:relative;box-shadow:0 1px 0 #ffffff0d inset}
+.card::before{content:"";position:absolute;left:clamp(18px,4vw,28px);right:clamp(18px,4vw,28px);top:58px;border-top:1px solid #ff8f7d33}
+.tag{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:14px;color:var(--mute);min-height:26px;margin-bottom:26px}
+.tag b{font-weight:600;color:var(--ink)}
+.count{margin-left:auto;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sent{font:500 clamp(21px,4.6vw,27px)/1.45 Barlow,sans-serif;margin:0 0 8px;overflow-wrap:break-word}
+.big{font:600 clamp(32px,8vw,46px)/1.1 "Barlow Semi Condensed",sans-serif;letter-spacing:-.01em;margin:4px 0 6px}
+.gap{display:inline-block;min-width:4.2em;border-bottom:3px solid var(--mute);padding:0 4px;text-align:center;line-height:1.2}
+.gap i{font-style:normal;font-size:.62em;color:var(--mute);font-weight:500}
+.gap.filled{border-color:currentColor;font-weight:600}
+.en{color:var(--mute);margin:0 0 4px;font-size:16px}
+.hint{display:inline-flex;flex-wrap:wrap;gap:6px;margin:8px 0 0;font-size:14px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:2px 10px;white-space:nowrap}
+form.ans{display:flex;gap:8px;margin-top:22px}
+form.ans input{flex:1;min-height:52px;font-size:20px;border-radius:12px;border:1px solid var(--line);background:var(--bg);padding:0 14px}
+form.ans input[readonly]{opacity:.75}
+.keys{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.key{min-width:48px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--sf2);cursor:pointer;font-size:18px}
+.keys .btn{margin-left:auto}
+.fb{margin-top:18px;padding-top:16px;border-top:1px dashed var(--line);display:none}
+.fb.on{display:block;animation:rise .25s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}}
+@media(prefers-reduced-motion:reduce){.fb.on{animation:none}}
+.verdict{font:600 22px/1.2 "Barlow Semi Condensed",sans-serif;margin:0 0 6px}
+.verdict.ok{color:var(--ok)}.verdict.bad{color:var(--bad)}
+.fb p{margin:4px 0}
+.fb .why{color:var(--mute)}
+.fb .why b{color:var(--ink);font-weight:500}
+.note{color:var(--gen)}
+.sess{display:flex;justify-content:space-between;gap:12px;color:var(--mute);font-size:14px;margin:10px 4px 0;font-variant-numeric:tabular-nums}
+.empty{color:var(--mute);padding:20px 0}
+.panel{background:var(--sf);border:1px solid var(--line);border-radius:20px;padding:18px}
+.panel+.panel{margin-top:16px}
+.sub{color:var(--mute);font-size:14px;margin:-4px 0 12px}
+table.heat{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:4px;font-size:14px;font-variant-numeric:tabular-nums}
+.heat th{font-weight:500;color:var(--mute);text-align:left;padding:2px 4px}
+.heat td{text-align:center;border-radius:8px;height:40px;padding:0 2px;color:var(--ink)}
+.heat td.na{color:#6d6272;background:var(--bg)}
+.heat th.c{white-space:nowrap}
+.heat tr>th:first-child{width:4.4em}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+.bars{display:grid;gap:7px;font-size:14px}
+.bar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 4.2em;gap:8px;align-items:center}
+.bar span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar .t{height:10px;border-radius:5px;background:var(--bg);overflow:hidden}
+.bar .t i{display:block;height:100%;border-radius:5px}
+.bar span:last-child{text-align:right;color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
+ul.slips{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:15px}
+ul.slips li{border-left:3px solid var(--line);padding-left:10px}
+ul.slips small{display:block;color:var(--mute);font-size:13px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.err{color:var(--gen);font-size:14px;margin-top:8px}
+.err ul{margin:4px 0 0;padding-left:18px}
+footer{color:var(--mute);font-size:13px;margin-top:24px;line-height:1.6}
+footer code{overflow-wrap:anywhere}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Auf Deutsch, bitte</h1>
+  <div class="sync"><span id="corpusInfo">Lade Korpus…</span><button class="btn small" id="syncBtn" type="button">Sync</button></div>
+</header>
+<div id="syncMsg" class="err" role="status"></div>
+
+<div class="grid">
+<main>
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" data-mode="gaps" aria-selected="true">Lücken<small>B1–C1</small></button>
+    <button class="tab" role="tab" data-mode="sent" aria-selected="false">Fälle<small>Artikel + Nomen</small></button>
+    <button class="tab" role="tab" data-mode="plural" aria-selected="false">Plural<small>Muster</small></button>
+  </div>
+  <details class="filters" id="filters"><summary id="filterSum">Filter: alles</summary><div class="frow" id="frow"></div></details>
+
+  <section class="card" aria-live="polite">
+    <div class="tag" id="tag"></div>
+    <div id="prompt"></div>
+    <form class="ans" id="ansForm" autocomplete="off">
+      <label class="vh" for="ans">Deine Antwort</label>
+      <input id="ans" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="Antwort…">
+      <button class="btn main" id="goBtn" type="submit">Prüfen</button>
+    </form>
+    <div class="keys" id="keys">
+      <button class="key" type="button" data-k="ä">ä</button><button class="key" type="button" data-k="ö">ö</button><button class="key" type="button" data-k="ü">ü</button><button class="key" type="button" data-k="ß">ß</button>
+      <button class="btn small" id="skipBtn" type="button">Weiß nicht</button>
+    </div>
+    <div class="fb" id="fb"></div>
+  </section>
+  <div class="sess"><span id="sessScore">Heute: 0 / 0</span><span id="sessStreak"></span></div>
+</main>
+
+<aside class="side">
+  <section class="panel">
+    <h2 id="heatTitle">Schwachstellen</h2>
+    <p class="sub" id="heatSub">Trefferquote nach Fall und Genus, aus allen bisherigen Antworten.</p>
+    <div id="heat"></div>
+  </section>
+  <section class="panel">
+    <h2 id="barsTitle">Nach Wortart</h2>
+    <div class="bars" id="bars"></div>
+  </section>
+  <section class="panel">
+    <h2>Zum Wiederholen</h2>
+    <ul class="slips" id="slips"></ul>
+    <div class="row"><button class="btn small" id="slipsBtn" type="button">Nur diese üben</button><button class="btn small" id="resetBtn" type="button">Fortschritt löschen…</button></div>
+    <div id="resetAsk" class="err" hidden>Alle Statistiken auf diesem Gerät löschen? <button class="btn small" id="resetYes" type="button">Ja, löschen</button> <button class="btn small" id="resetNo" type="button">Abbrechen</button></div>
+  </section>
+  <section class="panel">
+    <h2>Eigene Dateien laden</h2>
+    <p class="sub">Falls Sync hier blockiert ist: die TSV-Dateien aus dem Repo auswählen (eine oder alle drei).</p>
+    <input type="file" id="fileIn" accept=".tsv,.txt,text/tab-separated-values,text/plain" multiple>
+  </section>
+</aside>
+</div>
+<footer>Korpus aus <code>github.com/hp-t00ls/auf_deutsch_bitte...</code> (Branch <code>main</code>). Fortschritt bleibt nur auf diesem Gerät. Enter = prüfen / weiter. <code>ae oe ue ss</code> werden auch akzeptiert.</footer>
+</div>
+
+<script type="text/plain" id="tsv-b1c1">level	topic	german	english
+B1	Arbeit	Ich habe {meinem|mein|Possessiv|Dat|m|Dativobjekt: wem schicke ich etwas?} Chef gestern {eine|ein|Artikel|Akk|f|Akkusativobjekt: was schicke ich?} E-Mail geschickt, aber er hat noch nicht geantwortet.	Yesterday I sent my boss an email, but he hasn't replied yet.
+B1	Wohnen	Seit {einem|ein|Artikel|Dat|m|seit + Dativ} Monat wohne ich in {einer|ein|Artikel|Dat|f|in + Dativ (wo?)} {kleinen|klein|Adjektiv|Dat|f|Adjektiv nach Artikel im Dativ: -en} Wohnung in der Altstadt.	For a month I've been living in a small flat in the old town.
+B1	Wohnen	Kannst du {mir|ich|Pronomen|Dat|-|helfen + Dativ} beim Umzug helfen? {Der|der|Artikel|Nom|m|Subjekt: wer kommt?} Umzugswagen kommt am Samstag.	Can you help me with the move? The removal van is coming on Saturday.
+B1	Gesundheit	Wenn {der|der|Artikel|Nom|m|Subjekt im Nebensatz} Husten nicht besser wird, solltest du zu {einem|ein|Artikel|Dat|m|zu + Dativ} Arzt gehen.	If the cough doesn't get better, you should go to a doctor.
+B1	Reisen	Wir haben {unseren|unser|Possessiv|Akk|m|Akkusativobjekt: was haben wir verbracht?} Urlaub an {der|der|Artikel|Dat|f|an + Dativ (wo?)} Ostsee verbracht.	We spent our holiday on the Baltic coast.
+B1	Freizeit	Am Wochenende treffe ich mich mit {meinen|mein|Possessiv|Dat|pl|mit + Dativ} Freunden in {einem|ein|Artikel|Dat|n|in + Dativ (wo?)} Café.	At the weekend I meet my friends in a café.
+B1	Bildung	{Die|der|Artikel|Nom|f|Subjekt: wer hat erklärt?} Lehrerin hat {den|der|Artikel|Dat|pl|Dativobjekt: wem hat sie erklärt?} Schülern {die|der|Artikel|Akk|f|Akkusativobjekt: was hat sie erklärt?} Aufgabe zweimal erklärt.	The teacher explained the task to the pupils twice.
+B1	Einkaufen	Ich suche {ein|ein|Artikel|Akk|n|Akkusativobjekt: was suche ich?} Geschenk für {meine|mein|Possessiv|Akk|f|für + Akkusativ} Schwester.	I'm looking for a present for my sister.
+B1	Wohnen	Stell {die|der|Artikel|Akk|pl|Akkusativobjekt: was stelle ich?} Kisten bitte in {den|der|Artikel|Akk|m|in + Akkusativ (wohin?)} Keller.	Please put the boxes in the basement.
+B1	Arbeit	{Mein|mein|Possessiv|Nom|m|Subjekt: wer ist krank?} Kollege ist heute krank, deshalb übernehme ich {seine|sein|Possessiv|Akk|pl|Akkusativobjekt: was übernehme ich?} Termine.	My colleague is ill today, so I'm taking over his appointments.
+B1	Freizeit	Gefällt {dir|du|Pronomen|Dat|-|gefallen + Dativ: wem gefällt es?} {der|der|Artikel|Nom|m|Subjekt: was gefällt dir?} Film?	Do you like the film?
+B1	Alltag	Ich habe {meinen|mein|Possessiv|Akk|m|Akkusativobjekt: was habe ich vergessen?} Schlüssel im Büro vergessen und warte jetzt auf {meinen|mein|Possessiv|Akk|m|warten auf + Akkusativ} Mitbewohner.	I left my key at the office and now I'm waiting for my flatmate.
+B1	Reisen	Wegen {des|der|Artikel|Gen|m|wegen + Genitiv} {starken|stark|Adjektiv|Gen|m|Adjektiv nach bestimmtem Artikel: -en} Regens ist {unser|unser|Possessiv|Nom|m|Subjekt: was ist ausgefallen?} Flug ausgefallen.	Because of the heavy rain, our flight was cancelled.
+B1	Gesundheit	Der Arzt hat {mir|ich|Pronomen|Dat|-|empfehlen: wem? → Dativ} empfohlen, mehr Wasser zu trinken.	The doctor recommended that I drink more water.
+B1	Alltag	Ich habe {den|der|Artikel|Akk|m|Akkusativobjekt: wen habe ich gefragt?} {Nachbarn|Nachbar|n-Deklination|Akk|m|n-Deklination: der Nachbar → den Nachbarn} gefragt, ob er {unsere|unser|Possessiv|Akk|pl|Akkusativobjekt: was soll er gießen?} Pflanzen gießen kann.	I asked the neighbour whether he could water our plants.
+B1	Alltag	Ich rufe {dich|du|Pronomen|Akk|-|anrufen + Akkusativ: wen rufe ich an?} morgen an und erzähle {dir|du|Pronomen|Dat|-|erzählen: wem? → Dativ} alles.	I'll call you tomorrow and tell you everything.
+B2	Arbeit	Trotz {der|der|Artikel|Gen|pl|trotz + Genitiv} {guten|gut|Adjektiv|Gen|pl|Adjektiv nach bestimmtem Artikel: -en} Zahlen will {die|der|Artikel|Nom|f|Subjekt: wer will Stellen abbauen?} Firma Stellen abbauen.	Despite the good figures, the company wants to cut jobs.
+B2	Umwelt	Viele Menschen verzichten auf {das|der|Artikel|Akk|n|verzichten auf + Akkusativ} Auto, um {das|der|Artikel|Akk|n|Akkusativobjekt: was wollen sie schützen?} Klima zu schützen.	Many people do without a car in order to protect the climate.
+B2	Bildung	{Der|der|Artikel|Nom|m|Subjekt: was bereitet vor?} Kurs, {den|der|Relativpronomen|Akk|m|Relativpronomen: ich besuche den Kurs → Akkusativ} ich besuche, bereitet auf {die|der|Artikel|Akk|f|vorbereiten auf + Akkusativ} Prüfung vor.	The course I'm taking prepares you for the exam.
+B2	Wohnen	{Die|der|Artikel|Nom|f|Subjekt: was ist zu teuer?} Wohnung, in {der|der|Relativpronomen|Dat|f|Relativpronomen: in + Dativ (wir wohnen in der Wohnung)} wir wohnen, ist leider viel zu teuer.	Unfortunately the flat we live in is far too expensive.
+B2	Medien	Sie interessiert sich vor allem für {den|der|Artikel|Akk|m|sich interessieren für + Akkusativ} Einfluss {sozialer|sozial|Adjektiv|Gen|pl|Genitivattribut ohne Artikel, Plural: -er} Medien auf Jugendliche.	She is particularly interested in the influence of social media on young people.
+B2	Arbeit	Ich bewerbe {mich|sich|Reflexiv|Akk|-|sich bewerben: Reflexivpronomen im Akkusativ} um {eine|ein|Artikel|Akk|f|sich bewerben um + Akkusativ} Stelle als Projektleiterin.	I'm applying for a position as project manager.
+B2	Gesellschaft	Während {der|der|Artikel|Gen|f|während + Genitiv} Pandemie haben viele Menschen {ihre|ihr|Possessiv|Akk|pl|Akkusativobjekt: was haben sie geändert?} Gewohnheiten geändert.	During the pandemic many people changed their habits.
+B2	Gesundheit	Man sollte {sich|sich|Reflexiv|Dat|-|sich (Dat.) etwas gönnen: Dativ, weil 'eine Pause' schon das Akkusativobjekt ist} regelmäßig {eine|ein|Artikel|Akk|f|Akkusativobjekt: was gönnt man sich?} Pause gönnen.	You should allow yourself a break regularly.
+B2	Arbeit	Kannst du {dem|der|Artikel|Dat|m|Bescheid geben + Dativ: wem?} {neuen|neu|Adjektiv|Dat|m|Adjektiv nach Artikel im Dativ: -en} {Kollegen|Kollege|n-Deklination|Dat|m|n-Deklination: der Kollege → dem Kollegen} Bescheid geben?	Can you let the new colleague know?
+B2	Umwelt	Aufgrund {des|der|Artikel|Gen|m|aufgrund + Genitiv} Klimawandels nehmen extreme Wetterereignisse zu.	Due to climate change, extreme weather events are increasing.
+B2	Bildung	Ich erinnere {mich|sich|Reflexiv|Akk|-|sich erinnern: Reflexivpronomen im Akkusativ} gern an {meine|mein|Possessiv|Akk|f|sich erinnern an + Akkusativ} Zeit in {der|der|Artikel|Dat|f|in + Dativ (wo?)} Grundschule.	I like to think back on my time at primary school.
+B2	Gesellschaft	Die Stadt hat {den|der|Artikel|Dat|pl|Dativobjekt: wem hat sie etwas versprochen?} Bewohnern {eine|ein|Artikel|Akk|f|Akkusativobjekt: was hat sie versprochen?} {schnelle|schnell|Adjektiv|Akk|f|Adjektiv nach unbestimmtem Artikel, Akkusativ feminin: -e} Lösung versprochen.	The city promised the residents a quick solution.
+B2	Reisen	Wir sind {den|der|Artikel|Akk|m|entlang (nachgestellt) + Akkusativ} Fluss entlang bis zu {einer|ein|Artikel|Dat|f|bis zu + Dativ} {alten|alt|Adjektiv|Dat|f|Adjektiv nach Artikel im Dativ: -en} Brücke gewandert.	We hiked along the river as far as an old bridge.
+B2	Medien	{Dieser|dieser|Demonstrativ|Nom|m|Subjekt: was richtet sich an Leser?} Artikel richtet sich an Leser, {deren|der|Relativpronomen|Gen|pl|Relativpronomen im Genitiv Plural: deren (die Muttersprache der Leser)} Muttersprache nicht Deutsch ist.	This article is aimed at readers whose native language isn't German.
+B2	Arbeit	Bei {einem|ein|Artikel|Dat|n|bei + Dativ} Vorstellungsgespräch sollte man {seine|sein|Possessiv|Akk|pl|Akkusativobjekt: was sollte man kennen?} Stärken kennen.	In a job interview you should know your strengths.
+B2	Wohnen	{Der|der|Artikel|Nom|m|Subjekt: wer hat informiert?} Vermieter hat {uns|wir|Pronomen|Akk|-|informieren + Akkusativ: wen?} über {die|der|Artikel|Akk|f|informieren über + Akkusativ} Mieterhöhung informiert.	The landlord informed us about the rent increase.
+B2	Gesundheit	Nach {einer|ein|Artikel|Dat|f|nach + Dativ} {langen|lang|Adjektiv|Dat|f|Adjektiv nach Artikel im Dativ: -en} Krankheit kehrt sie nächste Woche an {ihren|ihr|Possessiv|Akk|m|an + Akkusativ (wohin?)} Arbeitsplatz zurück.	After a long illness she's going back to work next week.
+B2	Gesellschaft	Die Polizei hat {dem|der|Artikel|Dat|m|glauben + Dativ: wem?} {Zeugen|Zeuge|n-Deklination|Dat|m|n-Deklination: der Zeuge → dem Zeugen} nicht geglaubt.	The police didn't believe the witness.
+B2	Gesellschaft	Die Bedeutung {des|der|Artikel|Gen|m|Genitivattribut: die Bedeutung wessen?} {Namens|Name|n-Deklination|Gen|m|n-Deklination mit -ns: der Name → des Namens} ist bis heute unklar.	The meaning of the name is still unclear today.
+B2	Alltag	Das neue Handy? Ich habe {es|es|Pronomen|Akk|n|Akkusativobjekt, ersetzt 'das Handy'} {meinem|mein|Possessiv|Dat|m|Dativobjekt: wem habe ich es geschenkt?} Bruder geschenkt.	The new phone? I gave it to my brother.
+B2	Arbeit	Das ist {der|der|Artikel|Nom|m|Prädikativ nach sein → Nominativ} Kollege, mit {dem|der|Relativpronomen|Dat|m|Relativpronomen: mit + Dativ (mit dem Kollegen)} ich {das|der|Artikel|Akk|n|Akkusativobjekt: was leite ich?} Projekt leite.	That's the colleague I'm running the project with.
+C1	Wissenschaft	Angesichts {der|der|Artikel|Gen|pl|angesichts + Genitiv} {steigenden|steigend|Adjektiv|Gen|pl|Adjektiv nach bestimmtem Artikel: -en} Energiepreise fordern Experten {ein|ein|Artikel|Akk|n|Akkusativobjekt: was fordern sie?} Umdenken in {der|der|Artikel|Dat|f|in + Dativ (wo?)} Politik.	In view of rising energy prices, experts are calling for a rethink in politics.
+C1	Gesellschaft	{Die|der|Artikel|Nom|f|Subjekt: was ist umstritten?} Frage, inwiefern {der|der|Artikel|Nom|m|Subjekt im Nebensatz} Staat in {den|der|Artikel|Akk|m|eingreifen in + Akkusativ} Markt eingreifen sollte, ist umstritten.	The question of how far the state should intervene in the market is controversial.
+C1	Arbeit	Infolge {der|der|Artikel|Gen|f|infolge + Genitiv} Digitalisierung haben sich {die|der|Artikel|Nom|pl|Subjekt: was hat sich verändert?} Anforderungen an Arbeitnehmer grundlegend verändert.	As a result of digitalisation, the demands on employees have changed fundamentally.
+C1	Bildung	Studierende, {denen|der|Relativpronomen|Dat|pl|Relativpronomen: fehlen + Dativ (den Studierenden fehlt die Zeit)} {die|der|Artikel|Nom|f|Subjekt von fehlen: was fehlt?} Zeit für Nebenjobs fehlt, sind auf BAföG angewiesen.	Students who don't have time for side jobs depend on BAföG (state student funding).
+C1	Umwelt	Der Bericht weist auf {die|der|Artikel|Akk|pl|hinweisen auf + Akkusativ} Folgen {des|der|Artikel|Gen|m|Genitivattribut: die Folgen wessen?} {ungebremsten|ungebremst|Adjektiv|Gen|m|Adjektiv nach bestimmtem Artikel: -en} Ressourcenverbrauchs hin.	The report points to the consequences of unchecked resource consumption.
+C1	Medien	Man muss sich {der|der|Artikel|Gen|f|sich bewusst sein + Genitiv} Verantwortung bewusst sein, {die|der|Relativpronomen|Akk|f|Relativpronomen: man trägt die Verantwortung → Akkusativ} man als Journalist trägt.	You have to be aware of the responsibility you bear as a journalist.
+C1	Gesellschaft	Ungeachtet {des|der|Artikel|Gen|m|ungeachtet + Genitiv} Widerstands {der|der|Artikel|Gen|pl|Genitivattribut: wessen Widerstand?} Anwohner wurde das Projekt genehmigt.	Despite the residents' opposition, the project was approved.
+C1	Wissenschaft	Die Ergebnisse {der|der|Artikel|Gen|f|Genitivattribut: die Ergebnisse wessen?} Studie lassen {sich|sich|Reflexiv|Akk|-|sich lassen + Infinitiv: Reflexivpronomen im Akkusativ} nicht ohne Weiteres auf {andere|ander|Adjektiv|Akk|pl|Adjektiv ohne Artikel, Akkusativ Plural: -e} Länder übertragen.	The results of the study can't simply be transferred to other countries.
+C1	Arbeit	Im Rahmen {des|der|Artikel|Gen|n|im Rahmen + Genitiv} Projekts arbeiten wir eng mit {einer|ein|Artikel|Dat|f|mit + Dativ} {lokalen|lokal|Adjektiv|Dat|f|Adjektiv nach Artikel im Dativ: -en} Hochschule zusammen.	As part of the project, we're working closely with a local university.
+C1	Gesellschaft	Es mangelt {den|der|Artikel|Dat|pl|es mangelt + Dativ: wem mangelt es?} Pflegeheimen an {qualifiziertem|qualifiziert|Adjektiv|Dat|n|Adjektiv ohne Artikel, Dativ neutral: -em} Personal.	Care homes are short of qualified staff.
+C1	Bildung	Er hat {dem|der|Artikel|Dat|m|Dativobjekt: wem hat er sie vorgelegt?} Professor {seine|sein|Possessiv|Akk|f|Akkusativobjekt: was hat er vorgelegt?} {überarbeitete|überarbeitet|Adjektiv|Akk|f|Adjektiv nach Possessivartikel, Akkusativ feminin: -e} Hausarbeit fristgerecht vorgelegt.	He submitted his revised term paper to the professor on time.
+C1	Umwelt	Innerhalb {des|der|Artikel|Gen|n|innerhalb + Genitiv} {nächsten|nächst|Adjektiv|Gen|n|Adjektiv nach bestimmtem Artikel: -en} Jahrzehnts muss {der|der|Artikel|Nom|m|Subjekt im Passiv: was muss halbiert werden?} CO₂-Ausstoß halbiert werden.	Within the next decade, CO₂ emissions have to be halved.
+C1	Gesellschaft	Sie setzt {sich|sich|Reflexiv|Akk|-|sich einsetzen für: Reflexivpronomen im Akkusativ} seit Jahren für {die|der|Artikel|Akk|pl|sich einsetzen für + Akkusativ} Rechte {geflüchteter|geflüchtet|Adjektiv|Gen|pl|Genitivattribut ohne Artikel, Plural: -er} Menschen ein.	She has been campaigning for the rights of refugees for years.
+C1	Arbeit	{Dem|der|Artikel|Dat|m|widersprechen + Dativ: wem hat niemand widersprochen?} Vorschlag {des|der|Artikel|Gen|m|Genitivattribut: wessen Vorschlag?} Vorstands hat niemand widersprochen.	Nobody objected to the board's proposal.
+C1	Wirtschaft	Die Firma, {deren|der|Relativpronomen|Gen|f|Relativpronomen im Genitiv feminin: deren (der Gründer der Firma)} Gründer aus Bonn stammt, expandiert nach Asien.	The company, whose founder is from Bonn, is expanding into Asia.
+</script>
+<script type="text/plain" id="tsv-sent">id	case	trigger	trigger_type	german	answer	noun	number	article	english
+N01	Nominativ	Subjekt	Subjekt	___ beginnt um neun Uhr.	die Vorlesung	die Vorlesung	sg	bestimmt	The lecture starts at nine o'clock.
+N02	Nominativ	Subjekt	Subjekt	___ wohnt direkt neben der Mensa.	ein Student	der Student	sg	unbestimmt	A student lives right next to the cafeteria.
+N03	Nominativ	Subjekt	Subjekt (nach dem Verb)	Heute Morgen hat ___ angerufen.	der Vermieter	der Vermieter	sg	bestimmt	The landlord called this morning.
+N04	Nominativ	Subjekt	Subjekt (nach dem Verb)	Gestern ist ___ aus dem Regal gefallen.	ein Buch	das Buch	sg	unbestimmt	Yesterday a book fell off the shelf.
+N05	Nominativ	Subjekt	Subjekt	___ schmeckt mir gar nicht.	der Kaffee	der Kaffee	sg	bestimmt	I don't like the coffee at all.
+N06	Nominativ	Subjekt	Subjekt (nach dem Verb)	Morgen findet ___ im Hörsaal statt.	die Prüfung	die Prüfung	sg	bestimmt	The exam takes place in the lecture hall tomorrow.
+N07	Nominativ	Subjekt	Subjekt	___ warten vor dem Eingang.	die Studenten	die Studenten	pl	bestimmt	The students are waiting in front of the entrance.
+N08	Nominativ	Subjekt	Subjekt (nach dem Verb)	In der Küche steht ___.	ein Tisch	der Tisch	sg	unbestimmt	There is a table in the kitchen.
+N09	Nominativ	sein	Prädikativ (sein)	Das ist ___, keine Lösung.	ein Problem	das Problem	sg	unbestimmt	That's a problem, not a solution.
+N10	Nominativ	sein	Prädikativ (sein)	Herr Becker ist ___ meiner Mutter.	der Kollege	der Kollege	sg	bestimmt	Mr Becker is my mother's colleague.
+N11	Nominativ	sein	Prädikativ (sein)	Das war ___ des Jahres!	die Überraschung	die Überraschung	sg	bestimmt	That was the surprise of the year!
+N12	Nominativ	werden	Prädikativ (werden)	Aus der Idee wurde schnell ___.	ein Projekt	das Projekt	sg	unbestimmt	The idea quickly turned into a project.
+N13	Nominativ	bleiben	Prädikativ (bleiben)	Das bleibt für mich ___.	ein Rätsel	das Rätsel	sg	unbestimmt	That remains a mystery to me.
+N14	Nominativ	Subjekt	Subjekt (Frage)	Wie heißt ___ von diesem Restaurant?	der Besitzer	der Besitzer	sg	bestimmt	What's the name of the owner of this restaurant?
+N15	Nominativ	Subjekt	Subjekt (Frage)	Wo ist ___? Ich finde ihn nicht.	der Schlüssel	der Schlüssel	sg	bestimmt	Where is the key? I can't find it.
+N16	Nominativ	Subjekt	Subjekt	___ sind dieses Jahr sehr hoch.	die Mieten	die Mieten	pl	bestimmt	Rents are very high this year.
+N17	Nominativ	Subjekt	Subjekt (nach dem Verb)	In diesem Haus wohnen ___.	keine Kinder	die Kinder	pl	kein	No children live in this house.
+N18	Nominativ	Subjekt	Subjekt (nach dem Verb)	Um 18 Uhr ist ___ in Köln gelandet.	das Flugzeug	das Flugzeug	sg	bestimmt	The plane landed in Cologne at 6 p.m.
+N19	Nominativ	Subjekt	Subjekt (Nebensatz)	Ich weiß nicht, ob ___ heute noch kommt.	der Techniker	der Techniker	sg	bestimmt	I don't know whether the technician is still coming today.
+N20	Nominativ	Subjekt	Subjekt (Nebensatz)	Weißt du, wann ___ beginnt?	das Semester	das Semester	sg	bestimmt	Do you know when the semester starts?
+N21	Nominativ	sein	Prädikativ (sein)	Bonn war früher ___ der Bundesrepublik.	die Hauptstadt	die Hauptstadt	sg	bestimmt	Bonn used to be the capital of the Federal Republic.
+N22	Nominativ	Subjekt	Subjekt	___ hat mir den Weg gezeigt.	ein Junge	der Junge	sg	unbestimmt	A boy showed me the way.
+N23	Nominativ	Subjekt	Subjekt (nach dem Verb)	Plötzlich klingelte ___.	das Telefon	das Telefon	sg	bestimmt	Suddenly the phone rang.
+N24	Nominativ	werden	Prädikativ (werden)	Das wird ___ für uns alle.	eine Herausforderung	die Herausforderung	sg	unbestimmt	That will be a challenge for all of us.
+N25	Nominativ	gefallen	Subjekt (Falle: mir = Dativ!)	Mir gefällt ___ sehr.	die Wohnung	die Wohnung	sg	bestimmt	I really like the apartment.
+N26	Nominativ	fehlen	Subjekt (Falle: mir = Dativ!)	Mir fehlt ___ zum Lernen.	die Motivation	die Motivation	sg	bestimmt	I lack the motivation to study.
+N27	Nominativ	wehtun	Subjekt (Falle: dem Kind = Dativ!)	Dem Kind tut ___ weh.	der Bauch	der Bauch	sg	bestimmt	The child's stomach hurts.
+N28	Nominativ	sein	Prädikativ (sein)	Wer ist ___ da hinten?	der Mann	der Mann	sg	bestimmt	Who is the man over there?
+N29	Nominativ	sein	Prädikativ (sein)	Das ist genau ___, die ich gesucht habe.	die Antwort	die Antwort	sg	bestimmt	That's exactly the answer I was looking for.
+N30	Nominativ	Subjekt	Subjekt (nach dem Verb)	Zum Glück sind ___ aufgetreten.	keine Probleme	die Probleme	pl	kein	Fortunately, no problems came up.
+N31	Nominativ	Subjekt	Subjekt (nach dem Verb)	Bei uns im Haus wohnt ___ aus Spanien.	eine Familie	die Familie	sg	unbestimmt	A family from Spain lives in our building.
+N32	Nominativ	Subjekt	Subjekt	___ hat drei Zimmer und einen Balkon.	das Haus	das Haus	sg	bestimmt	The house has three rooms and a balcony.
+N33	Nominativ	Subjekt	Subjekt (Frage)	Hat ___ schon angefangen?	der Film	der Film	sg	bestimmt	Has the film already started?
+N34	Nominativ	Subjekt	Subjekt	___ meines Nachbarn bellt jede Nacht.	der Hund	der Hund	sg	bestimmt	My neighbour's dog barks every night.
+N35	Nominativ	Subjekt	Subjekt	Allein ___ an die Prüfung macht mich nervös.	der Gedanke	der Gedanke	sg	bestimmt	Just the thought of the exam makes me nervous.
+A01	Akkusativ	haben	Akkusativobjekt	Hast du ___? Ich muss etwas aufschreiben.	einen Stift	der Stift	sg	unbestimmt	Do you have a pen? I need to write something down.
+A02	Akkusativ	brauchen	Akkusativobjekt	Für den Kurs brauche ich ___.	ein Wörterbuch	das Wörterbuch	sg	unbestimmt	I need a dictionary for the course.
+A03	Akkusativ	sehen	Akkusativobjekt	Siehst du ___ dort drüben?	den Turm	der Turm	sg	bestimmt	Do you see the tower over there?
+A04	Akkusativ	kaufen	Akkusativobjekt	Ich habe gestern ___ gekauft.	ein Fahrrad	das Fahrrad	sg	unbestimmt	I bought a bike yesterday.
+A05	Akkusativ	besuchen	Akkusativobjekt	Am Wochenende besuchen wir ___.	die Großeltern	die Großeltern	pl	bestimmt	We're visiting the grandparents at the weekend.
+A06	Akkusativ	lesen	Akkusativobjekt	Hast du ___ schon gelesen?	den Artikel	der Artikel	sg	bestimmt	Have you read the article yet?
+A07	Akkusativ	finden	Akkusativobjekt	Ich finde ___ nicht mehr.	den Studentenausweis	der Studentenausweis	sg	bestimmt	I can't find the student ID anymore.
+A08	Akkusativ	kennen	Akkusativobjekt (n-Deklination)	Kennst du ___ aus dem dritten Stock?	den Nachbarn	der Nachbar	sg	bestimmt	Do you know the neighbour from the third floor?
+A09	Akkusativ	fragen	Akkusativobjekt (n-Deklination)	Frag doch ___, er weiß das bestimmt.	den Kollegen	der Kollege	sg	bestimmt	Just ask the colleague, he's sure to know.
+A10	Akkusativ	treffen	Akkusativobjekt	Gestern habe ich im Bus ___ aus meinem Kurs getroffen.	eine Kommilitonin	die Kommilitonin	sg	unbestimmt	Yesterday on the bus I met a classmate from my course.
+A11	Akkusativ	es gibt	es gibt + Akkusativ	Gibt es hier in der Nähe ___?	eine Apotheke	die Apotheke	sg	unbestimmt	Is there a pharmacy near here?
+A12	Akkusativ	es gibt	es gibt + Akkusativ	Im Zimmer gibt es leider ___.	keinen Schreibtisch	der Schreibtisch	sg	kein	Unfortunately there's no desk in the room.
+A13	Akkusativ	es gibt	es gibt + Akkusativ	Heute gibt es ___ mehr.	keine Brötchen	die Brötchen	pl	kein	There are no more bread rolls today.
+A14	Akkusativ	machen	Akkusativobjekt	Wir machen nächste Woche ___ nach Köln.	einen Ausflug	der Ausflug	sg	unbestimmt	We're going on a trip to Cologne next week.
+A15	Akkusativ	treffen	Akkusativobjekt	Du musst endlich ___ treffen.	eine Entscheidung	die Entscheidung	sg	unbestimmt	You finally have to make a decision.
+A16	Akkusativ	haben	Akkusativobjekt	Hast du ___ für das Problem?	eine Lösung	die Lösung	sg	unbestimmt	Do you have a solution to the problem?
+A17	Akkusativ	schreiben	Akkusativobjekt	Ich muss bis Freitag ___ schreiben.	eine Hausarbeit	die Hausarbeit	sg	unbestimmt	I have to write a term paper by Friday.
+A18	Akkusativ	bestellen	Akkusativobjekt	Ich bestelle ___ und ein Wasser.	einen Salat	der Salat	sg	unbestimmt	I'll order a salad and a water.
+A19	Akkusativ	vergessen	Akkusativobjekt	Ich habe ___ zu Hause vergessen.	den Regenschirm	der Regenschirm	sg	bestimmt	I left the umbrella at home.
+A20	Akkusativ	verstehen	Akkusativobjekt	Ich verstehe ___ nicht.	die Frage	die Frage	sg	bestimmt	I don't understand the question.
+A21	Akkusativ	für	Akkusativ-Präposition	Ich habe ein Geschenk für ___.	die Gastgeberin	die Gastgeberin	sg	bestimmt	I have a present for the hostess.
+A22	Akkusativ	für	Akkusativ-Präposition (n-Deklination)	Für ___ ist das kein Problem.	einen Experten	der Experte	sg	unbestimmt	For an expert, that's no problem.
+A23	Akkusativ	ohne	Akkusativ-Präposition	Ohne ___ gehe ich nicht aus dem Haus.	das Handy	das Handy	sg	bestimmt	I don't leave the house without my phone.
+A24	Akkusativ	ohne	Akkusativ-Präposition	Ohne ___ am Morgen funktioniere ich nicht.	den Kaffee	der Kaffee	sg	bestimmt	Without my morning coffee I can't function.
+A25	Akkusativ	durch	Akkusativ-Präposition	Wir sind durch ___ gelaufen.	den Park	der Park	sg	bestimmt	We walked through the park.
+A26	Akkusativ	durch	Akkusativ-Präposition	Ich habe die Wohnung durch ___ gefunden.	einen Freund	der Freund	sg	unbestimmt	I found the apartment through a friend.
+A27	Akkusativ	gegen	Akkusativ-Präposition	Das Auto ist gegen ___ gefahren.	einen Baum	der Baum	sg	unbestimmt	The car crashed into a tree.
+A28	Akkusativ	gegen	Akkusativ-Präposition	Viele Bürger protestieren gegen ___ der Stadt.	den Plan	der Plan	sg	bestimmt	Many citizens are protesting against the city's plan.
+A29	Akkusativ	um	Akkusativ-Präposition	Wir sitzen um ___ herum.	den Tisch	der Tisch	sg	bestimmt	We're sitting around the table.
+A30	Akkusativ	es geht um	Akkusativ-Präposition (n-Deklination)	In dem Film geht es um ___ aus Berlin.	einen Jungen	der Junge	sg	unbestimmt	The film is about a boy from Berlin.
+A31	Akkusativ	entlang	Akkusativ-Präposition (nachgestellt)	Wir fahren ___ entlang.	den Rhein	der Rhein	sg	bestimmt	We're driving along the Rhine.
+A32	Akkusativ	in (wohin?)	Wechselpräposition: Richtung	Morgen gehen wir in ___.	die Stadt	die Stadt	sg	bestimmt	Tomorrow we're going into town.
+A33	Akkusativ	auf (wohin?)	Wechselpräposition: Richtung	Leg das Buch bitte auf ___.	den Tisch	der Tisch	sg	bestimmt	Please put the book on the table.
+A34	Akkusativ	an (wohin?)	Wechselpräposition: Richtung	Ich hänge das Bild an ___.	die Wand	die Wand	sg	bestimmt	I'm hanging the picture on the wall.
+A35	Akkusativ	neben (wohin?)	Wechselpräposition: Richtung	Stell den Stuhl neben ___.	das Fenster	das Fenster	sg	bestimmt	Put the chair next to the window.
+A36	Akkusativ	unter (wohin?)	Wechselpräposition: Richtung	Die Katze ist unter ___ gelaufen.	das Bett	das Bett	sg	bestimmt	The cat ran under the bed.
+A37	Akkusativ	hinter (wohin?)	Wechselpräposition: Richtung	Der Ball ist hinter ___ gerollt.	den Schrank	der Schrank	sg	bestimmt	The ball rolled behind the wardrobe.
+A38	Akkusativ	zwischen (wohin?)	Wechselpräposition: Richtung	Ich lege das Foto zwischen ___.	die Bücher	die Bücher	pl	bestimmt	I'm putting the photo between the books.
+A39	Akkusativ	über (wohin?)	Wechselpräposition: Richtung	Wir gehen über ___.	die Brücke	die Brücke	sg	bestimmt	We're walking across the bridge.
+A40	Akkusativ	vor (wohin?)	Wechselpräposition: Richtung	Er hat sich vor ___ gestellt.	den Spiegel	der Spiegel	sg	bestimmt	He went and stood in front of the mirror.
+A41	Akkusativ	Zeitdauer	Zeitangabe ohne Präposition	Ich war ___ in Spanien.	einen Monat	der Monat	sg	unbestimmt	I was in Spain for a month.
+A42	Akkusativ	Zeitdauer	Zeitangabe ohne Präposition	Wir haben ___ auf den Bus gewartet.	eine Stunde	die Stunde	sg	unbestimmt	We waited an hour for the bus.
+A43	Akkusativ	warten auf	Verb + Präposition	Ich warte auf ___.	den Bus	der Bus	sg	bestimmt	I'm waiting for the bus.
+A44	Akkusativ	sich freuen auf	Verb + Präposition	Ich freue mich auf ___.	das Wochenende	das Wochenende	sg	bestimmt	I'm looking forward to the weekend.
+A45	Akkusativ	denken an	Verb + Präposition	Ich denke oft an ___ in Italien.	die Zeit	die Zeit	sg	bestimmt	I often think about the time in Italy.
+A46	Akkusativ	sich interessieren für	Verb + Präposition	Sie interessiert sich für ___ der Stadt.	die Geschichte	die Geschichte	sg	bestimmt	She's interested in the history of the city.
+A47	Akkusativ	sich kümmern um	Verb + Präposition	Wer kümmert sich um ___?	den Hund	der Hund	sg	bestimmt	Who's looking after the dog?
+A48	Akkusativ	sich ärgern über	Verb + Präposition	Ich ärgere mich über ___.	die Verspätung	die Verspätung	sg	bestimmt	I'm annoyed about the delay.
+A49	Akkusativ	sehen	Akkusativobjekt (n-Deklination)	Haben Sie ___ gesehen?	den Kunden	der Kunde	sg	bestimmt	Have you seen the customer?
+A50	Akkusativ	kennen	Akkusativobjekt (n-Deklination)	Ich kenne ___, der dir helfen kann.	einen Studenten	der Student	sg	unbestimmt	I know a student who can help you.
+A51	Akkusativ	mögen	Akkusativobjekt	Ich mag ___ in Bonn.	den Herbst	der Herbst	sg	bestimmt	I like autumn in Bonn.
+D01	Dativ	helfen	Dativ-Verb (n-Deklination)	Kannst du ___ helfen?	dem Jungen	der Junge	sg	bestimmt	Can you help the boy?
+D02	Dativ	danken	Dativ-Verb	Wir danken ___ für den schönen Abend.	den Gastgebern	die Gastgeber	pl	bestimmt	We thank the hosts for the lovely evening.
+D03	Dativ	gehören	Dativ-Verb (n-Deklination)	Das Fahrrad gehört ___.	dem Nachbarn	der Nachbar	sg	bestimmt	The bike belongs to the neighbour.
+D04	Dativ	gefallen	Dativ-Verb (n-Deklination)	Die Stadt hat ___ sehr gut gefallen.	den Touristen	die Touristen	pl	bestimmt	The tourists really liked the city.
+D05	Dativ	antworten	Dativ-Verb	Hast du ___ schon geantwortet?	der Professorin	die Professorin	sg	bestimmt	Have you replied to the professor yet?
+D06	Dativ	folgen	Dativ-Verb	Folgen Sie einfach ___ zum Ausgang.	den Schildern	die Schilder	pl	bestimmt	Just follow the signs to the exit.
+D07	Dativ	gratulieren	Dativ-Verb	Wir gratulieren ___ zur Hochzeit.	dem Brautpaar	das Brautpaar	sg	bestimmt	We congratulate the bride and groom on their wedding.
+D08	Dativ	vertrauen	Dativ-Verb	Ich vertraue ___ nicht.	dem Verkäufer	der Verkäufer	sg	bestimmt	I don't trust the salesman.
+D09	Dativ	zuhören	Dativ-Verb	Die Kinder hören ___ gespannt zu.	der Lehrerin	die Lehrerin	sg	bestimmt	The children listen intently to the teacher.
+D10	Dativ	schmecken	Dativ-Verb	Das Essen hat ___ nicht geschmeckt.	den Gästen	die Gäste	pl	bestimmt	The guests didn't like the food.
+D11	Dativ	passen	Dativ-Verb	Die Hose passt ___ nicht mehr.	dem Kind	das Kind	sg	bestimmt	The trousers don't fit the child anymore.
+D12	Dativ	geben	Dativobjekt (indirekt, n-Deklination)	Ich habe ___ meine Nummer gegeben.	dem Kommilitonen	der Kommilitone	sg	bestimmt	I gave my number to the classmate.
+D13	Dativ	schenken	Dativobjekt (indirekt)	Was schenken wir ___ zum Abschied?	dem Chef	der Chef	sg	bestimmt	What shall we give the boss as a leaving present?
+D14	Dativ	zeigen	Dativobjekt (indirekt)	Der Stadtführer zeigt ___ das Beethoven-Haus.	der Gruppe	die Gruppe	sg	bestimmt	The tour guide shows the group the Beethoven House.
+D15	Dativ	erklären	Dativobjekt (indirekt, n-Deklination)	Der Professor erklärt ___ die Aufgabe.	den Studenten	die Studenten	pl	bestimmt	The professor explains the assignment to the students.
+D16	Dativ	empfehlen	Dativobjekt (indirekt, n-Deklination)	Der Arzt empfiehlt ___ mehr Bewegung.	dem Patienten	der Patient	sg	bestimmt	The doctor recommends more exercise to the patient.
+D17	Dativ	schicken	Dativobjekt (indirekt)	Ich schicke ___ eine E-Mail.	der Firma	die Firma	sg	bestimmt	I'm sending the company an email.
+D18	Dativ	aus	Dativ-Präposition	Sie kommt aus ___.	der Schweiz	die Schweiz	sg	bestimmt	She comes from Switzerland.
+D19	Dativ	aus	Dativ-Präposition	Er nimmt das Handy aus ___.	der Tasche	die Tasche	sg	bestimmt	He takes the phone out of the bag.
+D20	Dativ	bei	Dativ-Präposition	Ich wohne bei ___.	einer Gastfamilie	die Gastfamilie	sg	unbestimmt	I live with a host family.
+D21	Dativ	mit	Dativ-Präposition	Ich fahre mit ___ zur Uni.	dem Bus	der Bus	sg	bestimmt	I take the bus to uni.
+D22	Dativ	mit	Dativ-Präposition (n-Deklination)	Ich habe schon mit ___ gesprochen.	dem Praktikanten	der Praktikant	sg	bestimmt	I've already spoken to the intern.
+D23	Dativ	mit	Dativ-Präposition	Am Wochenende spiele ich mit ___ Fußball.	den Kindern	die Kinder	pl	bestimmt	At the weekend I play football with the children.
+D24	Dativ	nach	Dativ-Präposition	Nach ___ gehen wir spazieren.	dem Essen	das Essen	sg	bestimmt	After the meal we go for a walk.
+D25	Dativ	nach	Dativ-Präposition	Nach ___ bin ich total müde.	der Arbeit	die Arbeit	sg	bestimmt	After work I'm completely exhausted.
+D26	Dativ	seit	Dativ-Präposition	Ich wohne seit ___ in Bonn.	einem Jahr	das Jahr	sg	unbestimmt	I've been living in Bonn for a year.
+D27	Dativ	seit	Dativ-Präposition	Es regnet schon seit ___.	einer Woche	die Woche	sg	unbestimmt	It's been raining for a week.
+D28	Dativ	von	Dativ-Präposition	Ich habe das von ___ gehört.	einer Freundin	die Freundin	sg	unbestimmt	I heard that from a friend.
+D29	Dativ	von	Dativ-Präposition (n-Deklination)	Das ist ein Geschenk von ___.	den Kollegen	die Kollegen	pl	bestimmt	That's a present from the colleagues.
+D30	Dativ	zu	Dativ-Präposition	Du solltest zu ___ gehen.	einem Arzt	der Arzt	sg	unbestimmt	You should go to a doctor.
+D31	Dativ	gegenüber	Dativ-Präposition	Die Apotheke liegt gegenüber ___.	dem Bahnhof	der Bahnhof	sg	bestimmt	The pharmacy is opposite the station.
+D32	Dativ	außer	Dativ-Präposition	Außer ___ war niemand da.	dem Hausmeister	der Hausmeister	sg	bestimmt	Apart from the caretaker, nobody was there.
+D33	Dativ	in (wo?)	Wechselpräposition: Ort	In ___ ist es mir zu laut.	der Mensa	die Mensa	sg	bestimmt	It's too loud for me in the cafeteria.
+D34	Dativ	auf (wo?)	Wechselpräposition: Ort	Das Buch liegt auf ___.	dem Tisch	der Tisch	sg	bestimmt	The book is lying on the table.
+D35	Dativ	an (wo?)	Wechselpräposition: Ort	Das Bild hängt an ___.	der Wand	die Wand	sg	bestimmt	The picture is hanging on the wall.
+D36	Dativ	neben (wo?)	Wechselpräposition: Ort	Der Stuhl steht neben ___.	dem Fenster	das Fenster	sg	bestimmt	The chair is next to the window.
+D37	Dativ	unter (wo?)	Wechselpräposition: Ort	Die Katze schläft unter ___.	dem Bett	das Bett	sg	bestimmt	The cat is sleeping under the bed.
+D38	Dativ	hinter (wo?)	Wechselpräposition: Ort	Der Ball liegt hinter ___.	dem Schrank	der Schrank	sg	bestimmt	The ball is behind the wardrobe.
+D39	Dativ	zwischen (wo?)	Wechselpräposition: Ort	Das Foto liegt zwischen ___.	den Büchern	die Bücher	pl	bestimmt	The photo is between the books.
+D40	Dativ	über (wo?)	Wechselpräposition: Ort	Über ___ hängt eine Lampe.	dem Tisch	der Tisch	sg	bestimmt	A lamp hangs above the table.
+D41	Dativ	vor (wo?)	Wechselpräposition: Ort	Wir treffen uns vor ___.	der Bibliothek	die Bibliothek	sg	bestimmt	Let's meet in front of the library.
+D42	Dativ	vor (wann?)	Wechselpräposition: Zeit	Vor ___ habe ich noch in Paris gewohnt.	einem Jahr	das Jahr	sg	unbestimmt	A year ago I was still living in Paris.
+D43	Dativ	in (wann?)	Wechselpräposition: Zeit	In ___ bin ich wieder zurück.	einer Woche	die Woche	sg	unbestimmt	I'll be back in a week.
+D44	Dativ	ähnlich	Dativ-Adjektiv	Der Sohn ist ___ sehr ähnlich.	dem Vater	der Vater	sg	bestimmt	The son looks very much like the father.
+D45	Dativ	dankbar	Dativ-Adjektiv	Ich bin ___ sehr dankbar.	der Familie	die Familie	sg	bestimmt	I'm very grateful to the family.
+D46	Dativ	Angst haben vor	Verb + Präposition	Das Kind hat Angst vor ___.	dem Hund	der Hund	sg	bestimmt	The child is afraid of the dog.
+D47	Dativ	teilnehmen an	Verb + Präposition	Ich nehme an ___ teil.	einem Sprachkurs	der Sprachkurs	sg	unbestimmt	I'm taking part in a language course.
+D48	Dativ	es geht	feste Wendung (wie geht es + Dativ)	Wie geht es ___?	dem Baby	das Baby	sg	bestimmt	How is the baby doing?
+D49	Dativ	fragen nach	Verb + Präposition	Er hat nach ___ gefragt.	dem Weg	der Weg	sg	bestimmt	He asked for directions.
+D50	Dativ	erzählen von	Verb + Präposition	Erzähl mir von ___!	der Reise	die Reise	sg	bestimmt	Tell me about the trip!
+D51	Dativ	mit	Dativ-Präposition (n-Deklination)	Mit ___ habe ich darüber gesprochen.	keinem Menschen	der Mensch	sg	kein	I haven't talked to anyone about it.
+D52	Dativ	sich anfreunden mit	Verb + Präposition (n-Deklination)	Ich habe mich mit ___ angefreundet, umzuziehen.	dem Gedanken	der Gedanke	sg	bestimmt	I've warmed to the idea of moving.
+G01	Genitiv	wegen	Genitiv-Präposition	Wegen ___ fällt das Spiel aus.	des Regens	der Regen	sg	bestimmt	The match is cancelled because of the rain.
+G02	Genitiv	wegen	Genitiv-Präposition	Wegen ___ bin ich zu spät gekommen.	des Staus	der Stau	sg	bestimmt	I was late because of the traffic jam.
+G03	Genitiv	wegen	Genitiv-Präposition	Wegen ___ ist die Straße gesperrt.	eines Unfalles|eines Unfalls	der Unfall	sg	unbestimmt	The road is closed because of an accident.
+G04	Genitiv	trotz	Genitiv-Präposition	Trotz ___ sind wir spazieren gegangen.	des Wetters	das Wetter	sg	bestimmt	We went for a walk despite the weather.
+G05	Genitiv	trotz	Genitiv-Präposition	Trotz ___ hat sie die Prüfung bestanden.	der Krankheit	die Krankheit	sg	bestimmt	Despite the illness she passed the exam.
+G06	Genitiv	trotz	Genitiv-Präposition	Trotz ___ ist er zur Arbeit gegangen.	der Schmerzen	die Schmerzen	pl	bestimmt	Despite the pain he went to work.
+G07	Genitiv	während	Genitiv-Präposition	Während ___ darf man nicht telefonieren.	der Vorlesung	die Vorlesung	sg	bestimmt	You're not allowed to make phone calls during the lecture.
+G08	Genitiv	während	Genitiv-Präposition	Während ___ habe ich viel gelernt.	des Praktikums	das Praktikum	sg	bestimmt	I learned a lot during the internship.
+G09	Genitiv	während	Genitiv-Präposition	Während ___ war die Bibliothek geschlossen.	der Ferien	die Ferien	pl	bestimmt	The library was closed during the holidays.
+G10	Genitiv	innerhalb	Genitiv-Präposition	Bitte antworten Sie innerhalb ___.	einer Woche	die Woche	sg	unbestimmt	Please reply within a week.
+G11	Genitiv	innerhalb	Genitiv-Präposition	Innerhalb ___ ist das Rauchen verboten.	des Gebäudes	das Gebäude	sg	bestimmt	Smoking is prohibited inside the building.
+G12	Genitiv	außerhalb	Genitiv-Präposition	Wir wohnen außerhalb ___.	der Stadt	die Stadt	sg	bestimmt	We live outside the city.
+G13	Genitiv	aufgrund	Genitiv-Präposition	Aufgrund ___ wurde der Zug gestrichen.	eines Streikes|eines Streiks	der Streik	sg	unbestimmt	The train was cancelled due to a strike.
+G14	Genitiv	statt	Genitiv-Präposition	Statt ___ trinke ich heute Tee.	des Kaffees	der Kaffee	sg	bestimmt	Instead of coffee I'm drinking tea today.
+G15	Genitiv	anstatt	Genitiv-Präposition	Anstatt ___ nehme ich lieber das Fahrrad.	des Autos	das Auto	sg	bestimmt	Instead of the car I'd rather take the bike.
+G16	Genitiv	angesichts	Genitiv-Präposition	Angesichts ___ müssen wir sparen.	der Preise	die Preise	pl	bestimmt	In view of the prices we need to save money.
+G17	Genitiv	mithilfe	Genitiv-Präposition	Mithilfe ___ habe ich die Wohnung gefunden.	eines Freundes|eines Freunds	der Freund	sg	unbestimmt	I found the apartment with the help of a friend.
+G18	Genitiv	infolge	Genitiv-Präposition	Infolge ___ sind die Preise gestiegen.	der Krise	die Krise	sg	bestimmt	As a result of the crisis, prices have risen.
+G19	Genitiv	bezüglich	Genitiv-Präposition	Ich schreibe Ihnen bezüglich ___.	der Rechnung	die Rechnung	sg	bestimmt	I'm writing to you regarding the invoice.
+G20	Genitiv	anhand	Genitiv-Präposition	Anhand ___ erkläre ich das Problem.	eines Beispieles|eines Beispiels	das Beispiel	sg	unbestimmt	I'll explain the problem using an example.
+G21	Genitiv	Attribut	Genitivattribut	Das Ende ___ war traurig.	des Filmes|des Films	der Film	sg	bestimmt	The end of the film was sad.
+G22	Genitiv	Attribut	Genitivattribut	Der Name ___ ist mir entfallen.	des Restaurants	das Restaurant	sg	bestimmt	The name of the restaurant has slipped my mind.
+G23	Genitiv	Attribut	Genitivattribut	Am Anfang ___ habe ich wenig verstanden.	des Semesters	das Semester	sg	bestimmt	At the beginning of the semester I understood very little.
+G24	Genitiv	Attribut	Genitivattribut	Am Ende ___ bin ich immer müde.	der Woche	die Woche	sg	bestimmt	At the end of the week I'm always tired.
+G25	Genitiv	Attribut	Genitivattribut (n-Deklination)	Das ist das Zimmer ___.	des Studenten	der Student	sg	bestimmt	That's the student's room.
+G26	Genitiv	Attribut	Genitivattribut (n-Deklination, -ns)	Die Bedeutung ___ ist mir unklar.	des Namens	der Name	sg	bestimmt	The meaning of the name is unclear to me.
+G27	Genitiv	Attribut	Genitivattribut (n-Deklination)	Das ist das Büro ___ Schmidt.	des Herrn	der Herr	sg	bestimmt	That's Mr Schmidt's office.
+G28	Genitiv	Attribut	Genitivattribut (n-Deklination)	Die Meinung ___ ist uns wichtig.	der Kunden	die Kunden	pl	bestimmt	The customers' opinion is important to us.
+G29	Genitiv	Attribut	Genitivattribut	Die Lösung ___ ist einfach.	des Problems	das Problem	sg	bestimmt	The solution to the problem is simple.
+G30	Genitiv	Attribut	Genitivattribut	Das Ergebnis ___ war überraschend.	der Studie	die Studie	sg	bestimmt	The result of the study was surprising.
+G31	Genitiv	Attribut	Genitivattribut	Die Mitarbeiter ___ streiken.	der Firma	die Firma	sg	bestimmt	The company's employees are on strike.
+G32	Genitiv	Attribut	Genitivattribut	Das Dach ___ ist kaputt.	des Hauses	das Haus	sg	bestimmt	The roof of the house is broken.
+G33	Genitiv	Attribut	Genitivattribut	Die Farbe ___ gefällt mir.	des Mantels	der Mantel	sg	bestimmt	I like the colour of the coat.
+G34	Genitiv	Attribut	Genitivattribut	Das ist der Traum ___.	eines Kindes|eines Kinds	das Kind	sg	unbestimmt	That's a child's dream.
+G35	Genitiv	Attribut	Genitivattribut	Die Qualität ___ hat sich verbessert.	der Produkte	die Produkte	pl	bestimmt	The quality of the products has improved.
+G36	Genitiv	gedenken	Genitiv-Verb	Heute gedenken wir ___.	der Opfer	die Opfer	pl	bestimmt	Today we remember the victims.
+G37	Genitiv	sich bewusst sein	Genitiv-Adjektiv	Ich bin mir ___ bewusst.	des Risikos	das Risiko	sg	bestimmt	I'm aware of the risk.
+G38	Genitiv	bedürfen	Genitiv-Verb	Das bedarf ___.	einer Erklärung	die Erklärung	sg	unbestimmt	That requires an explanation.
+G39	Genitiv	eines Tages	feste Wendung (Zeitangabe)	___ wirst du das verstehen.	eines Tages	der Tag	sg	unbestimmt	One day you'll understand that.
+G40	Genitiv	in der Nähe	Genitivattribut	Die Wohnung liegt in der Nähe ___.	des Bahnhofes|des Bahnhofs	der Bahnhof	sg	bestimmt	The apartment is near the station.
+G41	Genitiv	während	Genitiv-Präposition	Während ___ hat er geschlafen.	der Fahrt	die Fahrt	sg	bestimmt	He slept during the journey.
+G42	Genitiv	innerhalb	Genitiv-Präposition	Er hat innerhalb ___ Deutsch gelernt.	eines Jahres|eines Jahrs	das Jahr	sg	unbestimmt	He learned German within a year.
+</script>
+<script type="text/plain" id="tsv-plural">article	singular	plural	pattern	english
+die	Entscheidung	Entscheidungen	f_en	decision
+die	Erfahrung	Erfahrungen	f_en	experience
+die	Möglichkeit	Möglichkeiten	f_en	possibility
+die	Freiheit	Freiheiten	f_en	freedom
+die	Freundschaft	Freundschaften	f_en	friendship
+die	Information	Informationen	f_en	piece of information
+die	Universität	Universitäten	f_en	university
+die	Bäckerei	Bäckereien	f_en	bakery
+die	Zeitung	Zeitungen	f_en	newspaper
+die	Frau	Frauen	f_en	woman
+die	Uhr	Uhren	f_en	clock
+die	Antwort	Antworten	f_en	answer
+die	Tür	Türen	f_en	door
+die	Zahl	Zahlen	f_en	number
+die	Woche	Wochen	f_n	week
+die	Sprache	Sprachen	f_n	language
+die	Frage	Fragen	f_n	question
+die	Straße	Straßen	f_n	street
+die	Tasche	Taschen	f_n	bag
+die	Lampe	Lampen	f_n	lamp
+die	Regel	Regeln	f_n	rule
+die	Kartoffel	Kartoffeln	f_n	potato
+die	Schwester	Schwestern	f_n	sister
+die	Lehrerin	Lehrerinnen	f_nen	(female) teacher
+die	Freundin	Freundinnen	f_nen	(female) friend
+die	Studentin	Studentinnen	f_nen	(female) student
+die	Stadt	Städte	f_uml_e	city
+die	Hand	Hände	f_uml_e	hand
+die	Nacht	Nächte	f_uml_e	night
+die	Wand	Wände	f_uml_e	wall
+die	Wurst	Würste	f_uml_e	sausage
+die	Maus	Mäuse	f_uml_e	mouse
+die	Mutter	Mütter	f_uml	mother
+die	Tochter	Töchter	f_uml	daughter
+die	Erlaubnis	Erlaubnisse	nis	permission
+das	Ergebnis	Ergebnisse	nis	result
+das	Zeugnis	Zeugnisse	nis	certificate
+das	Erlebnis	Erlebnisse	nis	experience (event)
+der	Student	Studenten	m_weak	student
+der	Junge	Jungen	m_weak	boy
+der	Kollege	Kollegen	m_weak	colleague
+der	Kunde	Kunden	m_weak	customer
+der	Praktikant	Praktikanten	m_weak	intern
+der	Polizist	Polizisten	m_weak	police officer
+der	Mensch	Menschen	m_weak	person
+der	Nachbar	Nachbarn	m_weak	neighbour
+der	Herr	Herren	m_weak	gentleman
+der	Gedanke	Gedanken	m_weak	thought
+der	Name	Namen	m_weak	name
+der	Biologe	Biologen	m_weak	biologist
+der	Tag	Tage	m_e	day
+der	Hund	Hunde	m_e	dog
+der	Monat	Monate	m_e	month
+der	Tisch	Tische	m_e	table
+der	Schuh	Schuhe	m_e	shoe
+der	Brief	Briefe	m_e	letter
+der	Freund	Freunde	m_e	friend
+der	Film	Filme	m_e	film
+der	Berg	Berge	m_e	mountain
+der	Arm	Arme	m_e	arm
+der	Abend	Abende	m_e	evening
+der	König	Könige	m_e	king
+der	Teppich	Teppiche	m_e	carpet
+der	Schmetterling	Schmetterlinge	m_e	butterfly
+der	Stuhl	Stühle	m_uml_e	chair
+der	Baum	Bäume	m_uml_e	tree
+der	Zug	Züge	m_uml_e	train
+der	Platz	Plätze	m_uml_e	seat, square
+der	Vorschlag	Vorschläge	m_uml_e	suggestion
+der	Bahnhof	Bahnhöfe	m_uml_e	station
+der	Ball	Bälle	m_uml_e	ball
+der	Sohn	Söhne	m_uml_e	son
+der	Kopf	Köpfe	m_uml_e	head
+der	Arzt	Ärzte	m_uml_e	doctor
+der	Fuß	Füße	m_uml_e	foot
+der	Traum	Träume	m_uml_e	dream
+der	Raum	Räume	m_uml_e	room
+der	Turm	Türme	m_uml_e	tower
+der	Lehrer	Lehrer	m_zero	teacher
+der	Schlüssel	Schlüssel	m_zero	key
+der	Computer	Computer	m_zero	computer
+der	Kuchen	Kuchen	m_zero	cake
+der	Spiegel	Spiegel	m_zero	mirror
+der	Fehler	Fehler	m_zero	mistake
+der	Koffer	Koffer	m_zero	suitcase
+der	Vater	Väter	m_uml_zero	father
+der	Bruder	Brüder	m_uml_zero	brother
+der	Apfel	Äpfel	m_uml_zero	apple
+der	Garten	Gärten	m_uml_zero	garden
+der	Vogel	Vögel	m_uml_zero	bird
+der	Mantel	Mäntel	m_uml_zero	coat
+der	Laden	Läden	m_uml_zero	shop
+der	Boden	Böden	m_uml_zero	floor
+der	Mann	Männer	m_uml_er	man
+der	Wald	Wälder	m_uml_er	forest
+der	Mund	Münder	m_uml_er	mouth
+der	Gott	Götter	m_uml_er	god
+das	Haus	Häuser	n_er	house
+das	Buch	Bücher	n_er	book
+das	Land	Länder	n_er	country
+das	Glas	Gläser	n_er	glass
+das	Dach	Dächer	n_er	roof
+das	Wort	Wörter	n_er	word
+das	Fahrrad	Fahrräder	n_er	bike
+das	Kind	Kinder	n_er	child
+das	Bild	Bilder	n_er	picture
+das	Lied	Lieder	n_er	song
+das	Ei	Eier	n_er	egg
+das	Kleid	Kleider	n_er	dress
+das	Jahr	Jahre	n_e	year
+das	Ziel	Ziele	n_e	goal
+das	Problem	Probleme	n_e	problem
+das	Beispiel	Beispiele	n_e	example
+das	Spiel	Spiele	n_e	game
+das	Brot	Brote	n_e	loaf of bread
+das	Boot	Boote	n_e	boat
+das	Haar	Haare	n_e	hair
+das	Geschenk	Geschenke	n_e	present
+das	Paar	Paare	n_e	couple
+das	Telefon	Telefone	n_e	telephone
+das	Mädchen	Mädchen	n_zero	girl
+das	Fenster	Fenster	n_zero	window
+das	Zimmer	Zimmer	n_zero	room
+das	Messer	Messer	n_zero	knife
+das	Brötchen	Brötchen	n_zero	bread roll
+das	Gebäude	Gebäude	n_zero	building
+das	Kissen	Kissen	n_zero	pillow
+das	Semester	Semester	n_zero	semester
+das	Gebirge	Gebirge	n_zero	mountain range
+das	Auge	Augen	n_en	eye
+das	Ende	Enden	n_en	end
+das	Ohr	Ohren	n_en	ear
+das	Bett	Betten	n_en	bed
+das	Hemd	Hemden	n_en	shirt
+das	Herz	Herzen	n_en	heart
+das	Museum	Museen	um	museum
+das	Studium	Studien	um	degree course
+das	Praktikum	Praktika	um	internship
+das	Zentrum	Zentren	um	centre
+das	Auto	Autos	s	car
+das	Handy	Handys	s	mobile phone
+das	Hotel	Hotels	s	hotel
+das	Café	Cafés	s	café
+das	Kino	Kinos	s	cinema
+der	Park	Parks	s	park
+der	Chef	Chefs	s	boss
+der	Opa	Opas	s	grandpa
+die	Oma	Omas	s	grandma
+die	Kamera	Kameras	s	camera
+</script>
+<script>
+{
+const BUILT = "6. Dez.";
+const RAW = "https://raw.githubusercontent.com/hp-t00ls/auf_deutsch_bitte.../main/";
+const FILES = {b1c1: "b1c1_corpus.tsv", sent: "sentence_corpus.tsv", plural: "plural_nouns.tsv"};
+const CASES = {Nom: "Nominativ", Akk: "Akkusativ", Dat: "Dativ", Gen: "Genitiv"};
+const CASE_LIST = ["Nominativ", "Akkusativ", "Dativ", "Genitiv"];
+const CASE_COL = {Nominativ: "var(--nom)", Akkusativ: "var(--akk)", Dativ: "var(--dat)", Genitiv: "var(--gen)"};
+const WORD_TYPES = ["Artikel", "Possessiv", "Demonstrativ", "Pronomen", "Reflexiv", "Relativpronomen", "Adjektiv", "n-Deklination"];
+const SLOT = {m: "maskulin", f: "feminin", n: "neutral", pl: "Plural", "-": "ohne Genus"};
+const SLOT_SHORT = {m: "m", f: "f", n: "n", pl: "Pl", "-": "–"};
+const GENDER_OF = {der: "m", die: "f", das: "n"};
+const PLURAL_RULES = {
+  f_en: ["Fem. -(e)n", "Feminin → -(e)n. -ung, -heit, -keit, -schaft, -ion, -tät, -ik, -ei always take -en (~90% of feminine nouns)."],
+  f_n: ["Fem. -e/-el/-er → -n", "Feminin on -e, -el, -er → just add -n."],
+  f_nen: ["-in → -innen", "Feminin on -in → -innen (double n!)."],
+  f_uml_e: ["Fem. ¨-e", "Exception: short feminine nouns (Stadt, Hand, Nacht, Wand, Wurst, Maus) → ¨-e."],
+  f_uml: ["Mutter, Tochter", "Exception: die Mutter, die Tochter → umlaut only, no ending."],
+  nis: ["-nis → -nisse", "-nis → -nisse (the s doubles)."],
+  m_weak: ["n-Deklination", "n-Deklination (masc. -e people/animals, -ent, -ant, -ist, -oge, + Mensch, Nachbar, Herr, Name, Gedanke) → -(e)n."],
+  m_e: ["Mask. -e", "Masculine → -e, here WITHOUT umlaut. Memorise it: der Tag, -e."],
+  m_uml_e: ["Mask. ¨-e", "Masculine → -e WITH umlaut. Memorise it: der Stuhl, ¨-e."],
+  m_zero: ["Mask. -el/-en/-er", "Masculine on -el, -en, -er → no ending, no umlaut."],
+  m_uml_zero: ["Mask. ¨ only", "Masculine on -el, -en, -er → no ending, but WITH umlaut."],
+  m_uml_er: ["Mask. ¨-er", "Small masculine group → ¨-er (Mann, Wald, Mund, Gott)."],
+  n_er: ["Neutr. -er", "Short neuter nouns → -er, with umlaut wherever possible (a/o/u/au)."],
+  n_e: ["Neutr. -e", "Neuter → -e, and neuter -e plurals NEVER take an umlaut."],
+  n_zero: ["Neutr. no change", "Neuter on -chen, -lein, -el, -er, -en or Ge-…-e → no change."],
+  n_en: ["Neutr. -(e)n", "Small neuter group → -(e)n (Auge, Ende, Ohr, Bett, Hemd, Herz)."],
+  um: ["-um → -en/-a", "-um → -en (Museen, Zentren) or -a (Praktika)."],
+  s: ["-s", "Foreign words and nouns ending in a vowel (-o, -a, -y, -é) → -s."]
+};
+const MARK = /\{([^{}|]+)\|([^{}|]+)\|([^{}|]+)\|([^{}|]+)\|([^{}|]+)\|([^{}]+)\}/g;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const norm = s => s.split(/\s+/).filter(Boolean).join(" ");
+const translit = s => s.replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/Ä/g, "Ae").replace(/Ö/g, "Oe").replace(/Ü/g, "Ue").replace(/ß/g, "ss");
+const strip = s => s.replace(/[äÄöÖüÜ]/g, c => ({ä: "a", Ä: "A", ö: "o", Ö: "O", ü: "u", Ü: "U"}[c]));
+const low = s => s.toLocaleLowerCase("de");
+
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+
+function parseTsv(text) {
+  const lines = text.replace(/\r/g, "").split("\n");
+  const head = (lines.shift() || "").split("\t").map(h => h.trim());
+  const rows = [];
+  lines.forEach((ln, i) => {
+    if (!ln.trim()) return;
+    const cells = ln.split("\t");
+    const r = {_line: i + 2};
+    head.forEach((h, j) => r[h] = (cells[j] || "").trim());
+    rows.push(r);
+  });
+  return {head, rows};
+}
+
+function hash(s) { let h = 5381; for (const c of s) h = (h * 33 + c.codePointAt(0)) >>> 0; return h.toString(36); }
+
+function buildGaps(text, errs) {
+  const out = [];
+  for (const r of parseTsv(text).rows) {
+    const src = r.german || "";
+    const marks = [...src.matchAll(MARK)];
+    if (!marks.length) { errs.push(`b1c1 Zeile ${r._line}: keine {…}-Markierung`); continue; }
+    const plain = src.replace(MARK, (m, w) => w);
+    const bad = [];
+    const items = marks.map((m, k) => {
+      const [word, base, type, cs, gn, reason] = m.slice(1).map(x => x.trim());
+      if (!WORD_TYPES.includes(type)) bad.push(`Wortart „${type}“`);
+      if (!CASES[cs]) bad.push(`Fall „${cs}“`);
+      if (!(gn in SLOT)) bad.push(`Genus „${gn}“`);
+      return {id: "g" + hash(plain + "#" + k), mode: "gaps", before: src.slice(0, m.index).replace(MARK, (x, w) => w),
+        after: src.slice(m.index + m[0].length).replace(MARK, (x, w) => w), base, answers: [word], type,
+        case: CASES[cs], gn, reason, level: r.level, topic: r.topic, english: r.english, full: plain};
+    });
+    if (bad.length) { errs.push(`b1c1 Zeile ${r._line}: unbekannt ${bad.join(", ")}`); continue; }
+    out.push(...items);
+  }
+  return out;
+}
+
+function buildSent(text, errs) {
+  const out = [];
+  for (const r of parseTsv(text).rows) {
+    const art = (r.noun || "").split(" ")[0];
+    const answers = (r.answer || "").split("|").map(a => a.trim()).filter(Boolean);
+    const problems = [];
+    if (!CASE_LIST.includes(r.case)) problems.push(`Fall „${r.case}“`);
+    if (!(r.german || "").includes("___")) problems.push("kein ___");
+    if (!answers.length) problems.push("keine Antwort");
+    if (r.number !== "pl" && !GENDER_OF[art]) problems.push(`Artikel „${art}“`);
+    if (problems.length) { errs.push(`sentence Zeile ${r._line} (${r.id || "?"}): ${problems.join(", ")}`); continue; }
+    const [before, ...rest] = r.german.split("___");
+    out.push({id: "s" + (r.id || hash(r.german)), mode: "sent", before, after: rest.join("___"), answers,
+      case: r.case, gn: r.number === "pl" ? "pl" : GENDER_OF[art], trigger: r.trigger, ttype: r.trigger_type,
+      noun: r.noun, plural: r.number === "pl", article: r.article, english: r.english,
+      full: r.german.replace("___", answers[0])});
+  }
+  return out;
+}
+
+function buildPlural(text, errs) {
+  const out = [];
+  for (const r of parseTsv(text).rows) {
+    if (!PLURAL_RULES[r.pattern] || !GENDER_OF[r.article] || !r.plural) {
+      errs.push(`plural Zeile ${r._line} (${r.singular || "?"}): Muster „${r.pattern}“ oder Artikel „${r.article}“ unbekannt`); continue;
+    }
+    out.push({id: "p" + r.article + r.singular, mode: "plural", article: r.article, singular: r.singular,
+      answers: [r.plural], pattern: r.pattern, english: r.english, gn: GENDER_OF[r.article]});
+  }
+  return out;
+}
+
+let texts = {}, src = "", stamp = "", D = {gaps: [], sent: [], plural: []}, loadErrs = [];
+function compile(t) {
+  const errs = [];
+  const d = {gaps: buildGaps(t.b1c1, errs), sent: buildSent(t.sent, errs), plural: buildPlural(t.plural, errs)};
+  return {d, errs};
+}
+function useTexts(t, from, when) {
+  const {d, errs} = compile(t);
+  texts = t; D = d; src = from; stamp = when; loadErrs = errs;
+  $("corpusInfo").textContent = `${D.gaps.length + D.sent.length + D.plural.length} Karten · ${from}, ${when}`;
+}
+
+const embedded = {b1c1: $("tsv-b1c1").textContent, sent: $("tsv-sent").textContent, plural: $("tsv-plural").textContent};
+const cached = store.get("adb.corpus", null);
+if (cached && cached.t && cached.t.b1c1) useTexts(cached.t, cached.from, cached.at); else useTexts(embedded, "eingebaut", BUILT);
+
+/* progress: per card {n, c, streak, last, ok} */
+let prog = store.get("adb.prog", {});
+let slips = store.get("adb.slips", []);
+const saveProg = () => { store.set("adb.prog", prog); store.set("adb.slips", slips.slice(0, 40)); };
+let ui = Object.assign({mode: "gaps", f: {gaps: {}, sent: {}, plural: {}}, enFirst: false, smart: true}, store.get("adb.ui", {}));
+const saveUi = () => store.set("adb.ui", ui);
+let sess = {n: 0, c: 0, streak: 0}, recent = [], cur = null, answered = false, onlySlips = false;
+
+const FILTERS = {
+  gaps: [["level", "Niveau", it => it.level], ["case", "Fall", it => it.case], ["type", "Wortart", it => it.type]],
+  sent: [["case", "Fall", it => it.case], ["ttype", "Auslöser", it => it.ttype.replace(/ \(.*\)$/, "")]],
+  plural: [["article", "Genus", it => it.article], ["pattern", "Muster", it => it.pattern]]
+};
+const optLabel = (key, v) => key === "pattern" ? PLURAL_RULES[v][0] : v;
+
+function renderFilters() {
+  const m = ui.mode, f = ui.f[m];
+  let h = FILTERS[m].map(([key, label, get]) => {
+    const vals = [...new Set(D[m].map(get))];
+    if (key === "case") vals.sort((a, b) => CASE_LIST.indexOf(a) - CASE_LIST.indexOf(b)); else vals.sort();
+    return `<label>${label}<select id="f-${key}" data-key="${key}"><option value="">Alle</option>${vals.map(v => `<option value="${esc(v)}"${f[key] === v ? " selected" : ""}>${esc(optLabel(key, v))}</option>`).join("")}</select></label>`;
+  }).join("");
+  h += `<label class="check"><input type="checkbox" id="f-smart"${ui.smart ? " checked" : ""}> Schwache Karten öfter</label>`;
+  if (m === "sent") h += `<label class="check"><input type="checkbox" id="f-en"${ui.enFirst ? " checked" : ""}> Englisch vorher zeigen</label>`;
+  $("frow").innerHTML = h;
+  const act = FILTERS[m].filter(([k]) => f[k]).map(([k]) => optLabel(k, f[k]));
+  $("filterSum").textContent = "Filter: " + (onlySlips ? "nur Fehler" : act.length ? act.join(" · ") : "alles") + ` (${pool().length} Karten)`;
+}
+
+function pool() {
+  const m = ui.mode, f = ui.f[m];
+  const slipIds = new Set(slips.map(s => s.id));
+  return D[m].filter(it => FILTERS[m].every(([k, , get]) => !f[k] || get(it) === f[k]) && (!onlySlips || slipIds.has(it.id)));
+}
+
+function pick() {
+  const p = pool();
+  if (!p.length) return null;
+  const fresh = p.filter(it => !recent.includes(it.id));
+  const cand = fresh.length ? fresh : p;
+  const w = cand.map(it => {
+    if (!ui.smart) return 1;
+    const r = prog[it.id];
+    if (!r) return 1.6;
+    return 0.25 + (1 - r.c / r.n) * 3 + (r.ok ? 0 : 1.5) + (r.streak >= 3 ? -0.15 : 0);
+  });
+  let x = Math.random() * w.reduce((a, b) => a + b, 0);
+  for (let i = 0; i < cand.length; i++) { x -= w[i]; if (x <= 0) return cand[i]; }
+  return cand[cand.length - 1];
+}
+
+function gapHtml(it, filled) {
+  if (filled) return `<span class="gap filled" style="color:${CASE_COL[it.case] || "var(--ink)"}">${esc(it.answers[0])}</span>`;
+  return `<span class="gap">${it.base ? `<i>${esc(it.base)}</i>` : "&nbsp;"}</span>`;
+}
+
+function renderCard(filled) {
+  const it = cur;
+  if (!it) {
+    $("tag").innerHTML = "";
+    $("prompt").innerHTML = `<p class="empty">Keine Karten für diese Auswahl. Filter lockern${onlySlips ? " oder „nur Fehler“ beenden" : ""}.</p>`;
+    $("ans").disabled = true; $("goBtn").disabled = true; return;
+  }
+  $("ans").disabled = false; $("goBtn").disabled = false;
+  const r = prog[it.id];
+  const seen = r ? `${r.c}/${r.n} richtig` : "neu";
+  if (it.mode === "gaps") {
+    $("tag").innerHTML = `<b>${esc(it.level)}</b><span>${esc(it.topic)}</span><span class="count">${seen}</span>`;
+    $("prompt").innerHTML = `<p class="sent">${esc(it.before)}${gapHtml(it, filled)}${esc(it.after)}</p><p class="en">${esc(it.english)}</p>`;
+  } else if (it.mode === "sent") {
+    $("tag").innerHTML = `<b>${esc(it.trigger)}</b><span>${esc(it.ttype)}</span><span class="count">${seen}</span>`;
+    const en = (ui.enFirst || filled) ? `<p class="en">${esc(it.english)}</p>` : "";
+    $("prompt").innerHTML = `<p class="sent">${esc(it.before)}${gapHtml(it, filled)}${esc(it.after)}</p>${en}<div class="hint"><span class="chip">${esc(it.noun)}${it.plural ? " (Pl.)" : ""}</span><span class="chip">${esc(it.article)}</span></div>`;
+  } else {
+    $("tag").innerHTML = `<b>Plural</b><span>${esc(it.english)}</span><span class="count">${seen}</span>`;
+    $("prompt").innerHTML = `<p class="big">${esc(it.article)} ${esc(it.singular)}</p><p class="sent">die ${filled ? `<span class="gap filled" style="color:var(--gen)">${esc(it.answers[0])}</span>` : `<span class="gap">&nbsp;</span>`}</p>`;
+  }
+}
+
+function describe(it) {
+  const p = [it.type || "", it.case].filter(Boolean);
+  if (it.gn === "pl") p.push("Plural"); else if (it.gn !== "-") p.push(SLOT[it.gn], "Singular");
+  return p.join(" · ");
+}
+
+/* checks, ported from the notebook (+ ae/oe/ue/ss accepted) */
+function checkWord(user, ans) {
+  const a = norm(user);
+  if (a === ans || translit(a) === translit(ans)) return "exact";
+  if (low(a) === low(ans) || low(translit(a)) === low(translit(ans))) return "case";
+  return null;
+}
+function checkSent(user, answers) {
+  const a = norm(user), sp = a.indexOf(" ");
+  const art = sp < 0 ? a : a.slice(0, sp), noun = sp < 0 ? "" : a.slice(sp + 1);
+  for (const x of answers) {
+    const s2 = x.indexOf(" "), xa = s2 < 0 ? x : x.slice(0, s2), xn = s2 < 0 ? "" : x.slice(s2 + 1);
+    if (low(translit(art)) === low(translit(xa)) && translit(noun) === translit(xn)) return "exact";
+  }
+  if (answers.some(x => low(translit(a)) === low(translit(x)))) return "case";
+  return null;
+}
+function checkPlural(user, correct) {
+  let a = norm(user);
+  if (low(a).startsWith("die ")) a = a.slice(4);
+  if (a === correct) return [true, null];
+  if (a === translit(correct)) return [true, `Mit Umlaut geschrieben: ${correct}`];
+  if ([low(correct), low(translit(correct))].includes(low(a))) return [true, `Achte auf die Großschreibung: ${correct}`];
+  if (strip(a) === strip(correct) || translit(a) === translit(correct)) {
+    if (strip(correct) === correct) return [false, "No umlaut here!"];
+    return [false, strip(a) === a ? "Umlaut missing!" : "Umlaut on the wrong vowel!"];
+  }
+  return [false, null];
+}
+
+function grade(user, gaveUp) {
+  const it = cur;
+  let ok = false, notes = [];
+  if (!gaveUp) {
+    if (it.mode === "gaps") {
+      const r = checkWord(user, it.answers[0]); ok = !!r;
+      if (r === "case" && it.type === "n-Deklination") notes.push(`Nomen schreibt man groß: „${it.answers[0]}“`);
+    } else if (it.mode === "sent") {
+      const r = checkSent(user, it.answers); ok = !!r;
+      if (r === "case") notes.push(`Achte auf die Großschreibung: „${it.answers[0]}“`);
+    } else {
+      const [o, n] = checkPlural(user, it.answers[0]); ok = o; if (n) notes.push(n);
+    }
+  }
+  const r = prog[it.id] || {n: 0, c: 0, streak: 0};
+  r.n++; if (ok) { r.c++; r.streak++; } else r.streak = 0;
+  r.ok = ok; r.last = Date.now(); prog[it.id] = r;
+  slips = slips.filter(s => s.id !== it.id);
+  if (!ok) slips.unshift({id: it.id, you: gaveUp ? "—" : norm(user)});
+  saveProg();
+  sess.n++; if (ok) { sess.c++; sess.streak++; } else sess.streak = 0;
+  recent = [it.id, ...recent].slice(0, Math.min(8, Math.floor(pool().length / 2)));
+
+  answered = true;
+  renderCard(true);
+  let h = ok ? `<p class="verdict ok">Richtig!</p>` : `<p class="verdict bad">${gaveUp ? "Lösung" : "Leider falsch"}${!gaveUp && user ? ` <span style="color:var(--mute);font-weight:500">(du: ${esc(norm(user))})</span>` : ""}</p>`;
+  notes.forEach(n => h += `<p class="note">${esc(n)}</p>`);
+  if (it.mode === "gaps") {
+    h += `<p><b style="color:${CASE_COL[it.case]}">${esc(it.answers[0])}</b> · ${esc(describe(it))}</p><p class="why"><b>Grund:</b> ${esc(it.reason)}</p>`;
+  } else if (it.mode === "sent") {
+    h += `<p><b style="color:${CASE_COL[it.case]}">${esc(it.case)}</b> ← ${esc(it.trigger)} (${esc(it.ttype)})</p>`;
+    if (it.answers.length > 1) h += `<p class="why">Beide Formen sind korrekt: ${it.answers.map(esc).join(" / ")}</p>`;
+  } else {
+    h += `<p><b style="color:var(--gen)">die ${esc(it.answers[0])}</b></p><p class="why"><b>Regel:</b> ${esc(PLURAL_RULES[it.pattern][1])}</p>`;
+  }
+  $("fb").innerHTML = h; $("fb").classList.add("on");
+  $("ans").readOnly = true; $("goBtn").textContent = "Weiter"; $("skipBtn").hidden = true;
+  $("goBtn").focus({preventScroll: true});
+  renderSess(); renderStats();
+}
+
+function next() {
+  cur = pick(); answered = false;
+  $("fb").classList.remove("on"); $("fb").innerHTML = "";
+  $("ans").value = ""; $("ans").readOnly = false; $("goBtn").textContent = "Prüfen"; $("skipBtn").hidden = false;
+  renderCard(false);
+  if (cur && matchMedia("(pointer:fine)").matches) $("ans").focus({preventScroll: true});
+}
+
+function renderSess() {
+  $("sessScore").textContent = `Heute: ${sess.c} / ${sess.n}${sess.n ? ` (${Math.round(sess.c / sess.n * 100)} %)` : ""}`;
+  $("sessStreak").textContent = sess.streak >= 3 ? `${sess.streak} in Folge` : "";
+}
+
+function agg(items, key) {
+  const m = new Map();
+  for (const it of items) {
+    const r = prog[it.id]; if (!r) continue;
+    const k = key(it), a = m.get(k) || [0, 0]; a[0] += r.c; a[1] += r.n; m.set(k, a);
+  }
+  return m;
+}
+function heatCell(a, col) {
+  if (!a) return `<td class="na">–</td>`;
+  const p = a[0] / a[1];
+  const tone = p >= .8 ? "var(--ok)" : p >= .5 ? "var(--gen)" : "var(--bad)";
+  return `<td style="background:color-mix(in srgb, ${col} 14%, var(--bg));box-shadow:inset 0 -4px 0 ${tone}" title="${a[0]}/${a[1]}">${Math.round(p * 100)}%</td>`;
+}
+function barsHtml(m, label) {
+  const rows = [...m.entries()].sort((x, y) => x[1][0] / x[1][1] - y[1][0] / y[1][1]);
+  if (!rows.length) return `<p class="empty" style="padding:4px 0">Noch keine Antworten in diesem Modus.</p>`;
+  return rows.map(([k, [c, n]]) => {
+    const p = c / n, col = p >= .8 ? "var(--ok)" : p >= .5 ? "var(--gen)" : "var(--bad)";
+    return `<div class="bar"><span title="${esc(label(k))}">${esc(label(k))}</span><span class="t"><i style="width:${Math.max(3, p * 100)}%;background:${col}"></i></span><span>${c}/${n}</span></div>`;
+  }).join("");
+}
+
+function renderStats() {
+  const m = ui.mode, items = D[m];
+  if (m === "plural") {
+    $("heatTitle").textContent = "Schwachstellen";
+    $("heatSub").textContent = "Trefferquote nach Genus, aus allen bisherigen Antworten.";
+    const g = agg(items, it => it.article);
+    $("heat").innerHTML = `<table class="heat"><tr>${["der", "die", "das"].map(a => `<th>${a}</th>`).join("")}</tr><tr>${["der", "die", "das"].map(a => heatCell(g.get(a), "var(--gen)")).join("")}</tr></table>`;
+    $("barsTitle").textContent = "Nach Pluralmuster";
+    $("bars").innerHTML = barsHtml(agg(items, it => it.pattern), k => PLURAL_RULES[k][0]);
+  } else {
+    $("heatTitle").textContent = "Schwachstellen";
+    $("heatSub").textContent = "Trefferquote nach Fall und Genus. Die Linie: grün gut, gold mittel, rot üben.";
+    const g = agg(items, it => it.case + "|" + it.gn);
+    const cols = m === "gaps" ? ["m", "f", "n", "pl", "-"] : ["m", "f", "n", "pl"];
+    $("heat").innerHTML = `<table class="heat"><tr><th></th>${cols.map(s => `<th title="${SLOT[s]}">${SLOT_SHORT[s]}</th>`).join("")}</tr>${CASE_LIST.map(c => `<tr><th class="c"><span class="dot" style="background:${CASE_COL[c]}"></span>${c.slice(0, 3)}</th>${cols.map(s => heatCell(g.get(c + "|" + s), CASE_COL[c])).join("")}</tr>`).join("")}</table>`;
+    if (m === "gaps") { $("barsTitle").textContent = "Nach Wortart"; $("bars").innerHTML = barsHtml(agg(items, it => it.type), k => k); }
+    else { $("barsTitle").textContent = "Nach Auslöser"; $("bars").innerHTML = barsHtml(agg(items, it => it.ttype.replace(/ \(.*\)$/, "")), k => k); }
+  }
+  const byId = new Map(items.map(it => [it.id, it]));
+  const mine = slips.filter(s => byId.has(s.id)).slice(0, 8);
+  $("slips").innerHTML = mine.length ? mine.map(s => {
+    const it = byId.get(s.id);
+    const q = it.mode === "plural" ? `${it.article} ${it.singular} → die ${it.answers[0]}` : `${it.before}[${it.answers[0]}]${it.after}`;
+    return `<li>${esc(q)}<small>du: ${esc(s.you)}</small></li>`;
+  }).join("") : `<li style="border:0;padding:0;color:var(--mute)">Keine offenen Fehler. Schön!</li>`;
+  $("slipsBtn").textContent = onlySlips ? "Alle Karten üben" : "Nur diese üben";
+  $("slipsBtn").disabled = !onlySlips && !mine.length;
+}
+
+function setMode(m) {
+  ui.mode = m; onlySlips = false; recent = []; saveUi();
+  document.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-selected", t.dataset.mode === m));
+  renderFilters(); renderStats(); next();
+}
+
+function showErrs(prefix) {
+  $("syncMsg").innerHTML = prefix ? `${esc(prefix)}${loadErrs.length ? `<ul>${loadErrs.slice(0, 8).map(e => `<li>${esc(e)}</li>`).join("")}</ul>${loadErrs.length > 8 ? `… und ${loadErrs.length - 8} weitere` : ""}` : ""}` : "";
+}
+
+function applyNew(t, from, quiet) {
+  const before = {gaps: D.gaps.length, sent: D.sent.length, plural: D.plural.length};
+  const when = new Date().toLocaleDateString("de-DE", {day: "numeric", month: "short"}) + " " + new Date().toLocaleTimeString("de-DE", {hour: "2-digit", minute: "2-digit"});
+  useTexts(t, from, when);
+  store.set("adb.corpus", {t, from, at: when});
+  const diff = ["gaps", "sent", "plural"].map(k => D[k].length - before[k]);
+  const added = diff.reduce((a, b) => a + b, 0);
+  if (quiet && !added && !loadErrs.length) { showErrs(""); renderFilters(); renderStats(); return; }
+  showErrs((added > 0 ? `+${added} neue Karten. ` : added < 0 ? `${added} Karten entfernt. ` : "Schon aktuell. ") + (loadErrs.length ? `${loadErrs.length} Zeile(n) übersprungen:` : ""));
+  renderFilters(); renderStats(); if (!answered) next();
+}
+
+async function fetchText(name) {
+  for (const base of [RAW, "./"]) {
+    try {
+      const r = await fetch(base + name, {cache: "no-store"});
+      if (r.ok) { const t = await r.text(); if (t.includes("\t")) return t; }
+    } catch (e) {}
+  }
+  throw new Error(name);
+}
+
+async function sync(quiet) {
+  $("syncBtn").disabled = true; $("syncBtn").textContent = "…";
+  try {
+    const [b1c1, sent, plural] = await Promise.all([fetchText(FILES.b1c1), fetchText(FILES.sent), fetchText(FILES.plural)]);
+    applyNew({b1c1, sent, plural}, "GitHub", quiet);
+  } catch (e) {
+    if (!quiet) showErrs(`Sync nicht möglich (offline, oder diese Seite darf GitHub nicht erreichen). Die gespeicherte Kopie bleibt aktiv. Alternative: Dateien unten laden.`);
+  }
+  $("syncBtn").disabled = false; $("syncBtn").textContent = "Sync";
+}
+
+$("syncBtn").addEventListener("click", () => sync(false));
+$("fileIn").addEventListener("change", async e => {
+  const t = Object.assign({}, texts);
+  let n = 0;
+  for (const f of e.target.files) {
+    const txt = await f.text(), head = txt.split("\n")[0];
+    if (/\bgerman\b/.test(head) && /\blevel\b/.test(head)) { t.b1c1 = txt; n++; }
+    else if (/\btrigger\b/.test(head)) { t.sent = txt; n++; }
+    else if (/\bpattern\b/.test(head)) { t.plural = txt; n++; }
+  }
+  if (n) applyNew(t, "Datei"); else showErrs("Keine passende TSV-Datei erkannt (Kopfzeile prüfen).");
+  e.target.value = "";
+});
+document.querySelector(".tabs").addEventListener("click", e => { const t = e.target.closest(".tab"); if (t) setMode(t.dataset.mode); });
+$("frow").addEventListener("change", e => {
+  const el = e.target;
+  if (el.id === "f-smart") ui.smart = el.checked;
+  else if (el.id === "f-en") { ui.enFirst = el.checked; if (!answered) renderCard(false); }
+  else if (el.dataset.key) { ui.f[ui.mode][el.dataset.key] = el.value || undefined; recent = []; renderFilters(); next(); }
+  saveUi(); renderFilters();
+});
+$("ansForm").addEventListener("submit", e => {
+  e.preventDefault();
+  if (!cur) return;
+  if (answered) { next(); return; }
+  const v = $("ans").value;
+  if (!norm(v)) { $("ans").focus(); return; }
+  grade(v, false);
+});
+$("skipBtn").addEventListener("click", () => { if (cur && !answered) grade("", true); });
+$("keys").addEventListener("pointerdown", e => { if (e.target.closest(".key")) e.preventDefault(); });
+$("keys").addEventListener("click", e => {
+  const k = e.target.closest(".key"); if (!k || answered) return;
+  const inp = $("ans"), s = inp.selectionStart ?? inp.value.length, en = inp.selectionEnd ?? s;
+  inp.value = inp.value.slice(0, s) + k.dataset.k + inp.value.slice(en);
+  inp.focus(); inp.setSelectionRange(s + 1, s + 1);
+});
+$("slipsBtn").addEventListener("click", () => { onlySlips = !onlySlips; recent = []; renderFilters(); renderStats(); next(); });
+$("resetBtn").addEventListener("click", () => { $("resetAsk").hidden = false; });
+$("resetNo").addEventListener("click", () => { $("resetAsk").hidden = true; });
+$("resetYes").addEventListener("click", () => { prog = {}; slips = []; saveProg(); $("resetAsk").hidden = true; renderStats(); renderCard(answered); });
+
+if (loadErrs.length) showErrs(`${loadErrs.length} Zeile(n) im Korpus übersprungen:`);
+setMode(D[ui.mode] ? ui.mode : "gaps");
+if (navigator.onLine !== false) sync(true);
+}
+</script>
+</body>
+</html>
