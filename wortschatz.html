@@ -14,8 +14,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* Same desk as the drills: plum-black ground, paper ink, one card at a time.
-   Article colours follow the classroom code: der blue, die coral, das green. */
-:root{color-scheme:dark;--bg:#16121a;--sf:#221b27;--sf2:#2c2332;--line:#3d3346;--ink:#f3ece6;--mute:#b9adbb;--der:#8ab4ff;--die:#ff8f7d;--das:#7fd9a5;--gold:#f3c76a;--ok:#7fd9a5;--bad:#ff8f7d}
+   Article/case colours avoid the feedback colours (green right, coral wrong, gold almost): der violet, die pink, das turquoise, Gen beige. */
+:root{color-scheme:dark;--bg:#16121a;--sf:#221b27;--sf2:#2c2332;--line:#3d3346;--ink:#f3ece6;--mute:#b9adbb;--der:#b69cff;--die:#f590d6;--das:#5fd3e6;--gen:#e6c49a;--gold:#f3c76a;--focus:#d8d0e0;--ok:#7fd9a5;--bad:#ff8f7d}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
 body{font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -34,7 +34,7 @@ h2 small{font:500 14px Barlow,sans-serif;color:var(--mute);margin-left:6px}
 .btn.main{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
 .btn.small{min-height:36px;padding:0 12px;font-size:14px}
 .btn.wide{width:100%}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--der);outline-offset:2px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 .link{background:none;border:0;color:var(--mute);cursor:pointer;padding:8px 2px;min-height:44px}
 .panel{background:var(--sf);border:1px solid var(--line);border-radius:20px;padding:18px}
 .panel+.panel,.panel+.unit,.unit+.unit{margin-top:14px}
@@ -159,7 +159,7 @@ footer code{overflow-wrap:anywhere}
 .gap{display:inline-block;min-width:4.5em;border-bottom:3px solid var(--mute);padding:0 4px;text-align:center;line-height:1.25}
 .gap i{font-style:normal;font-size:.68em;color:var(--mute);font-weight:500}
 .gap.filled{border-color:currentColor;font-weight:600}
-.c-Nom{color:var(--der)}.c-Akk{color:var(--die)}.c-Dat{color:var(--das)}.c-Gen{color:var(--gold)}
+.c-Nom{color:var(--der)}.c-Akk{color:var(--die)}.c-Dat{color:var(--das)}.c-Gen{color:var(--gen)}
 .chip.c-Nom,.chip.c-Akk,.chip.c-Dat,.chip.c-Gen{border-color:currentColor}
 .sol{flex-wrap:wrap}.sol .chip{font:600 15px/1.4 Barlow,sans-serif}
 .de-prompt{display:flex;align-items:center;gap:12px}
@@ -839,7 +839,7 @@ Kopf hoch!	Chin up!		Ermutigung, wenn jemand traurig ist.	Du hast die Stelle nic
 </script>
 <script>
 {
-const BUILD = "7.12. 14:05 (1× / 0,75×)";
+const BUILD = "7.12. 14:15 (neue Farben)";
 const RAW = "https://raw.githubusercontent.com/hp-t00ls/auf_deutsch_bitte.../main/";
 const FILES = {words: "vocab_words.tsv", cases: "vocab_cases.tsv", expr: "vocab_expressions.tsv"};
 const BATCH = 50, ROUND = 10, MASTER = 4, MC_CAP = 2, REVIEW_MAX = 15;
