@@ -946,14 +946,16 @@ function say(text) {
   if (!f) return;
   if (!player) player = new Audio();
   player.pause();
+  const rate = meta.speed || 1;
   player.src = AUD.base + f;
-  player.playbackRate = (meta.rate || .95) / .95;
+  player.defaultPlaybackRate = rate; player.playbackRate = rate;
+  player.onloadedmetadata = () => { player.playbackRate = rate; };
   player.play().catch(() => {});
 }
 function voicePanel() {
-  const rate = meta.rate || .95;
+  const rate = meta.speed || 1;
   const note = AUD.base ? "Stimme: Thorsten (Aufnahme). Neue Wörter werden nach dem nächsten GitHub-Lauf aufgenommen." : "Aufnahmen werden geladen … (offline oder noch nicht erzeugt: dann gibt es keinen Ton).";
-  return `<div class="voice"><label>Tempo<select id="rateSel">${[[.75, "Langsam"], [.85, "Ruhig"], [.95, "Normal"], [1.05, "Schnell"]].map(([r, l]) => `<option value="${r}"${Math.abs(r - rate) < .01 ? " selected" : ""}>${l}</option>`).join("")}</select></label>
+  return `<div class="voice"><label>Tempo<select id="rateSel">${[[.8, "Langsam"], [.9, "Ruhig"], [1, "Normal"], [1.15, "Schnell"]].map(([r, l]) => `<option value="${r}"${Math.abs(r - rate) < .01 ? " selected" : ""}>${l}</option>`).join("")}</select></label>
   <button class="btn small" type="button" data-act="say" data-say="Das kommt darauf an, ob ich heute rechtzeitig fertig werde.">Testen</button></div>
   <p class="sub">${esc(note)}</p>`;
 }
@@ -1424,7 +1426,7 @@ view.addEventListener("click", e => {
 });
 view.addEventListener("change", e => {
   if (e.target.id === "speakChk") { meta.speak = e.target.checked; save(); }
-  else if (e.target.id === "rateSel") { meta.rate = +e.target.value; save(); say("Das kommt darauf an."); }
+  else if (e.target.id === "rateSel") { meta.speed = +e.target.value; save(); say("Das kommt darauf an."); }
 });
 view.addEventListener("submit", e => {
   e.preventDefault();
