@@ -82,13 +82,12 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", help="Piper .onnx voice model")
     ap.add_argument("--fake", action="store_true", help="write short silent files instead of speech")
-    ap.add_argument("--length-scale", type=float, default=1.25, help=">1 speaks slower (learner pace)")
+    ap.add_argument("--length-scale", type=float, default=1.05, help=">1 speaks a little slower")
     args = ap.parse_args()
     if not args.fake and not args.model:
         ap.error("--model is required (or --fake)")
 
-    # the pace is part of the voice id, so changing it re-records everything
-    voice_name = "fake" if args.fake else f"{Path(args.model).stem}@{args.length_scale:g}"
+    voice_name = "fake" if args.fake else Path(args.model).stem
     AUDIO.mkdir(exist_ok=True)
     index_path = AUDIO / "index.json"
     old = json.loads(index_path.read_text(encoding="utf-8")) if index_path.exists() else {}
@@ -104,7 +103,7 @@ def main():
             from piper import PiperVoice
             from piper.config import SynthesisConfig
         voice = PiperVoice.load(args.model)
-        syn = SynthesisConfig(length_scale=args.length_scale, sentence_silence=0.4)
+        syn = SynthesisConfig(length_scale=args.length_scale, sentence_silence=0.25)
 
     files, made = {}, 0
     for n, text in enumerate(texts, 1):
