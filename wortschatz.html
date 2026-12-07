@@ -203,6 +203,8 @@ kbd.hk{display:none}
 .voice label{display:grid;gap:3px;font-size:13px;color:var(--mute)}
 .voice select{min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--sf2);padding:0 8px;font-size:15px;width:100%}
 .voice .btn{min-height:40px}
+.spk{position:relative}
+.spk.slow-next::after{content:"½";position:absolute;right:-5px;top:-6px;font:600 11px/1 Barlow,sans-serif;background:var(--gold);color:var(--bg);border-radius:999px;padding:2px 4px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
 </head>
@@ -941,22 +943,33 @@ async function loadAudioIndex() {
   }
   if (location.hash === "" || location.hash === "#/") renderHome();
 }
-function say(text) {
+const SLOW = .75;
+let lastSpk = {el: null, slow: false};
+function say(text, slow) {
   const f = text && AUD.base && AUD.files[text];
   if (!f) return;
-  if (!player) player = new Audio();
-  player.pause();
-  const rate = meta.speed || 1;
+  const rate = slow ? SLOW : 1;
+  if (player) { player.pause(); player.removeAttribute("src"); }
+  player = new Audio();                     // fresh element: no leftover rate from the last clip
+  player.preservesPitch = true;
+  player.defaultPlaybackRate = rate;
+  player.playbackRate = rate;
+  const keep = () => { if (player.playbackRate !== rate) player.playbackRate = rate; };
+  ["loadedmetadata", "canplay", "playing"].forEach(ev => player.addEventListener(ev, keep));
   player.src = AUD.base + f;
-  player.defaultPlaybackRate = rate; player.playbackRate = rate;
-  player.onloadedmetadata = () => { player.playbackRate = rate; };
   player.play().catch(() => {});
 }
+function spkClick(el) {
+  const slow = lastSpk.el === el && !lastSpk.slow;   // 1st tap normal, 2nd tap slow, 3rd normal …
+  if (lastSpk.el && lastSpk.el !== el) lastSpk.el.classList.remove("slow-next");
+  lastSpk = {el, slow};
+  el.classList.toggle("slow-next", !slow);
+  el.setAttribute("aria-label", slow ? "Anhören (nochmal tippen: normal)" : "Anhören (nochmal tippen: langsam)");
+  say(el.dataset.say, slow);
+}
 function voicePanel() {
-  const rate = meta.speed || 1;
-  const note = AUD.base ? "Stimme: Thorsten (Aufnahme). Neue Wörter werden nach dem nächsten GitHub-Lauf aufgenommen." : "Aufnahmen werden geladen … (offline oder noch nicht erzeugt: dann gibt es keinen Ton).";
-  return `<div class="voice"><label>Tempo<select id="rateSel">${[[.8, "Langsam"], [.9, "Ruhig"], [1, "Normal"], [1.15, "Schnell"]].map(([r, l]) => `<option value="${r}"${Math.abs(r - rate) < .01 ? " selected" : ""}>${l}</option>`).join("")}</select></label>
-  <button class="btn small" type="button" data-act="say" data-say="Das kommt darauf an, ob ich heute rechtzeitig fertig werde.">Testen</button></div>
+  const note = AUD.base ? "Stimme: Thorsten (Aufnahme). Lautsprecher: 1× tippen = normal, 2× tippen = langsam." : "Aufnahmen werden geladen … (offline oder noch nicht erzeugt: dann gibt es keinen Ton).";
+  return `<div class="voice"><button class="btn small" type="button" data-act="say" data-say="Das kommt darauf an, ob ich heute rechtzeitig fertig werde.">Stimme testen</button></div>
   <p class="sub">${esc(note)}</p>`;
 }
 
@@ -1386,7 +1399,7 @@ view.addEventListener("click", e => {
   const el = e.target.closest("[data-act]");
   if (!el) return;
   const a = el.dataset.act;
-  if (a === "say") { e.stopPropagation(); say(el.dataset.say); return; }
+  if (a === "say") { e.stopPropagation(); spkClick(el); return; }
   if (a === "home") go("#/");
   else if (a === "batch") go("#/b/" + el.dataset.id);
   else if (a === "round") startRound(batches[el.dataset.id]);
@@ -1426,7 +1439,6 @@ view.addEventListener("click", e => {
 });
 view.addEventListener("change", e => {
   if (e.target.id === "speakChk") { meta.speak = e.target.checked; save(); }
-  else if (e.target.id === "rateSel") { meta.speed = +e.target.value; save(); say("Das kommt darauf an."); }
 });
 view.addEventListener("submit", e => {
   e.preventDefault();
