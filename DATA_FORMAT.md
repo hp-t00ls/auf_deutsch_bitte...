@@ -46,7 +46,9 @@ An English phrase and its most common German equivalent: an idiomatic equivalent
 | `german` | yes | The most common German equivalent, full sentence with punctuation | `Ich verstehe nur Bahnhof.` |
 | `english` | yes | The English expression | `It's all Greek to me.` |
 | `alt` | no | Other accepted German versions, separated by `;` | `Das ist mir Wurst.` |
-| `note` | no | Grammar, register or usage note | `umgangssprachlich` |
+| `note` | yes | How it's used: register, typical continuation, grammar | `Oft weiter mit „ob …“ (Verb am Ende).` |
+| `example_de` | yes | A short context, ideally a mini-dialogue with „–“, showing the expression in use | `Kommst du mit? – Das kommt darauf an, ob ich rechtzeitig fertig werde.` |
+| `example_en` | yes | Translation of the context | `Are you coming? – That depends on whether I finish in time.` |
 
 ## Turning your own notes into these files
 
@@ -54,6 +56,6 @@ Give Claude your raw material in any form: course handouts, word lists, photos o
 
 1. Normalise nouns to `article + singular` and add the plural.
 2. Fill `info` with preposition + case for verbs and adjectives.
-3. Write one natural example sentence and one case sentence for each word (gap with a declined article, pronoun or adjective, mixing all four cases).
+3. Write one natural example sentence and one case sentence for each word, and a short dialogue context plus usage note for each expression (gap with a declined article, pronoun or adjective, mixing all four cases).
 4. Drop duplicates of words already in the files.
 5. Output complete TSV rows, ready to paste at the bottom of each file. Keep words and their case rows in matching batches of 50.
