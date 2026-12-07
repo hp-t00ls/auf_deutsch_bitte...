@@ -204,7 +204,7 @@ kbd.hk{display:none}
 .voice select{min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--sf2);padding:0 8px;font-size:15px;width:100%}
 .voice .btn{min-height:40px}
 .spk{position:relative}
-.spk.slow-next::after{content:"½";position:absolute;right:-5px;top:-6px;font:600 11px/1 Barlow,sans-serif;background:var(--gold);color:var(--bg);border-radius:999px;padding:2px 4px}
+.spk.slow-next::after{content:"0,5×";position:absolute;right:-5px;top:-6px;font:600 11px/1 Barlow,sans-serif;background:var(--gold);color:var(--bg);border-radius:999px;padding:2px 4px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
 </head>
@@ -943,12 +943,12 @@ async function loadAudioIndex() {
   }
   if (location.hash === "" || location.hash === "#/") renderHome();
 }
-const SLOW = .75;
+const NORMAL = .75, SLOW = .5;
 let lastSpk = {el: null, slow: false};
 function say(text, slow) {
   const f = text && AUD.base && AUD.files[text];
   if (!f) return;
-  const rate = slow ? SLOW : 1;
+  const rate = slow ? SLOW : NORMAL;
   if (player) { player.pause(); player.removeAttribute("src"); }
   player = new Audio();                     // fresh element: no leftover rate from the last clip
   player.preservesPitch = true;
@@ -964,11 +964,11 @@ function spkClick(el) {
   if (lastSpk.el && lastSpk.el !== el) lastSpk.el.classList.remove("slow-next");
   lastSpk = {el, slow};
   el.classList.toggle("slow-next", !slow);
-  el.setAttribute("aria-label", slow ? "Anhören (nochmal tippen: normal)" : "Anhören (nochmal tippen: langsam)");
+  el.setAttribute("aria-label", slow ? "Anhören (nochmal tippen: 0,75×)" : "Anhören (nochmal tippen: 0,5×)");
   say(el.dataset.say, slow);
 }
 function voicePanel() {
-  const note = AUD.base ? "Stimme: Thorsten (Aufnahme). Lautsprecher: 1× tippen = normal, 2× tippen = langsam." : "Aufnahmen werden geladen … (offline oder noch nicht erzeugt: dann gibt es keinen Ton).";
+  const note = AUD.base ? "Stimme: Thorsten (Aufnahme). Wiedergabe mit 0,75×; Lautsprecher nochmal tippen = 0,5× (ganz langsam)." : "Aufnahmen werden geladen … (offline oder noch nicht erzeugt: dann gibt es keinen Ton).";
   return `<div class="voice"><button class="btn small" type="button" data-act="say" data-say="Das kommt darauf an, ob ich heute rechtzeitig fertig werde.">Stimme testen</button></div>
   <p class="sub">${esc(note)}</p>`;
 }
