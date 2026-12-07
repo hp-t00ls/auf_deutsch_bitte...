@@ -1,0 +1,201 @@
+type	german	plural	english	alt	info	example_de	example_en
+n	die Entscheidung	die Entscheidungen	decision			Diese Entscheidung ist mir nicht leichtgefallen.	This decision wasn't easy for me.
+n	die Erfahrung	die Erfahrungen	experience		Erfahrungen machen	Ich habe gute Erfahrungen mit diesem Arzt gemacht.	I've had good experiences with this doctor.
+n	die Möglichkeit	die Möglichkeiten	possibility			Es gibt viele Möglichkeiten, Deutsch zu üben.	There are many ways to practise German.
+n	der Grund	die Gründe	reason		aus diesem Grund	Aus diesem Grund komme ich später.	For this reason I'll come later.
+n	die Meinung	die Meinungen	opinion	die Ansicht	meiner Meinung nach	Meiner Meinung nach ist das zu teuer.	In my opinion that's too expensive.
+n	das Ziel	die Ziele	goal, aim			Mein Ziel ist es, fließend Deutsch zu sprechen.	My goal is to speak German fluently.
+n	der Vorteil	die Vorteile	advantage			Ein großer Vorteil der Wohnung ist die Lage.	A big advantage of the flat is the location.
+n	der Nachteil	die Nachteile	disadvantage			Der Nachteil ist, dass es keinen Balkon gibt.	The disadvantage is that there's no balcony.
+n	die Ahnung	die Ahnungen	idea, clue (keine … = no idea)		keine Ahnung haben	Ich habe keine Ahnung, wo meine Schlüssel sind.	I have no idea where my keys are.
+n	das Ergebnis	die Ergebnisse	result			Das Ergebnis der Prüfung kommt nächste Woche.	The exam result comes next week.
+n	die Lösung	die Lösungen	solution		eine Lösung finden	Wir müssen schnell eine Lösung finden.	We have to find a solution quickly.
+n	die Aufgabe	die Aufgaben	task			Diese Aufgabe ist schwieriger, als ich dachte.	This task is harder than I thought.
+n	der Zusammenhang	die Zusammenhänge	connection, context		in diesem Zusammenhang	In diesem Zusammenhang möchte ich etwas ergänzen.	In this context I'd like to add something.
+n	die Voraussetzung	die Voraussetzungen	prerequisite		Voraussetzung für + Akk	Gute Deutschkenntnisse sind eine Voraussetzung für die Stelle.	Good German is a prerequisite for the job.
+n	die Ursache	die Ursachen	cause			Die Ursache des Problems ist noch unklar.	The cause of the problem is still unclear.
+n	die Folge	die Folgen	consequence			Das hat ernste Folgen für die Umwelt.	That has serious consequences for the environment.
+n	der Unterschied	die Unterschiede	difference		zwischen + Dat	Was ist der Unterschied zwischen den beiden Wörtern?	What's the difference between the two words?
+n	die Gelegenheit	die Gelegenheiten	opportunity, occasion	die Chance		Ich nutze jede Gelegenheit, Deutsch zu sprechen.	I use every opportunity to speak German.
+n	das Verhältnis	die Verhältnisse	relationship (to sb), ratio		Verhältnis zu + Dat	Ich habe ein gutes Verhältnis zu meinen Kollegen.	I have a good relationship with my colleagues.
+n	die Absicht	die Absichten	intention			Das war nicht meine Absicht.	That wasn't my intention.
+n	der Eindruck	die Eindrücke	impression		den Eindruck haben	Ich habe den Eindruck, dass er müde ist.	I have the impression that he's tired.
+n	die Bedeutung	die Bedeutungen	meaning, importance			Welche Bedeutung hat dieses Wort?	What does this word mean?
+n	der Zweifel	die Zweifel	doubt		Zweifel an + Dat	Ich habe Zweifel an seiner Geschichte.	I have doubts about his story.
+n	die Gewohnheit	die Gewohnheiten	habit			Früh aufzustehen ist eine gute Gewohnheit.	Getting up early is a good habit.
+n	der Alltag		everyday life		im Alltag	Im Alltag spreche ich fast nur Deutsch.	In everyday life I speak almost only German.
+v	sich entscheiden		to decide (on)		für + Akk · entschied, hat entschieden	Ich habe mich für den Job in Berlin entschieden.	I decided on the job in Berlin.
+v	sich beschäftigen		to deal with, to occupy oneself with		mit + Dat	Ich beschäftige mich gerade mit der deutschen Grammatik.	I'm working on German grammar at the moment.
+v	sich erinnern		to remember		an + Akk	Erinnerst du dich an unseren ersten Urlaub?	Do you remember our first holiday?
+v	sich gewöhnen		to get used to		an + Akk	Ich habe mich an das Wetter gewöhnt.	I've got used to the weather.
+v	sich kümmern		to take care of, to look after		um + Akk	Wer kümmert sich um die Katze?	Who's looking after the cat?
+v	abhängen		to depend (on)		von + Dat · hing ab, hat abgehangen	Das hängt vom Wetter ab.	That depends on the weather.
+v	sich verlassen		to rely on		auf + Akk · verließ, hat verlassen	Auf ihn kann man sich verlassen.	You can rely on him.
+v	teilnehmen		to take part, to participate		an + Dat · nahm teil, hat teilgenommen	Ich nehme an einem Deutschkurs teil.	I'm taking part in a German course.
+v	vermeiden		to avoid		vermied, hat vermieden	Ich versuche, Fehler zu vermeiden.	I try to avoid mistakes.
+v	erledigen		to get (sth) done			Ich muss heute noch einiges erledigen.	I still have a few things to get done today.
+v	behaupten		to claim			Er behauptet, dass er nichts davon wusste.	He claims he knew nothing about it.
+v	vorschlagen		to suggest		schlug vor, hat vorgeschlagen	Ich schlage vor, dass wir morgen weitermachen.	I suggest we carry on tomorrow.
+v	überzeugen		to convince		von + Dat	Du hast mich überzeugt.	You've convinced me.
+v	sich beschweren		to complain		über + Akk · bei + Dat	Die Nachbarn haben sich über den Lärm beschwert.	The neighbours complained about the noise.
+v	verzichten		to do without, to give up		auf + Akk	Ich verzichte diese Woche auf Zucker.	I'm going without sugar this week.
+adj	zuverlässig		reliable			Sie ist eine sehr zuverlässige Kollegin.	She's a very reliable colleague.
+adj	anstrengend		exhausting, tiring			Die Reise war ziemlich anstrengend.	The trip was pretty exhausting.
+adj	selbstverständlich		of course, self-evident			Das ist doch selbstverständlich!	That goes without saying!
+adj	vorsichtig		careful			Sei vorsichtig, die Straße ist glatt.	Be careful, the road is slippery.
+adj	zufrieden		satisfied, content		mit + Dat	Ich bin mit meiner neuen Wohnung sehr zufrieden.	I'm very happy with my new flat.
+adv	eigentlich		actually			Eigentlich wollte ich heute früher gehen.	Actually I wanted to leave earlier today.
+adv	allerdings		however, admittedly			Das Hotel war schön, allerdings etwas laut.	The hotel was nice, though a bit noisy.
+adv	trotzdem		nevertheless, anyway	dennoch	Verb direkt danach	Es regnete, trotzdem sind wir spazieren gegangen.	It was raining, but we went for a walk anyway.
+adv	inzwischen		meanwhile, by now	mittlerweile		Inzwischen verstehe ich fast alles.	By now I understand almost everything.
+konj	obwohl		although		Verb am Ende	Obwohl ich müde war, bin ich mitgekommen.	Although I was tired, I came along.
+n	die Verantwortung		responsibility		Verantwortung übernehmen	Ich übernehme die Verantwortung dafür.	I take responsibility for it.
+n	der Vorschlag	die Vorschläge	suggestion, proposal		einen Vorschlag machen	Hast du einen besseren Vorschlag?	Do you have a better suggestion?
+n	die Entwicklung	die Entwicklungen	development			Die Entwicklung der Stadt ist beeindruckend.	The city's development is impressive.
+n	die Herausforderung	die Herausforderungen	challenge			Der Umzug war eine echte Herausforderung.	The move was a real challenge.
+n	das Verständnis		understanding		Verständnis für + Akk	Danke für Ihr Verständnis.	Thank you for your understanding.
+n	die Ansicht	die Ansichten	view (opinion)	die Meinung	anderer Ansicht sein	Da bin ich anderer Ansicht.	I take a different view on that.
+n	der Zustand	die Zustände	condition, state (of sth)			Das Auto ist in einem guten Zustand.	The car is in good condition.
+n	die Beziehung	die Beziehungen	relationship			Die beiden haben eine gute Beziehung.	The two of them have a good relationship.
+n	die Bedingung	die Bedingungen	condition (requirement)		unter einer Bedingung	Ich komme mit, aber unter einer Bedingung.	I'll come, but on one condition.
+n	der Zweck	die Zwecke	purpose			Zu welchem Zweck brauchst du das Geld?	What do you need the money for?
+n	die Rücksicht		consideration (for others)		Rücksicht nehmen auf + Akk	Bitte nimm Rücksicht auf die Nachbarn.	Please be considerate of the neighbours.
+n	der Aufwand		effort, expense			Der Aufwand hat sich gelohnt.	The effort was worth it.
+n	die Kenntnis	die Kenntnisse	knowledge (mostly plural: skills)			Er hat gute Kenntnisse in Mathematik.	He has good knowledge of maths.
+n	der Fortschritt	die Fortschritte	progress		Fortschritte machen	Du machst große Fortschritte!	You're making great progress!
+n	die Rechnung	die Rechnungen	bill, invoice			Die Rechnung, bitte!	The bill, please!
+n	die Anmeldung	die Anmeldungen	registration			Die Anmeldung beim Bürgeramt hat lange gedauert.	Registering at the citizens' office took a long time.
+n	die Behörde	die Behörden	(public) authority, office			Für den Pass muss ich zur Behörde.	I have to go to the authorities for my passport.
+n	der Antrag	die Anträge	application (form)		einen Antrag stellen auf + Akk	Ich habe einen Antrag auf Elterngeld gestellt.	I've applied for parental allowance.
+n	die Frist	die Fristen	deadline			Die Frist endet am Freitag.	The deadline is Friday.
+n	der Termin	die Termine	appointment			Ich habe morgen einen Termin beim Arzt.	I have a doctor's appointment tomorrow.
+n	die Wirkung	die Wirkungen	effect (of a medicine, measure)			Das Medikament zeigt sofort Wirkung.	The medicine takes effect immediately.
+n	das Gefühl	die Gefühle	feeling			Ich habe ein gutes Gefühl dabei.	I have a good feeling about it.
+n	die Rede	die Reden	speech		eine Rede halten	Sie hat eine beeindruckende Rede gehalten.	She gave an impressive speech.
+n	der Streit	die Streitigkeiten	argument, dispute		Streit haben	Sie hatten Streit wegen des Geldes.	They had an argument about the money.
+n	das Gespräch	die Gespräche	conversation			Das Gespräch mit dem Chef lief gut.	The conversation with the boss went well.
+v	sich bewerben		to apply (for a job)		um + Akk · bei + Dat · bewarb, hat beworben	Ich bewerbe mich um eine Stelle bei einer Bank.	I'm applying for a job at a bank.
+v	sich bedanken		to thank, to say thank you		bei + Dat · für + Akk	Ich möchte mich bei Ihnen für die Hilfe bedanken.	I'd like to thank you for your help.
+v	sich freuen		to look forward to (auf) / to be glad about (über)		auf + Akk (Zukunft) · über + Akk (jetzt)	Ich freue mich auf das Wochenende.	I'm looking forward to the weekend.
+v	sich ärgern		to be annoyed (about)		über + Akk	Ich ärgere mich über meinen Fehler.	I'm annoyed about my mistake.
+v	sich konzentrieren		to concentrate (on)		auf + Akk	Ich kann mich heute nicht konzentrieren.	I can't concentrate today.
+v	sich unterhalten		to talk, to chat		mit + Dat · über + Akk · unterhielt, hat unterhalten	Wir haben uns lange über Politik unterhalten.	We talked about politics for a long time.
+v	bestehen		to pass (an exam); to consist of (aus)		aus + Dat · auf + Akk · bestand, hat bestanden	Ich habe die Prüfung bestanden.	I passed the exam.
+v	gelten		to be valid; to be considered (als)		als + Nom · gilt, galt, hat gegolten	Der Ausweis gilt noch zwei Jahre.	The ID is valid for two more years.
+v	beitragen		to contribute		zu + Dat · trug bei, hat beigetragen	Jeder kann etwas zum Umweltschutz beitragen.	Everyone can contribute something to protecting the environment.
+v	erwähnen		to mention			Er hat das Problem nicht erwähnt.	He didn't mention the problem.
+v	verlangen		to demand, to ask for			Der Vermieter verlangt eine hohe Kaution.	The landlord is asking for a high deposit.
+v	zögern		to hesitate			Zögern Sie nicht, mich anzurufen.	Don't hesitate to call me.
+v	sich beeilen		to hurry			Beeil dich, der Zug fährt gleich!	Hurry up, the train is about to leave!
+v	gelingen		to succeed (sth works out for sb)		+ Dat · gelang, ist gelungen	Der Kuchen ist mir gut gelungen.	My cake turned out well.
+v	vertrauen		to trust		+ Dat	Ich vertraue dir.	I trust you.
+adj	ehrlich		honest		ehrlich gesagt	Ehrlich gesagt habe ich keine Lust.	To be honest, I don't feel like it.
+adj	gründlich		thorough			Lies den Vertrag gründlich durch.	Read the contract through thoroughly.
+adj	geduldig		patient			Mein Lehrer ist sehr geduldig.	My teacher is very patient.
+adj	umständlich		cumbersome, overly complicated			Das Formular ist ziemlich umständlich.	The form is rather cumbersome.
+adj	neugierig		curious		auf + Akk	Ich bin neugierig auf das Ergebnis.	I'm curious about the result.
+adv	ohnehin		anyway (in any case)	sowieso		Ich muss ohnehin in die Stadt.	I have to go into town anyway.
+adv	außerdem		besides, furthermore	zudem		Außerdem ist die Miete zu hoch.	Besides, the rent is too high.
+adv	deshalb		that's why, therefore	deswegen; daher; darum	Verb direkt danach	Ich war krank, deshalb bin ich nicht gekommen.	I was ill, that's why I didn't come.
+konj	sobald		as soon as		Verb am Ende	Ich rufe dich an, sobald ich zu Hause bin.	I'll call you as soon as I'm home.
+konj	während		while		Verb am Ende (auch Präp. + Gen)	Während ich koche, höre ich Podcasts.	While I cook, I listen to podcasts.
+n	die Ausnahme	die Ausnahmen	exception			Keine Regel ohne Ausnahme.	There's no rule without an exception.
+n	die Gesellschaft	die Gesellschaften	society; company			Die Gesellschaft wird immer älter.	Society is getting older and older.
+n	die Umwelt		environment			Wir müssen die Umwelt schützen.	We have to protect the environment.
+n	der Zufall	die Zufälle	coincidence, chance		zufällig	Was für ein Zufall, dich hier zu treffen!	What a coincidence to meet you here!
+n	der Rat	die Ratschläge	(piece of) advice	der Ratschlag	jdm einen Rat geben	Kannst du mir einen Rat geben?	Can you give me some advice?
+n	die Sorge	die Sorgen	worry		sich Sorgen machen um + Akk	Mach dir keine Sorgen!	Don't worry!
+n	die Geduld		patience			Beim Sprachenlernen braucht man viel Geduld.	You need a lot of patience when learning languages.
+n	das Vertrauen		trust		Vertrauen zu + Dat	Ich habe volles Vertrauen zu dir.	I have complete trust in you.
+n	die Erlaubnis	die Erlaubnisse	permission			Dafür brauchst du die Erlaubnis deines Chefs.	You need your boss's permission for that.
+n	der Vertrag	die Verträge	contract		einen Vertrag unterschreiben	Ich habe den Vertrag gestern unterschrieben.	I signed the contract yesterday.
+n	die Miete	die Mieten	rent			Die Miete ist in München sehr hoch.	The rent in Munich is very high.
+n	der Vermieter	die Vermieter	landlord			Der Vermieter hat die Heizung repariert.	The landlord repaired the heating.
+n	die Kündigung	die Kündigungen	notice (of termination), cancellation			Ich habe meine Kündigung eingereicht.	I've handed in my notice.
+n	die Versicherung	die Versicherungen	insurance			Die Versicherung zahlt den Schaden.	The insurance pays for the damage.
+n	die Steuer	die Steuern	tax			Ich muss noch meine Steuern machen.	I still have to do my taxes.
+n	das Gehalt	die Gehälter	salary			Das Gehalt kommt am Monatsende.	The salary comes at the end of the month.
+n	die Stelle	die Stellen	job, position; spot		an deiner Stelle	Ich habe eine neue Stelle gefunden.	I've found a new job.
+n	die Fähigkeit	die Fähigkeiten	ability, skill			Sie hat die Fähigkeit, gut zuzuhören.	She has the ability to listen well.
+n	die Aussprache		pronunciation			Deine Aussprache ist sehr gut.	Your pronunciation is very good.
+n	der Wortschatz		vocabulary			Ich möchte meinen Wortschatz erweitern.	I want to expand my vocabulary.
+n	die Verspätung	die Verspätungen	delay		Verspätung haben	Der Zug hat zehn Minuten Verspätung.	The train is ten minutes late.
+n	der Feierabend	die Feierabende	end of the working day		Feierabend haben	Um fünf Uhr habe ich Feierabend.	I finish work at five.
+n	die Pflicht	die Pflichten	duty, obligation			Das ist deine Pflicht.	That's your duty.
+n	das Recht	die Rechte	right		Recht auf + Akk	Jeder hat das Recht auf eine Meinung.	Everyone has the right to an opinion.
+n	die Kritik	die Kritiken	criticism; review		Kritik an + Dat	Er kann keine Kritik vertragen.	He can't take criticism.
+v	sich vorstellen		to imagine (sich DAT); to introduce oneself (sich AKK)		stellte vor, hat vorgestellt	Ich kann mir das gut vorstellen.	I can easily imagine that.
+v	sich verabreden		to arrange to meet		mit + Dat	Ich habe mich mit Anna zum Essen verabredet.	I've arranged to have dinner with Anna.
+v	sich verlieben		to fall in love		in + Akk	Er hat sich in seine Nachbarin verliebt.	He fell in love with his neighbour.
+v	leiden		to suffer		unter + Dat · an + Dat · litt, hat gelitten	Viele Menschen leiden unter Stress.	Many people suffer from stress.
+v	sich wundern		to be surprised, to wonder		über + Akk	Ich wundere mich über sein Verhalten.	I'm surprised by his behaviour.
+v	warnen		to warn		vor + Dat	Ich habe dich vor dem Hund gewarnt.	I warned you about the dog.
+v	sich weigern		to refuse		+ zu + Infinitiv	Er weigert sich, die Rechnung zu bezahlen.	He refuses to pay the bill.
+v	schaffen		to manage (to do sth)			Ich habe es geschafft!	I made it!
+v	klappen		to work out (colloquial)	funktionieren		Hat alles geklappt?	Did everything work out?
+v	ausreichen		to be enough		reichte aus, hat ausgereicht	Das Geld reicht nicht aus.	The money isn't enough.
+v	vergleichen		to compare		mit + Dat · verglich, hat verglichen	Man kann Äpfel nicht mit Birnen vergleichen.	You can't compare apples and oranges.
+v	verschieben		to postpone		auf + Akk · verschob, hat verschoben	Wir müssen das Treffen auf nächste Woche verschieben.	We have to postpone the meeting until next week.
+v	erwarten		to expect			Ich erwarte eine wichtige E-Mail.	I'm expecting an important email.
+v	sich lohnen		to be worth it			Der Besuch im Museum lohnt sich.	The museum is worth a visit.
+v	berücksichtigen		to take into account			Bitte berücksichtigen Sie auch die Kosten.	Please take the costs into account too.
+adj	dringend		urgent(ly)			Ich muss dringend mit dir sprechen.	I urgently need to talk to you.
+adj	gemütlich		cosy, comfortable			Das Café ist klein, aber gemütlich.	The café is small but cosy.
+adj	peinlich		embarrassing			Das war mir total peinlich.	That was really embarrassing for me.
+adj	erschöpft		exhausted			Nach der Arbeit bin ich völlig erschöpft.	After work I'm completely exhausted.
+adj	überrascht		surprised		von + Dat	Ich war von seiner Antwort überrascht.	I was surprised by his answer.
+adj	offensichtlich		obvious(ly)			Er hat offensichtlich keine Lust.	He obviously doesn't feel like it.
+adv	ziemlich		quite, rather			Es ist heute ziemlich kalt.	It's rather cold today.
+adv	kaum		hardly, barely			Ich habe kaum geschlafen.	I hardly slept.
+adv	damals		back then			Damals wohnte ich noch in Paris.	Back then I still lived in Paris.
+konj	falls		in case, if		Verb am Ende	Falls es regnet, bleiben wir zu Hause.	If it rains, we'll stay at home.
+n	die Ausbildung	die Ausbildungen	vocational training		eine Ausbildung machen	Er macht eine Ausbildung zum Koch.	He's training to be a chef.
+n	das Studium	die Studien	(university) studies			Nach dem Studium möchte ich in Deutschland arbeiten.	After my studies I want to work in Germany.
+n	die Prüfung	die Prüfungen	exam		eine Prüfung bestehen	Nächste Woche habe ich eine wichtige Prüfung.	I have an important exam next week.
+n	die Wissenschaft	die Wissenschaften	science			Die Wissenschaft hat darauf noch keine Antwort.	Science has no answer to that yet.
+n	die Forschung	die Forschungen	research			Sie arbeitet in der Forschung.	She works in research.
+n	der Beweis	die Beweise	proof, evidence		Beweis für + Akk	Es gibt keinen Beweis für diese Behauptung.	There's no proof for this claim.
+n	die Behauptung	die Behauptungen	claim, assertion			Diese Behauptung ist falsch.	This claim is false.
+n	die Annahme	die Annahmen	assumption		von der Annahme ausgehen	Ich bin von der Annahme ausgegangen, dass du kommst.	I assumed you were coming.
+n	die Einstellung	die Einstellungen	attitude; setting		Einstellung zu + Dat	Er hat eine positive Einstellung zur Arbeit.	He has a positive attitude to work.
+n	der Standpunkt	die Standpunkte	point of view			Von meinem Standpunkt aus ist das logisch.	From my point of view that's logical.
+n	die Auswirkung	die Auswirkungen	impact, effect (on sth)		Auswirkungen auf + Akk	Der Klimawandel hat Auswirkungen auf die Landwirtschaft.	Climate change has an impact on agriculture.
+n	der Einfluss	die Einflüsse	influence		Einfluss auf + Akk	Das Wetter hat Einfluss auf meine Laune.	The weather influences my mood.
+n	die Maßnahme	die Maßnahmen	measure (action)		Maßnahmen ergreifen	Die Regierung hat neue Maßnahmen beschlossen.	The government has decided on new measures.
+n	die Regierung	die Regierungen	government			Die Regierung plant eine Reform.	The government is planning a reform.
+n	die Wahl	die Wahlen	choice; election		die Wahl haben	Du hast die Wahl.	It's your choice.
+n	die Zukunft		future		in Zukunft	In Zukunft fange ich früher an.	In future I'll start earlier.
+n	die Vergangenheit		past		in der Vergangenheit	In der Vergangenheit war das anders.	In the past that was different.
+n	der Zeitpunkt	die Zeitpunkte	point in time, moment		zu diesem Zeitpunkt	Zu diesem Zeitpunkt wusste ich noch nichts.	At that point I didn't know anything yet.
+n	der Zeitraum	die Zeiträume	period (of time)			In diesem Zeitraum bin ich im Urlaub.	I'm on holiday during this period.
+n	der Aufenthalt	die Aufenthalte	stay			Wir wünschen Ihnen einen angenehmen Aufenthalt.	We wish you a pleasant stay.
+n	die Unterkunft	die Unterkünfte	accommodation			Wir suchen eine günstige Unterkunft in München.	We're looking for cheap accommodation in Munich.
+n	der Hinweis	die Hinweise	hint, tip, note			Danke für den Hinweis!	Thanks for the tip!
+n	die Erklärung	die Erklärungen	explanation		Erklärung für + Akk	Gibt es dafür eine Erklärung?	Is there an explanation for that?
+n	das Missverständnis	die Missverständnisse	misunderstanding			Das war ein Missverständnis.	That was a misunderstanding.
+n	die Ausrede	die Ausreden	excuse			Das ist doch nur eine Ausrede!	That's just an excuse!
+v	sich auseinandersetzen		to engage with, to grapple with		mit + Dat · setzte auseinander	Ich muss mich mit dem Thema genauer auseinandersetzen.	I need to engage with the topic more closely.
+v	hinweisen		to point out		auf + Akk · wies hin, hat hingewiesen	Ich möchte darauf hinweisen, dass die Frist bald endet.	I'd like to point out that the deadline ends soon.
+v	sich eignen		to be suitable		für + Akk	Das Buch eignet sich gut für Anfänger.	The book is well suited to beginners.
+v	zweifeln		to doubt		an + Dat	Ich zweifle nicht an deinen Fähigkeiten.	I don't doubt your abilities.
+v	sich einsetzen		to stand up for, to campaign for		für + Akk · setzte ein	Sie setzt sich für den Umweltschutz ein.	She campaigns for environmental protection.
+v	verfügen		to have (at one's disposal)		über + Akk	Die Wohnung verfügt über einen großen Balkon.	The flat has a large balcony.
+v	sich beziehen		to refer to		auf + Akk · bezog, hat bezogen	Ich beziehe mich auf Ihre E-Mail vom Montag.	I'm referring to your email from Monday.
+v	betonen		to emphasise, to stress			Er hat betont, wie wichtig das Projekt ist.	He stressed how important the project is.
+v	feststellen		to notice, to determine		stellte fest, hat festgestellt	Ich habe festgestellt, dass ich zu wenig schlafe.	I've noticed that I don't sleep enough.
+v	annehmen		to assume; to accept		nahm an, hat angenommen	Ich nehme an, dass der Zug Verspätung hat.	I assume the train is late.
+v	ablehnen		to reject, to decline		lehnte ab, hat abgelehnt	Sie hat das Angebot abgelehnt.	She turned down the offer.
+v	zustimmen		to agree (with sb)		+ Dat · stimmte zu	Da kann ich dir nur zustimmen.	I can only agree with you there.
+v	widersprechen		to contradict, to disagree		+ Dat · widersprach, hat widersprochen	Da muss ich Ihnen widersprechen.	I have to disagree with you there.
+v	begründen		to justify, to give reasons for			Kannst du deine Meinung begründen?	Can you give reasons for your opinion?
+v	zusammenfassen		to summarise		fasste zusammen, hat zusammengefasst	Lass mich kurz zusammenfassen.	Let me briefly summarise.
+adj	wesentlich		essential; considerably			Das ist ein wesentlicher Unterschied.	That's an essential difference.
+adj	eindeutig		clear, unambiguous			Die Antwort ist eindeutig.	The answer is clear.
+adj	nachvollziehbar		understandable (reasoning)			Deine Entscheidung ist für mich nachvollziehbar.	I can understand your decision.
+adj	umstritten		controversial			Das Thema ist sehr umstritten.	The topic is very controversial.
+adj	vergleichbar		comparable		mit + Dat	Die Preise sind mit Berlin vergleichbar.	The prices are comparable to Berlin.
+adv	einerseits		on the one hand		einerseits … andererseits	Einerseits will ich reisen, andererseits will ich Geld sparen.	On the one hand I want to travel, on the other I want to save money.
+adv	zumindest		at least	wenigstens		Zumindest hat er sich entschuldigt.	At least he apologised.
+adv	nämlich		namely; you see (gives a reason)		nie am Satzanfang	Ich komme nicht, ich bin nämlich krank.	I'm not coming, I'm ill, you see.
+konj	sodass		so that (result)	so dass	Verb am Ende	Es regnete stark, sodass wir zu Hause blieben.	It rained heavily, so we stayed at home.
+konj	damit		so that (purpose)		Verb am Ende	Ich spreche langsam, damit du mich verstehst.	I'm speaking slowly so that you understand me.

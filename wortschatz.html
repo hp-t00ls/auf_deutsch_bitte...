@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#16121a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Wortschatz">
+<title>Wortschatz · Auf Deutsch, bitte</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Same desk as the drills: plum-black ground, paper ink, one card at a time.
+   Article colours follow the classroom code: der blue, die coral, das green. */
+:root{color-scheme:dark;--bg:#16121a;--sf:#221b27;--sf2:#2c2332;--line:#3d3346;--ink:#f3ece6;--mute:#b9adbb;--der:#8ab4ff;--die:#ff8f7d;--das:#7fd9a5;--gold:#f3c76a;--ok:#7fd9a5;--bad:#ff8f7d}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+button,select,input{font:inherit;color:inherit}
+a{color:var(--mute)}
+.wrap{max-width:760px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-left,0px)) 40px max(16px,env(safe-area-inset-right,0px))}
+header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 16px;margin-bottom:14px}
+header a{font-size:14px;text-decoration:none}
+h1{font:600 clamp(28px,6vw,40px)/1.05 "Barlow Semi Condensed",Barlow,sans-serif;letter-spacing:-.02em;margin:2px 0 0}
+h2{font:600 20px/1.2 "Barlow Semi Condensed",Barlow,sans-serif;margin:0}
+h2 small{font:500 14px Barlow,sans-serif;color:var(--mute);margin-left:6px}
+.sync{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:14px}
+.btn{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--sf2);cursor:pointer;font-weight:500}
+.btn:hover{border-color:var(--mute)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.main{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+.btn.small{min-height:36px;padding:0 12px;font-size:14px}
+.btn.wide{width:100%}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--der);outline-offset:2px}
+.link{background:none;border:0;color:var(--mute);cursor:pointer;padding:8px 2px;min-height:44px}
+.panel{background:var(--sf);border:1px solid var(--line);border-radius:20px;padding:18px}
+.panel+.panel,.panel+.unit,.unit+.unit{margin-top:14px}
+.sub{color:var(--mute);font-size:14px;margin:6px 0 0}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.err{color:var(--gold);font-size:14px;margin:0 0 10px}
+.err:empty{display:none}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.kpis div{background:var(--bg);border-radius:12px;padding:10px 8px;text-align:center}
+.kpis b{display:block;font:600 26px/1.1 "Barlow Semi Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.kpis b small{font-size:15px;color:var(--mute);font-weight:500}
+.kpis span{font-size:12px;color:var(--mute);line-height:1.2;display:block;margin-top:2px}
+@media(max-width:420px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--bg);padding:4px;border-radius:12px;margin-top:14px}
+.seg button{min-height:40px;border:0;border-radius:9px;background:none;color:var(--mute);cursor:pointer;font-weight:500}
+.seg button[aria-checked=true]{background:var(--sf2);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.check{display:flex;align-items:center;gap:8px;font-size:14px;min-height:44px;margin-top:6px}
+.check input{width:20px;height:20px;accent-color:var(--der)}
+.unit{background:var(--sf);border:1px solid var(--line);border-radius:20px;padding:16px}
+.unit.locked{opacity:.55}
+.uhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.badge{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--mute);white-space:nowrap}
+.badge.done{color:var(--ok);border-color:var(--ok)}
+.badge.open{color:var(--ink)}
+.batch{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 3.6em;gap:12px;align-items:center;width:100%;min-height:56px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--sf2);cursor:pointer;text-align:left}
+.batch+.batch{margin-top:6px}
+.batch:disabled{cursor:default}
+.batch:not(:disabled):hover{border-color:var(--mute)}
+.bname{font-weight:600;line-height:1.2}
+.bname small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.bar{height:10px;border-radius:5px;background:var(--bg);overflow:hidden;display:flex}
+.bar i{display:block;height:100%}
+.bar i.m{background:var(--ok)}
+.bar i.p{background:var(--gold);opacity:.7}
+.bnum{text-align:right;font-variant-numeric:tabular-nums;color:var(--mute);font-size:14px}
+.bar.big{height:14px;border-radius:7px;margin-top:12px}
+.dots{display:inline-flex;gap:3px;vertical-align:middle}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--gold)}
+.dots.full i{background:var(--ok)}
+.art-der{color:var(--der)}.art-die{color:var(--die)}.art-das{color:var(--das)}
+ul.wl{list-style:none;margin:0;padding:0}
+ul.wl li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}
+ul.wl li:first-child{border-top:0}
+ul.wl .dots{margin-top:8px}
+ul.wl b{font-weight:600}
+ul.wl small{color:var(--mute)}
+ul.wl .en{display:block;color:var(--mute);font-size:15px}
+ul.wl .exs{display:block;font-size:14px;color:#d8ccd6;margin-top:2px}
+.spk{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--sf2);cursor:pointer;display:inline-grid;place-items:center;vertical-align:middle;flex:none}
+.spk svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.qtop{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.qtop .bar{flex:1;height:8px}
+.qtop .bar i{background:var(--ink)}
+.count{font-variant-numeric:tabular-nums;color:var(--mute);font-size:14px;white-space:nowrap}
+.card{background:var(--sf);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,4vw,28px);position:relative}
+.tag{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-size:14px;color:var(--mute);margin-bottom:18px}
+.tag .dots{margin-left:auto}
+.chip{border:1px solid var(--line);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.prompt{font:600 clamp(26px,6.5vw,36px)/1.15 "Barlow Semi Condensed",sans-serif;margin:0 0 4px;overflow-wrap:break-word}
+.prompt.sm{font-size:clamp(22px,5vw,28px)}
+.ask{color:var(--mute);margin:0;font-size:15px}
+.opts{display:grid;gap:8px;margin-top:20px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;min-height:54px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--sf2);cursor:pointer;font-size:18px}
+.opt kbd{font:500 13px Barlow,sans-serif;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:0 6px;flex:none}
+.opt:not(:disabled):hover{border-color:var(--mute)}
+.opt:disabled{cursor:default}
+.opt.right{border-color:var(--ok);background:#7fd9a51f}
+.opt.wrong{border-color:var(--bad);background:#ff8f7d1f}
+form.ans{display:flex;gap:8px;margin-top:20px}
+form.ans input{flex:1;min-height:52px;font-size:20px;border-radius:12px;border:1px solid var(--line);background:var(--bg);padding:0 14px}
+form.ans input.right{border-color:var(--ok)}form.ans input.wrong{border-color:var(--bad)}form.ans input.almost{border-color:var(--gold)}
+.keys{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.key{min-width:46px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--sf2);cursor:pointer;font-size:18px}
+.keys .btn{margin-left:auto}
+.built{min-height:60px;margin-top:20px;padding:8px;border-radius:12px;border:1px dashed var(--line);display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start}
+.built.right{border:1px solid var(--ok)}.built.wrong{border:1px solid var(--bad)}
+.tiles{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tile{min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--sf2);cursor:pointer;font-size:18px}
+.tile.used{visibility:hidden}
+.fb{margin-top:18px;padding-top:16px;border-top:1px dashed var(--line);animation:rise .25s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}}
+@media(prefers-reduced-motion:reduce){.fb{animation:none}}
+.verdict{font:600 22px/1.2 "Barlow Semi Condensed",sans-serif;margin:0 0 6px}
+.verdict.ok{color:var(--ok)}.verdict.bad{color:var(--bad)}.verdict.almost{color:var(--gold)}
+.fb p{margin:4px 0}
+.sol{display:flex;align-items:center;gap:10px;font:600 26px/1.2 "Barlow Semi Condensed",sans-serif}
+.why{color:var(--mute)}
+.why b{color:var(--ink);font-weight:500}
+.note{color:var(--gold)}
+.ex{background:var(--bg);border-radius:12px;padding:10px 12px;margin:10px 0 4px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center}
+.ex p{margin:0}
+.ex .en{grid-column:1;color:var(--mute);font-size:15px}
+.ex mark{background:none;color:var(--gold);font-weight:600}
+.fb .btn.main{margin-top:14px;width:100%}
+.flash{min-height:300px;display:flex;flex-direction:column;justify-content:center;text-align:center;cursor:pointer;touch-action:pan-y;user-select:none;transition:transform .15s}
+.flash .tag{justify-content:center}
+.flash .back{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)}
+.flash .sol{justify-content:center}
+.flash .tap{color:var(--mute);font-size:14px;margin-top:16px}
+.fbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.endlist{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px;font-size:15px}
+.endlist li{display:flex;gap:10px;align-items:center}
+.endlist .r{width:1.2em;font-weight:600}
+.big{font:600 clamp(40px,10vw,56px)/1 "Barlow Semi Condensed",sans-serif;margin:6px 0}
+.cele{color:var(--ok);font:600 22px/1.3 "Barlow Semi Condensed",sans-serif;margin:10px 0 0}
+footer{color:var(--mute);font-size:13px;margin-top:24px;line-height:1.6}
+footer details{margin-top:8px}
+footer summary{cursor:pointer;min-height:36px;display:flex;align-items:center}
+footer code{overflow-wrap:anywhere}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div><a href="index.html">← Grammatik-Drills</a><h1>Wortschatz</h1></div>
+  <div class="sync"><span id="info">Lade…</span><button class="btn small" id="syncBtn" type="button">Sync</button></div>
+</header>
+<div id="msg" class="err" role="status"></div>
+<main id="view" aria-live="polite"></main>
+<footer>
+  <details>
+    <summary>Eigene Wörter &amp; Fortschritt</summary>
+    <p>Die Wörter stehen in <code>vocab_words.tsv</code> (Spalten: type, german, plural, english, alt, info, example_de, example_en) und die Sätze in <code>vocab_expressions.tsv</code> (german, english, note). Neue Zeilen <b>unten anhängen</b>: je 50 Zeilen ergeben ein Paket, 2 Wortpakete + 1 Satzpaket ergeben eine Stufe. Nach dem Bearbeiten auf GitHub „Sync“ drücken. Der Fortschritt hängt am deutschen Wort, nicht an der Zeilennummer.</p>
+    <div class="row">
+      <label class="btn small" style="display:inline-flex;align-items:center">TSV laden<input type="file" id="fileIn" class="vh" accept=".tsv,.txt" multiple></label>
+      <button class="btn small" id="expBtn" type="button">Fortschritt sichern</button>
+      <label class="btn small" style="display:inline-flex;align-items:center">Fortschritt laden<input type="file" id="impIn" class="vh" accept=".json"></label>
+      <button class="btn small" id="resetBtn" type="button">Fortschritt löschen…</button>
+    </div>
+    <div id="resetAsk" class="err" hidden>Den gesamten Wortschatz-Fortschritt auf diesem Gerät löschen? <button class="btn small" id="resetYes" type="button">Ja, löschen</button> <button class="btn small" id="resetNo" type="button">Abbrechen</button></div>
+  </details>
+</footer>
+</div>
+
+<script type="text/plain" id="tsv-words">type	german	plural	english	alt	info	example_de	example_en
+n	die Entscheidung	die Entscheidungen	decision			Diese Entscheidung ist mir nicht leichtgefallen.	This decision wasn't easy for me.
+n	die Erfahrung	die Erfahrungen	experience		Erfahrungen machen	Ich habe gute Erfahrungen mit diesem Arzt gemacht.	I've had good experiences with this doctor.
+n	die Möglichkeit	die Möglichkeiten	possibility			Es gibt viele Möglichkeiten, Deutsch zu üben.	There are many ways to practise German.
+n	der Grund	die Gründe	reason		aus diesem Grund	Aus diesem Grund komme ich später.	For this reason I'll come later.
+n	die Meinung	die Meinungen	opinion	die Ansicht	meiner Meinung nach	Meiner Meinung nach ist das zu teuer.	In my opinion that's too expensive.
+n	das Ziel	die Ziele	goal, aim			Mein Ziel ist es, fließend Deutsch zu sprechen.	My goal is to speak German fluently.
+n	der Vorteil	die Vorteile	advantage			Ein großer Vorteil der Wohnung ist die Lage.	A big advantage of the flat is the location.
+n	der Nachteil	die Nachteile	disadvantage			Der Nachteil ist, dass es keinen Balkon gibt.	The disadvantage is that there's no balcony.
+n	die Ahnung	die Ahnungen	idea, clue (keine … = no idea)		keine Ahnung haben	Ich habe keine Ahnung, wo meine Schlüssel sind.	I have no idea where my keys are.
+n	das Ergebnis	die Ergebnisse	result			Das Ergebnis der Prüfung kommt nächste Woche.	The exam result comes next week.
+n	die Lösung	die Lösungen	solution		eine Lösung finden	Wir müssen schnell eine Lösung finden.	We have to find a solution quickly.
+n	die Aufgabe	die Aufgaben	task			Diese Aufgabe ist schwieriger, als ich dachte.	This task is harder than I thought.
+n	der Zusammenhang	die Zusammenhänge	connection, context		in diesem Zusammenhang	In diesem Zusammenhang möchte ich etwas ergänzen.	In this context I'd like to add something.
+n	die Voraussetzung	die Voraussetzungen	prerequisite		Voraussetzung für + Akk	Gute Deutschkenntnisse sind eine Voraussetzung für die Stelle.	Good German is a prerequisite for the job.
+n	die Ursache	die Ursachen	cause			Die Ursache des Problems ist noch unklar.	The cause of the problem is still unclear.
+n	die Folge	die Folgen	consequence			Das hat ernste Folgen für die Umwelt.	That has serious consequences for the environment.
+n	der Unterschied	die Unterschiede	difference		zwischen + Dat	Was ist der Unterschied zwischen den beiden Wörtern?	What's the difference between the two words?
+n	die Gelegenheit	die Gelegenheiten	opportunity, occasion	die Chance		Ich nutze jede Gelegenheit, Deutsch zu sprechen.	I use every opportunity to speak German.
+n	das Verhältnis	die Verhältnisse	relationship (to sb), ratio		Verhältnis zu + Dat	Ich habe ein gutes Verhältnis zu meinen Kollegen.	I have a good relationship with my colleagues.
+n	die Absicht	die Absichten	intention			Das war nicht meine Absicht.	That wasn't my intention.
+n	der Eindruck	die Eindrücke	impression		den Eindruck haben	Ich habe den Eindruck, dass er müde ist.	I have the impression that he's tired.
+n	die Bedeutung	die Bedeutungen	meaning, importance			Welche Bedeutung hat dieses Wort?	What does this word mean?
+n	der Zweifel	die Zweifel	doubt		Zweifel an + Dat	Ich habe Zweifel an seiner Geschichte.	I have doubts about his story.
+n	die Gewohnheit	die Gewohnheiten	habit			Früh aufzustehen ist eine gute Gewohnheit.	Getting up early is a good habit.
+n	der Alltag		everyday life		im Alltag	Im Alltag spreche ich fast nur Deutsch.	In everyday life I speak almost only German.
+v	sich entscheiden		to decide (on)		für + Akk · entschied, hat entschieden	Ich habe mich für den Job in Berlin entschieden.	I decided on the job in Berlin.
+v	sich beschäftigen		to deal with, to occupy oneself with		mit + Dat	Ich beschäftige mich gerade mit der deutschen Grammatik.	I'm working on German grammar at the moment.
+v	sich erinnern		to remember		an + Akk	Erinnerst du dich an unseren ersten Urlaub?	Do you remember our first holiday?
+v	sich gewöhnen		to get used to		an + Akk	Ich habe mich an das Wetter gewöhnt.	I've got used to the weather.
+v	sich kümmern		to take care of, to look after		um + Akk	Wer kümmert sich um die Katze?	Who's looking after the cat?
+v	abhängen		to depend (on)		von + Dat · hing ab, hat abgehangen	Das hängt vom Wetter ab.	That depends on the weather.
+v	sich verlassen		to rely on		auf + Akk · verließ, hat verlassen	Auf ihn kann man sich verlassen.	You can rely on him.
+v	teilnehmen		to take part, to participate		an + Dat · nahm teil, hat teilgenommen	Ich nehme an einem Deutschkurs teil.	I'm taking part in a German course.
+v	vermeiden		to avoid		vermied, hat vermieden	Ich versuche, Fehler zu vermeiden.	I try to avoid mistakes.
+v	erledigen		to get (sth) done			Ich muss heute noch einiges erledigen.	I still have a few things to get done today.
+v	behaupten		to claim			Er behauptet, dass er nichts davon wusste.	He claims he knew nothing about it.
+v	vorschlagen		to suggest		schlug vor, hat vorgeschlagen	Ich schlage vor, dass wir morgen weitermachen.	I suggest we carry on tomorrow.
+v	überzeugen		to convince		von + Dat	Du hast mich überzeugt.	You've convinced me.
+v	sich beschweren		to complain		über + Akk · bei + Dat	Die Nachbarn haben sich über den Lärm beschwert.	The neighbours complained about the noise.
+v	verzichten		to do without, to give up		auf + Akk	Ich verzichte diese Woche auf Zucker.	I'm going without sugar this week.
+adj	zuverlässig		reliable			Sie ist eine sehr zuverlässige Kollegin.	She's a very reliable colleague.
+adj	anstrengend		exhausting, tiring			Die Reise war ziemlich anstrengend.	The trip was pretty exhausting.
+adj	selbstverständlich		of course, self-evident			Das ist doch selbstverständlich!	That goes without saying!
+adj	vorsichtig		careful			Sei vorsichtig, die Straße ist glatt.	Be careful, the road is slippery.
+adj	zufrieden		satisfied, content		mit + Dat	Ich bin mit meiner neuen Wohnung sehr zufrieden.	I'm very happy with my new flat.
+adv	eigentlich		actually			Eigentlich wollte ich heute früher gehen.	Actually I wanted to leave earlier today.
+adv	allerdings		however, admittedly			Das Hotel war schön, allerdings etwas laut.	The hotel was nice, though a bit noisy.
+adv	trotzdem		nevertheless, anyway	dennoch	Verb direkt danach	Es regnete, trotzdem sind wir spazieren gegangen.	It was raining, but we went for a walk anyway.
+adv	inzwischen		meanwhile, by now	mittlerweile		Inzwischen verstehe ich fast alles.	By now I understand almost everything.
+konj	obwohl		although		Verb am Ende	Obwohl ich müde war, bin ich mitgekommen.	Although I was tired, I came along.
+n	die Verantwortung		responsibility		Verantwortung übernehmen	Ich übernehme die Verantwortung dafür.	I take responsibility for it.
+n	der Vorschlag	die Vorschläge	suggestion, proposal		einen Vorschlag machen	Hast du einen besseren Vorschlag?	Do you have a better suggestion?
+n	die Entwicklung	die Entwicklungen	development			Die Entwicklung der Stadt ist beeindruckend.	The city's development is impressive.
+n	die Herausforderung	die Herausforderungen	challenge			Der Umzug war eine echte Herausforderung.	The move was a real challenge.
+n	das Verständnis		understanding		Verständnis für + Akk	Danke für Ihr Verständnis.	Thank you for your understanding.
+n	die Ansicht	die Ansichten	view (opinion)	die Meinung	anderer Ansicht sein	Da bin ich anderer Ansicht.	I take a different view on that.
+n	der Zustand	die Zustände	condition, state (of sth)			Das Auto ist in einem guten Zustand.	The car is in good condition.
+n	die Beziehung	die Beziehungen	relationship			Die beiden haben eine gute Beziehung.	The two of them have a good relationship.
+n	die Bedingung	die Bedingungen	condition (requirement)		unter einer Bedingung	Ich komme mit, aber unter einer Bedingung.	I'll come, but on one condition.
+n	der Zweck	die Zwecke	purpose			Zu welchem Zweck brauchst du das Geld?	What do you need the money for?
+n	die Rücksicht		consideration (for others)		Rücksicht nehmen auf + Akk	Bitte nimm Rücksicht auf die Nachbarn.	Please be considerate of the neighbours.
+n	der Aufwand		effort, expense			Der Aufwand hat sich gelohnt.	The effort was worth it.
+n	die Kenntnis	die Kenntnisse	knowledge (mostly plural: skills)			Er hat gute Kenntnisse in Mathematik.	He has good knowledge of maths.
+n	der Fortschritt	die Fortschritte	progress		Fortschritte machen	Du machst große Fortschritte!	You're making great progress!
+n	die Rechnung	die Rechnungen	bill, invoice			Die Rechnung, bitte!	The bill, please!
+n	die Anmeldung	die Anmeldungen	registration			Die Anmeldung beim Bürgeramt hat lange gedauert.	Registering at the citizens' office took a long time.
+n	die Behörde	die Behörden	(public) authority, office			Für den Pass muss ich zur Behörde.	I have to go to the authorities for my passport.
+n	der Antrag	die Anträge	application (form)		einen Antrag stellen auf + Akk	Ich habe einen Antrag auf Elterngeld gestellt.	I've applied for parental allowance.
+n	die Frist	die Fristen	deadline			Die Frist endet am Freitag.	The deadline is Friday.
+n	der Termin	die Termine	appointment			Ich habe morgen einen Termin beim Arzt.	I have a doctor's appointment tomorrow.
+n	die Wirkung	die Wirkungen	effect (of a medicine, measure)			Das Medikament zeigt sofort Wirkung.	The medicine takes effect immediately.
+n	das Gefühl	die Gefühle	feeling			Ich habe ein gutes Gefühl dabei.	I have a good feeling about it.
+n	die Rede	die Reden	speech		eine Rede halten	Sie hat eine beeindruckende Rede gehalten.	She gave an impressive speech.
+n	der Streit	die Streitigkeiten	argument, dispute		Streit haben	Sie hatten Streit wegen des Geldes.	They had an argument about the money.
+n	das Gespräch	die Gespräche	conversation			Das Gespräch mit dem Chef lief gut.	The conversation with the boss went well.
+v	sich bewerben		to apply (for a job)		um + Akk · bei + Dat · bewarb, hat beworben	Ich bewerbe mich um eine Stelle bei einer Bank.	I'm applying for a job at a bank.
+v	sich bedanken		to thank, to say thank you		bei + Dat · für + Akk	Ich möchte mich bei Ihnen für die Hilfe bedanken.	I'd like to thank you for your help.
+v	sich freuen		to look forward to (auf) / to be glad about (über)		auf + Akk (Zukunft) · über + Akk (jetzt)	Ich freue mich auf das Wochenende.	I'm looking forward to the weekend.
+v	sich ärgern		to be annoyed (about)		über + Akk	Ich ärgere mich über meinen Fehler.	I'm annoyed about my mistake.
+v	sich konzentrieren		to concentrate (on)		auf + Akk	Ich kann mich heute nicht konzentrieren.	I can't concentrate today.
+v	sich unterhalten		to talk, to chat		mit + Dat · über + Akk · unterhielt, hat unterhalten	Wir haben uns lange über Politik unterhalten.	We talked about politics for a long time.
+v	bestehen		to pass (an exam); to consist of (aus)		aus + Dat · auf + Akk · bestand, hat bestanden	Ich habe die Prüfung bestanden.	I passed the exam.
+v	gelten		to be valid; to be considered (als)		als + Nom · gilt, galt, hat gegolten	Der Ausweis gilt noch zwei Jahre.	The ID is valid for two more years.
+v	beitragen		to contribute		zu + Dat · trug bei, hat beigetragen	Jeder kann etwas zum Umweltschutz beitragen.	Everyone can contribute something to protecting the environment.
+v	erwähnen		to mention			Er hat das Problem nicht erwähnt.	He didn't mention the problem.
+v	verlangen		to demand, to ask for			Der Vermieter verlangt eine hohe Kaution.	The landlord is asking for a high deposit.
+v	zögern		to hesitate			Zögern Sie nicht, mich anzurufen.	Don't hesitate to call me.
+v	sich beeilen		to hurry			Beeil dich, der Zug fährt gleich!	Hurry up, the train is about to leave!
+v	gelingen		to succeed (sth works out for sb)		+ Dat · gelang, ist gelungen	Der Kuchen ist mir gut gelungen.	My cake turned out well.
+v	vertrauen		to trust		+ Dat	Ich vertraue dir.	I trust you.
+adj	ehrlich		honest		ehrlich gesagt	Ehrlich gesagt habe ich keine Lust.	To be honest, I don't feel like it.
+adj	gründlich		thorough			Lies den Vertrag gründlich durch.	Read the contract through thoroughly.
+adj	geduldig		patient			Mein Lehrer ist sehr geduldig.	My teacher is very patient.
+adj	umständlich		cumbersome, overly complicated			Das Formular ist ziemlich umständlich.	The form is rather cumbersome.
+adj	neugierig		curious		auf + Akk	Ich bin neugierig auf das Ergebnis.	I'm curious about the result.
+adv	ohnehin		anyway (in any case)	sowieso		Ich muss ohnehin in die Stadt.	I have to go into town anyway.
+adv	außerdem		besides, furthermore	zudem		Außerdem ist die Miete zu hoch.	Besides, the rent is too high.
+adv	deshalb		that's why, therefore	deswegen; daher; darum	Verb direkt danach	Ich war krank, deshalb bin ich nicht gekommen.	I was ill, that's why I didn't come.
+konj	sobald		as soon as		Verb am Ende	Ich rufe dich an, sobald ich zu Hause bin.	I'll call you as soon as I'm home.
+konj	während		while		Verb am Ende (auch Präp. + Gen)	Während ich koche, höre ich Podcasts.	While I cook, I listen to podcasts.
+n	die Ausnahme	die Ausnahmen	exception			Keine Regel ohne Ausnahme.	There's no rule without an exception.
+n	die Gesellschaft	die Gesellschaften	society; company			Die Gesellschaft wird immer älter.	Society is getting older and older.
+n	die Umwelt		environment			Wir müssen die Umwelt schützen.	We have to protect the environment.
+n	der Zufall	die Zufälle	coincidence, chance		zufällig	Was für ein Zufall, dich hier zu treffen!	What a coincidence to meet you here!
+n	der Rat	die Ratschläge	(piece of) advice	der Ratschlag	jdm einen Rat geben	Kannst du mir einen Rat geben?	Can you give me some advice?
+n	die Sorge	die Sorgen	worry		sich Sorgen machen um + Akk	Mach dir keine Sorgen!	Don't worry!
+n	die Geduld		patience			Beim Sprachenlernen braucht man viel Geduld.	You need a lot of patience when learning languages.
+n	das Vertrauen		trust		Vertrauen zu + Dat	Ich habe volles Vertrauen zu dir.	I have complete trust in you.
+n	die Erlaubnis	die Erlaubnisse	permission			Dafür brauchst du die Erlaubnis deines Chefs.	You need your boss's permission for that.
+n	der Vertrag	die Verträge	contract		einen Vertrag unterschreiben	Ich habe den Vertrag gestern unterschrieben.	I signed the contract yesterday.
+n	die Miete	die Mieten	rent			Die Miete ist in München sehr hoch.	The rent in Munich is very high.
+n	der Vermieter	die Vermieter	landlord			Der Vermieter hat die Heizung repariert.	The landlord repaired the heating.
+n	die Kündigung	die Kündigungen	notice (of termination), cancellation			Ich habe meine Kündigung eingereicht.	I've handed in my notice.
+n	die Versicherung	die Versicherungen	insurance			Die Versicherung zahlt den Schaden.	The insurance pays for the damage.
+n	die Steuer	die Steuern	tax			Ich muss noch meine Steuern machen.	I still have to do my taxes.
+n	das Gehalt	die Gehälter	salary			Das Gehalt kommt am Monatsende.	The salary comes at the end of the month.
+n	die Stelle	die Stellen	job, position; spot		an deiner Stelle	Ich habe eine neue Stelle gefunden.	I've found a new job.
+n	die Fähigkeit	die Fähigkeiten	ability, skill			Sie hat die Fähigkeit, gut zuzuhören.	She has the ability to listen well.
+n	die Aussprache		pronunciation			Deine Aussprache ist sehr gut.	Your pronunciation is very good.
+n	der Wortschatz		vocabulary			Ich möchte meinen Wortschatz erweitern.	I want to expand my vocabulary.
+n	die Verspätung	die Verspätungen	delay		Verspätung haben	Der Zug hat zehn Minuten Verspätung.	The train is ten minutes late.
+n	der Feierabend	die Feierabende	end of the working day		Feierabend haben	Um fünf Uhr habe ich Feierabend.	I finish work at five.
+n	die Pflicht	die Pflichten	duty, obligation			Das ist deine Pflicht.	That's your duty.
+n	das Recht	die Rechte	right		Recht auf + Akk	Jeder hat das Recht auf eine Meinung.	Everyone has the right to an opinion.
+n	die Kritik	die Kritiken	criticism; review		Kritik an + Dat	Er kann keine Kritik vertragen.	He can't take criticism.
+v	sich vorstellen		to imagine (sich DAT); to introduce oneself (sich AKK)		stellte vor, hat vorgestellt	Ich kann mir das gut vorstellen.	I can easily imagine that.
+v	sich verabreden		to arrange to meet		mit + Dat	Ich habe mich mit Anna zum Essen verabredet.	I've arranged to have dinner with Anna.
+v	sich verlieben		to fall in love		in + Akk	Er hat sich in seine Nachbarin verliebt.	He fell in love with his neighbour.
+v	leiden		to suffer		unter + Dat · an + Dat · litt, hat gelitten	Viele Menschen leiden unter Stress.	Many people suffer from stress.
+v	sich wundern		to be surprised, to wonder		über + Akk	Ich wundere mich über sein Verhalten.	I'm surprised by his behaviour.
+v	warnen		to warn		vor + Dat	Ich habe dich vor dem Hund gewarnt.	I warned you about the dog.
+v	sich weigern		to refuse		+ zu + Infinitiv	Er weigert sich, die Rechnung zu bezahlen.	He refuses to pay the bill.
+v	schaffen		to manage (to do sth)			Ich habe es geschafft!	I made it!
+v	klappen		to work out (colloquial)	funktionieren		Hat alles geklappt?	Did everything work out?
+v	ausreichen		to be enough		reichte aus, hat ausgereicht	Das Geld reicht nicht aus.	The money isn't enough.
+v	vergleichen		to compare		mit + Dat · verglich, hat verglichen	Man kann Äpfel nicht mit Birnen vergleichen.	You can't compare apples and oranges.
+v	verschieben		to postpone		auf + Akk · verschob, hat verschoben	Wir müssen das Treffen auf nächste Woche verschieben.	We have to postpone the meeting until next week.
+v	erwarten		to expect			Ich erwarte eine wichtige E-Mail.	I'm expecting an important email.
+v	sich lohnen		to be worth it			Der Besuch im Museum lohnt sich.	The museum is worth a visit.
+v	berücksichtigen		to take into account			Bitte berücksichtigen Sie auch die Kosten.	Please take the costs into account too.
+adj	dringend		urgent(ly)			Ich muss dringend mit dir sprechen.	I urgently need to talk to you.
+adj	gemütlich		cosy, comfortable			Das Café ist klein, aber gemütlich.	The café is small but cosy.
+adj	peinlich		embarrassing			Das war mir total peinlich.	That was really embarrassing for me.
+adj	erschöpft		exhausted			Nach der Arbeit bin ich völlig erschöpft.	After work I'm completely exhausted.
+adj	überrascht		surprised		von + Dat	Ich war von seiner Antwort überrascht.	I was surprised by his answer.
+adj	offensichtlich		obvious(ly)			Er hat offensichtlich keine Lust.	He obviously doesn't feel like it.
+adv	ziemlich		quite, rather			Es ist heute ziemlich kalt.	It's rather cold today.
+adv	kaum		hardly, barely			Ich habe kaum geschlafen.	I hardly slept.
+adv	damals		back then			Damals wohnte ich noch in Paris.	Back then I still lived in Paris.
+konj	falls		in case, if		Verb am Ende	Falls es regnet, bleiben wir zu Hause.	If it rains, we'll stay at home.
+n	die Ausbildung	die Ausbildungen	vocational training		eine Ausbildung machen	Er macht eine Ausbildung zum Koch.	He's training to be a chef.
+n	das Studium	die Studien	(university) studies			Nach dem Studium möchte ich in Deutschland arbeiten.	After my studies I want to work in Germany.
+n	die Prüfung	die Prüfungen	exam		eine Prüfung bestehen	Nächste Woche habe ich eine wichtige Prüfung.	I have an important exam next week.
+n	die Wissenschaft	die Wissenschaften	science			Die Wissenschaft hat darauf noch keine Antwort.	Science has no answer to that yet.
+n	die Forschung	die Forschungen	research			Sie arbeitet in der Forschung.	She works in research.
+n	der Beweis	die Beweise	proof, evidence		Beweis für + Akk	Es gibt keinen Beweis für diese Behauptung.	There's no proof for this claim.
+n	die Behauptung	die Behauptungen	claim, assertion			Diese Behauptung ist falsch.	This claim is false.
+n	die Annahme	die Annahmen	assumption		von der Annahme ausgehen	Ich bin von der Annahme ausgegangen, dass du kommst.	I assumed you were coming.
+n	die Einstellung	die Einstellungen	attitude; setting		Einstellung zu + Dat	Er hat eine positive Einstellung zur Arbeit.	He has a positive attitude to work.
+n	der Standpunkt	die Standpunkte	point of view			Von meinem Standpunkt aus ist das logisch.	From my point of view that's logical.
+n	die Auswirkung	die Auswirkungen	impact, effect (on sth)		Auswirkungen auf + Akk	Der Klimawandel hat Auswirkungen auf die Landwirtschaft.	Climate change has an impact on agriculture.
+n	der Einfluss	die Einflüsse	influence		Einfluss auf + Akk	Das Wetter hat Einfluss auf meine Laune.	The weather influences my mood.
+n	die Maßnahme	die Maßnahmen	measure (action)		Maßnahmen ergreifen	Die Regierung hat neue Maßnahmen beschlossen.	The government has decided on new measures.
+n	die Regierung	die Regierungen	government			Die Regierung plant eine Reform.	The government is planning a reform.
+n	die Wahl	die Wahlen	choice; election		die Wahl haben	Du hast die Wahl.	It's your choice.
+n	die Zukunft		future		in Zukunft	In Zukunft fange ich früher an.	In future I'll start earlier.
+n	die Vergangenheit		past		in der Vergangenheit	In der Vergangenheit war das anders.	In the past that was different.
+n	der Zeitpunkt	die Zeitpunkte	point in time, moment		zu diesem Zeitpunkt	Zu diesem Zeitpunkt wusste ich noch nichts.	At that point I didn't know anything yet.
+n	der Zeitraum	die Zeiträume	period (of time)			In diesem Zeitraum bin ich im Urlaub.	I'm on holiday during this period.
+n	der Aufenthalt	die Aufenthalte	stay			Wir wünschen Ihnen einen angenehmen Aufenthalt.	We wish you a pleasant stay.
+n	die Unterkunft	die Unterkünfte	accommodation			Wir suchen eine günstige Unterkunft in München.	We're looking for cheap accommodation in Munich.
+n	der Hinweis	die Hinweise	hint, tip, note			Danke für den Hinweis!	Thanks for the tip!
+n	die Erklärung	die Erklärungen	explanation		Erklärung für + Akk	Gibt es dafür eine Erklärung?	Is there an explanation for that?
+n	das Missverständnis	die Missverständnisse	misunderstanding			Das war ein Missverständnis.	That was a misunderstanding.
+n	die Ausrede	die Ausreden	excuse			Das ist doch nur eine Ausrede!	That's just an excuse!
+v	sich auseinandersetzen		to engage with, to grapple with		mit + Dat · setzte auseinander	Ich muss mich mit dem Thema genauer auseinandersetzen.	I need to engage with the topic more closely.
+v	hinweisen		to point out		auf + Akk · wies hin, hat hingewiesen	Ich möchte darauf hinweisen, dass die Frist bald endet.	I'd like to point out that the deadline ends soon.
+v	sich eignen		to be suitable		für + Akk	Das Buch eignet sich gut für Anfänger.	The book is well suited to beginners.
+v	zweifeln		to doubt		an + Dat	Ich zweifle nicht an deinen Fähigkeiten.	I don't doubt your abilities.
+v	sich einsetzen		to stand up for, to campaign for		für + Akk · setzte ein	Sie setzt sich für den Umweltschutz ein.	She campaigns for environmental protection.
+v	verfügen		to have (at one's disposal)		über + Akk	Die Wohnung verfügt über einen großen Balkon.	The flat has a large balcony.
+v	sich beziehen		to refer to		auf + Akk · bezog, hat bezogen	Ich beziehe mich auf Ihre E-Mail vom Montag.	I'm referring to your email from Monday.
+v	betonen		to emphasise, to stress			Er hat betont, wie wichtig das Projekt ist.	He stressed how important the project is.
+v	feststellen		to notice, to determine		stellte fest, hat festgestellt	Ich habe festgestellt, dass ich zu wenig schlafe.	I've noticed that I don't sleep enough.
+v	annehmen		to assume; to accept		nahm an, hat angenommen	Ich nehme an, dass der Zug Verspätung hat.	I assume the train is late.
+v	ablehnen		to reject, to decline		lehnte ab, hat abgelehnt	Sie hat das Angebot abgelehnt.	She turned down the offer.
+v	zustimmen		to agree (with sb)		+ Dat · stimmte zu	Da kann ich dir nur zustimmen.	I can only agree with you there.
+v	widersprechen		to contradict, to disagree		+ Dat · widersprach, hat widersprochen	Da muss ich Ihnen widersprechen.	I have to disagree with you there.
+v	begründen		to justify, to give reasons for			Kannst du deine Meinung begründen?	Can you give reasons for your opinion?
+v	zusammenfassen		to summarise		fasste zusammen, hat zusammengefasst	Lass mich kurz zusammenfassen.	Let me briefly summarise.
+adj	wesentlich		essential; considerably			Das ist ein wesentlicher Unterschied.	That's an essential difference.
+adj	eindeutig		clear, unambiguous			Die Antwort ist eindeutig.	The answer is clear.
+adj	nachvollziehbar		understandable (reasoning)			Deine Entscheidung ist für mich nachvollziehbar.	I can understand your decision.
+adj	umstritten		controversial			Das Thema ist sehr umstritten.	The topic is very controversial.
+adj	vergleichbar		comparable		mit + Dat	Die Preise sind mit Berlin vergleichbar.	The prices are comparable to Berlin.
+adv	einerseits		on the one hand		einerseits … andererseits	Einerseits will ich reisen, andererseits will ich Geld sparen.	On the one hand I want to travel, on the other I want to save money.
+adv	zumindest		at least	wenigstens		Zumindest hat er sich entschuldigt.	At least he apologised.
+adv	nämlich		namely; you see (gives a reason)		nie am Satzanfang	Ich komme nicht, ich bin nämlich krank.	I'm not coming, I'm ill, you see.
+konj	sodass		so that (result)	so dass	Verb am Ende	Es regnete stark, sodass wir zu Hause blieben.	It rained heavily, so we stayed at home.
+konj	damit		so that (purpose)		Verb am Ende	Ich spreche langsam, damit du mich verstehst.	I'm speaking slowly so that you understand me.
+</script>
+<script type="text/plain" id="tsv-expr">german	english	note
+Meiner Meinung nach hast du recht.	In my opinion, you're right.	„nach“ steht hinter „Meinung“; danach Verb auf Position 2.
+Ich bin der Meinung, dass wir mehr Zeit brauchen.	I think we need more time.	der Meinung sein, dass … (Verb am Ende)
+Da bin ich anderer Meinung.	I see that differently.	Genitiv: anderer Meinung sein
+Das kommt darauf an.	That depends.	
+Das ist mir egal.	I don't mind. / I don't care.	
+Das macht nichts.	That doesn't matter.	
+Ich habe keine Lust.	I don't feel like it.	Lust haben auf + Akk
+Was meinst du damit?	What do you mean by that?	
+Könnten Sie das bitte wiederholen?	Could you repeat that, please?	Konjunktiv II = höflich
+Wie sagt man das auf Deutsch?	How do you say that in German?	
+Ich bin mir nicht sicher.	I'm not sure.	sich (Dat) sicher sein
+Ich gehe davon aus, dass er kommt.	I assume he's coming.	davon ausgehen, dass …
+Worum geht es?	What's it about?	es geht um + Akk
+Das lohnt sich.	It's worth it.	
+Das hat sich erledigt.	That's sorted. / That's no longer needed.	
+Ich habe es eilig.	I'm in a hurry.	
+Mach dir keine Sorgen.	Don't worry.	sich (Dat) Sorgen machen
+Das ist nicht so schlimm.	It's not that bad.	
+Ich bin gespannt, wie es weitergeht.	I'm curious to see what happens next.	gespannt sein auf + Akk
+Das klingt gut.	That sounds good.	
+Damit bin ich einverstanden.	I agree with that.	einverstanden sein mit + Dat
+Ich verstehe, was du meinst.	I understand what you mean.	
+Kein Wunder!	No wonder!	
+Das stimmt nicht ganz.	That's not quite right.	
+Es tut mir leid, dass ich zu spät bin.	I'm sorry I'm late.	
+Schon gut.	It's fine. / Never mind.	
+Ich melde mich bei dir.	I'll get in touch with you.	sich melden bei + Dat
+Lass uns das später besprechen.	Let's discuss that later.	
+Wie wäre es mit Freitag?	How about Friday?	
+Passt es dir am Montag?	Does Monday suit you?	passen + Dat
+Es hat mich gefreut, Sie kennenzulernen.	It was nice to meet you.	
+Ich hätte gern einen Kaffee.	I'd like a coffee.	
+Das ist mir peinlich.	I'm embarrassed about that.	
+Ich habe mich verlaufen.	I've got lost (on foot).	mit dem Auto: sich verfahren
+Das geht mich nichts an.	That's none of my business.	
+Was ist los?	What's wrong? / What's going on?	
+Das ist nicht mein Ding.	That's not my thing.	umgangssprachlich
+Ich bin völlig fertig.	I'm completely worn out.	
+Drück mir die Daumen!	Keep your fingers crossed for me!	
+Ich verstehe nur Bahnhof.	It's all Greek to me.	Redewendung
+Es kommt mir so vor, als würde er lügen.	It seems to me as if he's lying.	als + Konjunktiv II, Verb direkt nach „als“
+Das hätte ich nicht gedacht.	I wouldn't have thought that.	Konjunktiv II Vergangenheit
+An deiner Stelle würde ich das nicht machen.	If I were you, I wouldn't do that.	
+Es wäre schön, wenn du mitkommen könntest.	It would be nice if you could come along.	
+Ich habe den Faden verloren.	I've lost my train of thought.	
+Das liegt mir auf der Zunge.	It's on the tip of my tongue.	
+Alles klar, bis dann!	Okay, see you then!	
+Ich bin dran.	It's my turn.	
+Na und?	So what?	
+Das ist mir Wurst.	I couldn't care less.	umgangssprachlich
+Ich möchte noch etwas hinzufügen.	I'd like to add something.	
+Darf ich kurz unterbrechen?	May I interrupt for a moment?	
+Lass mich bitte ausreden.	Please let me finish.	
+Das sehe ich genauso.	I see it exactly the same way.	
+Da muss ich dir widersprechen.	I have to disagree with you there.	widersprechen + Dat
+Da hast du nicht ganz unrecht.	You're not entirely wrong there.	
+Das ist nur eine Frage der Zeit.	It's only a matter of time.	
+Im Großen und Ganzen bin ich zufrieden.	All in all, I'm satisfied.	
+Es ist kaum zu glauben.	It's hard to believe.	
+Das ist leichter gesagt als getan.	That's easier said than done.	
+Man muss bedenken, dass es teuer ist.	You have to bear in mind that it's expensive.	
+Es spricht vieles dafür.	There's a lot to be said for it.	
+Es spricht nichts dagegen.	There's nothing against it.	
+Das hängt davon ab, ob wir Zeit haben.	That depends on whether we have time.	abhängen von + Dat → davon … ob
+Unter diesen Umständen komme ich nicht mit.	Under these circumstances I'm not coming.	
+Auf jeden Fall!	Definitely!	
+Auf keinen Fall.	No way.	
+Wie gesagt, ich habe keine Zeit.	As I said, I don't have time.	
+Mit anderen Worten, es ist zu spät.	In other words, it's too late.	
+Wir könnten zum Beispiel den Zug nehmen.	We could take the train, for example.	
+Ehrlich gesagt bin ich enttäuscht.	To be honest, I'm disappointed.	
+Das geht mir auf die Nerven.	That gets on my nerves.	
+Ich habe die Nase voll.	I'm fed up.	
+Das ist nicht der Rede wert.	It's not worth mentioning. / Don't mention it.	
+Ich gebe mir Mühe.	I'm making an effort.	sich (Dat) Mühe geben
+Es fällt mir schwer, früh aufzustehen.	I find it hard to get up early.	jdm schwerfallen + zu-Infinitiv
+Es fällt mir leicht, Vokabeln zu lernen.	I find it easy to learn vocabulary.	
+Ich komme nicht darauf.	I can't think of it.	
+Das kann ich mir nicht leisten.	I can't afford that.	sich (Dat) etwas leisten
+Ich habe mich daran gewöhnt.	I've got used to it.	sich gewöhnen an + Akk → daran
+Wir sollten auf Nummer sicher gehen.	We should play it safe.	
+Das ist Geschmackssache.	That's a matter of taste.	
+Das bringt nichts.	That's pointless.	
+Das kommt nicht in Frage.	That's out of the question.	
+Ich gebe dir Bescheid.	I'll let you know.	
+Ich bin auf deine Hilfe angewiesen.	I depend on your help.	angewiesen sein auf + Akk
+Das muss ich mir noch überlegen.	I still need to think about that.	sich (Dat) etwas überlegen
+Es handelt sich um ein Missverständnis.	It's a misunderstanding.	es handelt sich um + Akk
+Ich nehme an, dass du recht hast.	I assume you're right.	
+Ich mache mir Gedanken über die Zukunft.	I'm thinking about the future.	sich (Dat) Gedanken machen über + Akk
+Das ist mir wichtig.	That's important to me.	
+Es liegt an dir.	It's up to you.	
+Das liegt daran, dass ich wenig schlafe.	That's because I don't sleep much.	liegen an + Dat → daran, dass …
+Ich habe es satt.	I'm sick of it.	
+Hauptsache, es funktioniert.	The main thing is that it works.	
+Das ist doch nicht zu fassen!	That's unbelievable!	
+Es läuft gut.	It's going well.	
+Ich komme gut zurecht.	I'm managing fine.	zurechtkommen mit + Dat
+Ich kann mich nicht entscheiden.	I can't make up my mind.	
+Das war's für heute.	That's it for today.	
+</script>
+<script>
+{
+const RAW = "https://raw.githubusercontent.com/hp-t00ls/auf_deutsch_bitte.../main/";
+const FILES = {words: "vocab_words.tsv", expr: "vocab_expressions.tsv"};
+const BATCH = 50, ROUND = 10, MASTER = 4, MC_CAP = 2, REVIEW_MAX = 15;
+const IVS = [1, 3, 7, 14, 30, 60, 120];
+const DAY = 864e5;
+const TYPE = {n: "Nomen", v: "Verb", adj: "Adjektiv", adv: "Adverb", konj: "Konnektor", "präp": "Präposition", x: "Ausdruck"};
+const ARTS = ["der", "die", "das"];
+const $ = id => document.getElementById(id);
+const view = $("view");
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const today = () => new Date().toLocaleDateString("sv");
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+const SPK = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg>`;
+
+/* ---------- data ---------- */
+function parseTsv(text) {
+  const lines = String(text || "").replace(/\r/g, "").split("\n").filter(l => l.trim() && !l.startsWith("#"));
+  if (!lines.length) return [];
+  const head = lines.shift().split("\t").map(s => s.trim());
+  return lines.map(l => { const c = l.split("\t"), o = {}; head.forEach((h, i) => o[h] = (c[i] || "").trim()); return o; });
+}
+let W = [], E = [], units = [], batches = {}, texts = null;
+function build(t) {
+  texts = t;
+  const seen = new Set();
+  W = parseTsv(t.words).filter(r => r.german && r.english).map(r => {
+    const it = Object.assign({}, r, {kind: "w", type: (r.type || "x").toLowerCase(), key: "w:" + r.german});
+    const m = /^(der|die|das)\s+(.+)$/.exec(r.german);
+    if (m && it.type === "n") { it.art = m[1]; it.noun = m[2]; }
+    it.alts = (r.alt || "").split(";").map(s => s.trim()).filter(Boolean);
+    return it;
+  }).filter(it => !seen.has(it.key) && seen.add(it.key));
+  E = parseTsv(t.expr).filter(r => r.german && r.english).map(r => Object.assign({}, r, {kind: "e", type: "x", key: "e:" + r.german, alts: []}))
+    .filter(it => !seen.has(it.key) && seen.add(it.key));
+  const chunk = a => { const o = []; for (let i = 0; i < a.length; i += BATCH) o.push(a.slice(i, i + BATCH)); return o; };
+  const wb = chunk(W), eb = chunk(E);
+  units = []; batches = {};
+  const n = Math.max(Math.ceil(wb.length / 2), eb.length);
+  for (let u = 0; u < n; u++) {
+    const bs = [];
+    [2 * u, 2 * u + 1].forEach(k => { if (wb[k]) bs.push({id: "w" + k, kind: "w", label: `Wörter ${k + 1}`, range: `${k * BATCH + 1}–${k * BATCH + wb[k].length}`, items: wb[k], unit: u}); });
+    if (eb[u]) bs.push({id: "e" + u, kind: "e", label: `Ausdrücke ${u + 1}`, range: `${u * BATCH + 1}–${u * BATCH + eb[u].length}`, items: eb[u], unit: u});
+    bs.forEach(b => batches[b.id] = b);
+    units.push({i: u, batches: bs});
+  }
+  $("info").textContent = `${W.length} Wörter · ${E.length} Ausdrücke`;
+}
+
+/* ---------- progress ---------- */
+let prog = store.get("adb.vocab.prog", {});
+let meta = Object.assign({unlocked: 0, days: {}, mode: "mix", speak: true}, store.get("adb.vocab.meta", {}));
+const save = () => { store.set("adb.vocab.prog", prog); store.set("adb.vocab.meta", meta); };
+const P = it => prog[it.key] || {lv: 0};
+const lv = it => P(it).lv || 0;
+const mastered = it => lv(it) >= MASTER;
+const batchDone = b => b.items.every(mastered);
+const unitDone = u => u.batches.length > 0 && u.batches.every(batchDone);
+function updateUnlock() {
+  for (let i = 0; i < units.length; i++) if (unitDone(units[i])) meta.unlocked = Math.max(meta.unlocked, i + 1);
+  save();
+}
+const unlocked = i => i === 0 || i <= meta.unlocked;
+const counts = b => { let m = 0, p = 0; b.items.forEach(it => { const l = lv(it); if (l >= MASTER) m++; else if (l > 0) p++; }); return {m, p, n: b.items.length - m - p}; };
+const dueItems = () => { const now = Date.now(); return [...W, ...E].filter(it => mastered(it) && unlocked(batchOf(it).unit) && (P(it).due || 0) <= now); };
+const batchOf = it => Object.values(batches).find(b => b.items.includes(it));
+function streak() {
+  let d = new Date(), n = 0;
+  if (!meta.days[today()]) d.setDate(d.getDate() - 1);
+  while (meta.days[d.toLocaleDateString("sv")]) { n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
+
+/* ---------- helpers ---------- */
+function deHtml(it) {
+  if (it.art) return `<span class="art-${it.art}">${it.art}</span> ${esc(it.noun)}`;
+  return esc(it.german);
+}
+const dots = it => { const l = Math.min(lv(it), MASTER); return `<span class="dots${l >= MASTER ? " full" : ""}" title="Stufe ${l}/${MASTER}" aria-label="Stufe ${l} von ${MASTER}">${[0, 1, 2, 3].map(k => `<i class="${k < l ? "on" : ""}"></i>`).join("")}</span>`; };
+const spk = text => `<button class="spk" type="button" data-act="say" data-say="${esc(text)}" aria-label="Anhören">${SPK}</button>`;
+let voice = null;
+function pickVoice() { try { const vs = speechSynthesis.getVoices(); voice = vs.find(v => v.lang === "de-DE" && /google|anna|helena|katja/i.test(v.name)) || vs.find(v => /^de/i.test(v.lang)) || null; } catch (e) {} }
+if ("speechSynthesis" in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function say(text) {
+  if (!("speechSynthesis" in window) || !text) return;
+  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = "de-DE"; if (voice) u.voice = voice; u.rate = .95; speechSynthesis.speak(u); } catch (e) {}
+}
+function hl(sentence, it) {
+  const base = it.noun || it.german.replace(/^sich\s+/, "");
+  if (it.kind !== "w" || base.includes(" ")) return esc(sentence);
+  const stem = base.slice(0, Math.max(4, base.length - 3));
+  const re = new RegExp(`(?<![\\p{L}])(${stem.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}[\\p{L}]*)`, "iu");
+  const m = re.exec(sentence);
+  if (!m) return esc(sentence);
+  return esc(sentence.slice(0, m.index)) + `<mark>${esc(m[1])}</mark>` + esc(sentence.slice(m.index + m[1].length));
+}
+const fold = s => s.toLocaleLowerCase("de").replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss");
+const clean = s => String(s).replace(/[.,!?;:„“"”'’»«()…]/g, " ").replace(/[–—]/g, " ").split(/\s+/).filter(Boolean).join(" ");
+function lev(a, b) {
+  if (a === b) return 0;
+  let prev = Array.from({length: b.length + 1}, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i];
+    for (let j = 1; j <= b.length; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    prev = cur;
+  }
+  return prev[b.length];
+}
+
+/* ---------- answer checking ---------- */
+function checkWord(user, it) {
+  const u = clean(user), t = clean(it.german);
+  if (!u) return {res: "bad"};
+  if (u === t) return {res: "ok"};
+  if (fold(u) === fold(t)) {
+    if (u.toLocaleLowerCase("de") === t.toLocaleLowerCase("de")) return {res: "ok", note: it.noun && u.split(" ").pop()[0] !== it.noun[0] ? `Nomen schreibt man groß: <b>${esc(it.noun)}</b>.` : ""};
+    return {res: "ok", note: "Mit Umlauten (ä, ö, ü, ß) ist es noch besser."};
+  }
+  for (const a of it.alts) if (fold(u) === fold(clean(a))) return {res: "ok", note: `Auch richtig! Hier gesucht war: <b>${esc(it.german)}</b>.`};
+  if (it.noun) {
+    const m = /^(der|die|das|den|dem|des)\s+(.+)$/i.exec(u);
+    const nounU = m ? m[2] : u;
+    const close = fold(nounU) === fold(it.noun) || (it.noun.length >= 5 && lev(fold(nounU), fold(it.noun)) <= 1);
+    if (close && !m) return {res: "bad", note: `Artikel fehlt! Immer mit Artikel lernen: <b class="art-${it.art}">${it.art}</b> ${esc(it.noun)}.`};
+    if (close && m && m[1].toLowerCase() !== it.art) return {res: "bad", note: `Falscher Artikel: <b class="art-${it.art}">${it.art}</b> ${esc(it.noun)}, nicht ${esc(m[1].toLowerCase())}.`};
+  }
+  if (/^sich /.test(it.german) && fold(u) === fold(clean(it.german.slice(5)))) return {res: "almost", note: `Fast! Das Verb ist reflexiv: <b>${esc(it.german)}</b>.`};
+  const lim = t.length >= 5 ? 1 : 0;
+  if (lim && lev(fold(u), fold(t)) <= lim) return {res: "almost", note: "Fast! Achte auf die Schreibung."};
+  return {res: "bad"};
+}
+function checkSentence(user, it) {
+  const u = fold(clean(user)), t = fold(clean(it.german));
+  if (!u) return {res: "bad"};
+  if (u === t) return {res: "ok"};
+  const d = lev(u, t);
+  if (d <= 1) return {res: "ok", note: "Kleiner Tippfehler, zählt trotzdem."};
+  if (d <= Math.max(2, Math.floor(t.length / 20))) return {res: "almost", note: "Fast! Vergleiche genau mit der Lösung."};
+  return {res: "bad"};
+}
+
+/* ---------- exercise choice ---------- */
+function exFor(it, src) {
+  const l = lv(it), mode = meta.mode;
+  if (mode === "mc") return "mc";
+  if (mode === "write") return "write";
+  if (src === "review") return it.kind === "e" ? "tiles" : "write";
+  if (l < MC_CAP) return "mc";
+  if (it.kind === "e") return l < 3 ? "tiles" : "write";
+  return "write";
+}
+function mcOptions(it) {
+  const b = batchOf(it);
+  const pool = it.kind === "e" ? E : W;
+  const sameType = x => x !== it && x.type === it.type && x.german !== it.german;
+  let cands = shuffle(b.items.filter(sameType));
+  if (cands.length < 3) cands = cands.concat(shuffle(pool.filter(x => sameType(x) && !cands.includes(x))));
+  if (cands.length < 3) cands = cands.concat(shuffle(pool.filter(x => x !== it && !cands.includes(x))));
+  const opts = [it.german];
+  if (it.noun) { const wrong = shuffle(ARTS.filter(a => a !== it.art))[0]; opts.push(`${wrong} ${it.noun}`); }
+  for (const c of cands) { if (opts.length >= 4) break; if (!opts.includes(c.german)) opts.push(c.german); }
+  return shuffle(opts);
+}
+const tokens = s => s.split(/\s+/).map(w => w.replace(/^[„“"»«(]+|[.,!?;:„“"”»«)…]+$/g, "")).filter(Boolean);
+
+/* ---------- grading ---------- */
+function record(it, res, ex, src) {
+  const p = Object.assign({lv: 0, ok: 0, bad: 0}, prog[it.key]);
+  const was = p.lv >= MASTER;
+  p.last = Date.now();
+  if (res === "ok") {
+    p.ok++;
+    if (src === "review" && was) { p.iv = Math.min((p.iv ?? 0) + 1, IVS.length - 1); p.due = Date.now() + IVS[p.iv] * DAY; }
+    else {
+      const cap = ex === "mc" ? MC_CAP : MASTER;
+      if (p.lv < cap) p.lv++;
+      if (p.lv >= MASTER && !was) { p.iv = 0; p.due = Date.now() + IVS[0] * DAY; }
+    }
+  } else if (res === "bad") {
+    p.bad++;
+    if (was) { p.lv = MASTER - 2; delete p.due; delete p.iv; }
+    else p.lv = Math.max(0, p.lv - 1);
+  }
+  prog[it.key] = p;
+  meta.days[today()] = (meta.days[today()] || 0) + 1;
+  save();
+}
+
+/* ---------- round ---------- */
+let Q = null, FC = null;
+function roundItems(b) {
+  const notM = b.items.filter(it => !mastered(it));
+  if (!notM.length) return {items: shuffle(b.items).slice(0, ROUND), refresh: true};
+  const inProg = shuffle(notM.filter(it => lv(it) > 0)).sort((a, c) => lv(a) - lv(c));
+  const fresh = notM.filter(it => lv(it) === 0);
+  let pick = inProg.slice(0, 6);
+  pick = pick.concat(fresh.slice(0, ROUND - pick.length));
+  if (pick.length < ROUND) pick = pick.concat(inProg.slice(6, 6 + ROUND - pick.length));
+  return {items: shuffle(pick), refresh: false};
+}
+function startRound(b) {
+  const r = roundItems(b);
+  Q = {queue: r.items, i: 0, src: "batch", bid: b.id, log: [], requeued: {}, wasDone: batchDone(b), unlockedBefore: meta.unlocked, refresh: r.refresh};
+  go("#/q");
+}
+function startReview() {
+  const items = shuffle(dueItems()).slice(0, REVIEW_MAX);
+  if (!items.length) return;
+  Q = {queue: items, i: 0, src: "review", log: [], requeued: {}, unlockedBefore: meta.unlocked};
+  go("#/q");
+}
+
+function renderQ() {
+  if (!Q) return go("#/");
+  if (Q.i >= Q.queue.length) return renderEnd();
+  const it = Q.queue[Q.i];
+  Q.cur = it; Q.answered = false; Q.ex = exFor(it, Q.src);
+  const pct = Math.round(Q.i / Q.queue.length * 100);
+  let h = `<div class="qtop"><button class="link" type="button" data-act="quit">✕ Beenden</button><div class="bar"><i style="width:${pct}%"></i></div><span class="count">${Q.i + 1} / ${Q.queue.length}</span></div>
+  <section class="card"><div class="tag"><span class="chip">${esc(TYPE[it.type] || it.type)}</span>${it.noun && Q.ex !== "mc" ? `<span class="chip">mit Artikel</span>` : ""}${Q.src === "review" ? `<span class="chip">Wiederholung</span>` : ""}${dots(it)}</div>
+  <p class="prompt${it.kind === "e" ? " sm" : ""}">${esc(it.english)}</p>`;
+  if (Q.ex === "mc") {
+    Q.opts = mcOptions(it);
+    h += `<p class="ask">Wähle die deutsche Übersetzung.</p><div class="opts">${Q.opts.map((o, k) => `<button class="opt" type="button" data-act="opt" data-k="${k}"><kbd>${k + 1}</kbd><span>${esc(o)}</span></button>`).join("")}</div>`;
+  } else if (Q.ex === "tiles") {
+    const tk = tokens(it.german);
+    Q.tiles = {words: shuffle(tk.map((w, id) => ({w, id}))), built: [], target: tk.join(" ")};
+    h += `<p class="ask">Bau den Satz: tippe die Wörter in der richtigen Reihenfolge.</p><div class="built" id="built"></div><div class="tiles" id="tiles"></div>
+    <div class="row"><button class="btn main" type="button" data-act="tilecheck">Prüfen</button><button class="btn" type="button" data-act="skip">Weiß nicht</button></div>`;
+  } else {
+    h += `<p class="ask">${it.kind === "e" ? "Schreib den Satz auf Deutsch." : it.noun ? "Schreib das Wort mit Artikel." : "Schreib das Wort auf Deutsch."}</p>
+    <form class="ans" id="ansForm" autocomplete="off"><label class="vh" for="ans">Antwort</label><input id="ans" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="${it.noun ? "der / die / das …" : "Antwort…"}"><button class="btn main" type="submit">Prüfen</button></form>
+    <div class="keys" id="keys">${["ä", "ö", "ü", "ß", "Ä", "Ö", "Ü"].map(k => `<button class="key" type="button" data-k="${k}" tabindex="-1">${k}</button>`).join("")}<button class="btn small" type="button" data-act="skip">Weiß nicht</button></div>`;
+  }
+  h += `<div id="fb"></div></section>`;
+  view.innerHTML = h;
+  if (Q.ex === "tiles") renderTiles();
+  if (Q.ex === "write") setTimeout(() => $("ans") && $("ans").focus(), 30);
+}
+function renderTiles() {
+  const T = Q.tiles;
+  $("built").innerHTML = T.built.map(id => `<button class="tile" type="button" data-act="untile" data-id="${id}">${esc(T.words.find(w => w.id === id).w)}</button>`).join("");
+  $("tiles").innerHTML = T.words.map(w => `<button class="tile${T.built.includes(w.id) ? " used" : ""}" type="button" data-act="tile" data-id="${w.id}"${T.built.includes(w.id) ? ` tabindex="-1" aria-hidden="true"` : ""}>${esc(w.w)}</button>`).join("");
+}
+function answer(res, note, user) {
+  if (!Q || Q.answered) return;
+  Q.answered = true;
+  const it = Q.cur;
+  record(it, res, Q.ex, Q.src);
+  Q.log.push({it, res});
+  if (res !== "ok" && (Q.requeued[it.key] || 0) < 2) {
+    Q.requeued[it.key] = (Q.requeued[it.key] || 0) + 1;
+    Q.queue.splice(Math.min(Q.i + 4, Q.queue.length), 0, it);
+  }
+  const V = {ok: ["ok", "Richtig!"], bad: ["bad", "Leider falsch"], almost: ["almost", "Fast!"]}[res];
+  let h = `<div class="fb"><p class="verdict ${V[0]}">${V[1]}</p>${note ? `<p class="note">${note}</p>` : ""}`;
+  if (res !== "ok" && user) h += `<p class="why">Deine Antwort: <s>${esc(user)}</s></p>`;
+  h += `<div class="sol"><span>${deHtml(it)}</span>${spk(it.german)}</div>`;
+  if (it.plural) h += `<p class="why">Plural: <b>${esc(it.plural)}</b></p>`;
+  if (it.info) h += `<p class="why">${esc(it.info)}</p>`;
+  if (it.note) h += `<p class="why">${esc(it.note)}</p>`;
+  if (it.example_de) h += `<div class="ex"><p>${hl(it.example_de, it)}</p>${spk(it.example_de)}<p class="en">${esc(it.example_en)}</p></div>`;
+  h += `<button class="btn main" type="button" data-act="next" id="nextBtn">Weiter</button></div>`;
+  $("fb").innerHTML = h;
+  const tag = view.querySelector(".tag .dots"); if (tag) tag.outerHTML = dots(it);
+  if (meta.speak) say(it.german);
+  $("nextBtn").focus({preventScroll: true});
+  $("fb").scrollIntoView({behavior: "smooth", block: "nearest"});
+}
+function nextQ() { if (!Q) return; Q.i++; renderQ(); window.scrollTo({top: 0}); }
+function renderEnd() {
+  const firsts = new Map();
+  Q.log.forEach(l => { if (!firsts.has(l.it.key)) firsts.set(l.it.key, l); });
+  const right = [...firsts.values()].filter(l => l.res === "ok").length;
+  const b = Q.bid ? batches[Q.bid] : null;
+  updateUnlock();
+  let h = `<section class="card"><p class="ask">${Q.src === "review" ? "Wiederholung" : esc(b.label)} · Runde beendet</p><p class="big">${right} / ${firsts.size}</p><p class="ask">beim ersten Versuch richtig</p>`;
+  if (b && !Q.wasDone && batchDone(b)) h += `<p class="cele">Paket gemeistert! Alle ${b.items.length} sitzen.</p>`;
+  if (meta.unlocked > Q.unlockedBefore) h += `<p class="cele">Stufe ${meta.unlocked + 1} ist freigeschaltet.</p>`;
+  if (b) { const c = counts(b); h += `<div class="bar big"><i class="m" style="width:${c.m / b.items.length * 100}%"></i><i class="p" style="width:${c.p / b.items.length * 100}%"></i></div><p class="sub">${c.m} gemeistert · ${c.p} in Arbeit · ${c.n} neu</p>`; }
+  h += `<ul class="endlist">${[...firsts.values()].map(l => `<li><span class="r" style="color:var(--${l.res === "ok" ? "ok" : "bad"})">${l.res === "ok" ? "✓" : "✗"}</span>${dots(l.it)}<span>${deHtml(l.it)} <span class="why">· ${esc(l.it.english)}</span></span></li>`).join("")}</ul>
+  <div class="row">${b ? `<button class="btn main" type="button" data-act="round" data-id="${b.id}">Nächste Runde</button><button class="btn" type="button" data-act="batch" data-id="${b.id}">Zum Paket</button>` : ""}<button class="btn" type="button" data-act="home">Übersicht</button></div></section>`;
+  view.innerHTML = h;
+  Q = null;
+}
+
+/* ---------- flashcards ---------- */
+function startCards(b) {
+  const notM = b.items.filter(it => !mastered(it));
+  FC = {deck: shuffle(notM.length ? notM : b.items), flipped: false, known: 0, total: 0, bid: b.id};
+  FC.total = FC.deck.length;
+  go("#/c");
+}
+function renderCards() {
+  if (!FC) return go("#/");
+  const b = batches[FC.bid];
+  if (!FC.deck.length) {
+    view.innerHTML = `<section class="card"><p class="big">Fertig</p><p class="ask">Alle ${FC.total} Karten durchgesehen. Jetzt üben, damit sie wirklich sitzen.</p><div class="row"><button class="btn main" type="button" data-act="round" data-id="${b.id}">Üben</button><button class="btn" type="button" data-act="batch" data-id="${b.id}">Zum Paket</button></div></section>`;
+    return;
+  }
+  const it = FC.deck[0];
+  view.innerHTML = `<div class="qtop"><button class="link" type="button" data-act="batch" data-id="${b.id}">← ${esc(b.label)}</button><div class="bar"><i style="width:${FC.known / FC.total * 100}%"></i></div><span class="count">${FC.deck.length} übrig</span></div>
+  <section class="card flash" id="flash" data-act="flip" role="button" tabindex="0" aria-label="Karte umdrehen">
+    <div class="tag"><span class="chip">${esc(TYPE[it.type] || it.type)}</span></div>
+    <p class="prompt${it.kind === "e" ? " sm" : ""}">${esc(it.english)}</p>
+    ${FC.flipped ? `<div class="back"><div class="sol"><span>${deHtml(it)}</span>${spk(it.german)}</div>${it.plural ? `<p class="why">Plural: <b>${esc(it.plural)}</b></p>` : ""}${it.info ? `<p class="why">${esc(it.info)}</p>` : ""}${it.note ? `<p class="why">${esc(it.note)}</p>` : ""}${it.example_de ? `<div class="ex" style="text-align:left"><p>${hl(it.example_de, it)}</p>${spk(it.example_de)}<p class="en">${esc(it.example_en)}</p></div>` : ""}</div>` : `<p class="tap">Tippen zum Umdrehen</p>`}
+  </section>
+  <div class="fbtns"><button class="btn" type="button" data-act="fcAgain">← Nochmal</button><button class="btn main" type="button" data-act="fcKnow">Weiß ich →</button></div>
+  <p class="sub" style="text-align:center">Wischen geht auch: links = nochmal, rechts = weiß ich. Karteikarten zählen nicht für die Stufen.</p>`;
+  if (FC.flipped && meta.speak) say(it.german);
+  const el = $("flash"); let x0 = null;
+  el.addEventListener("pointerdown", e => { x0 = e.clientX; });
+  el.addEventListener("pointermove", e => { if (x0 !== null) el.style.transform = `translateX(${(e.clientX - x0) * .6}px) rotate(${(e.clientX - x0) / 40}deg)`; });
+  const end = e => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null; el.style.transform = ""; if (Math.abs(dx) > 80) { el.dataset.swiped = "1"; fcMove(dx > 0); } };
+  el.addEventListener("pointerup", end); el.addEventListener("pointercancel", () => { x0 = null; el.style.transform = ""; });
+}
+function fcMove(know) {
+  const it = FC.deck.shift();
+  if (know) FC.known++; else FC.deck.splice(Math.min(3, FC.deck.length), 0, it);
+  FC.flipped = false; renderCards();
+}
+
+/* ---------- home & batch ---------- */
+function renderHome() {
+  updateUnlock();
+  const due = dueItems().length;
+  const mw = W.filter(mastered).length, me = E.filter(mastered).length;
+  let h = `<section class="panel"><div class="kpis"><div><b>${streak()}</b><span>Tage in Folge</span></div><div><b>${meta.days[today()] || 0}</b><span>Antworten heute</span></div><div><b>${mw}<small>/${W.length}</small></b><span>Wörter gemeistert</span></div><div><b>${me}<small>/${E.length}</small></b><span>Ausdrücke gemeistert</span></div></div>
+  ${due ? `<button class="btn main wide" type="button" data-act="review">Wiederholen · ${due} fällig</button>` : `<p class="sub" style="margin:0">Keine Wiederholung fällig. Gemeisterte Karten kommen nach 1, 3, 7, 14, 30 … Tagen zurück.</p>`}
+  <div class="seg" role="radiogroup" aria-label="Abfrageart">${[["mix", "Gemischt"], ["mc", "Auswahl"], ["write", "Schreiben"]].map(([k, l]) => `<button type="button" role="radio" data-act="mode" data-mode="${k}" aria-checked="${meta.mode === k}">${l}</button>`).join("")}</div>
+  <p class="sub">${meta.mode === "mix" ? "Neue Karten erst als Auswahl, dann schreiben (Sätze: erst bauen, dann schreiben)." : meta.mode === "mc" ? "Nur Auswahl bringt Karten bis Stufe 2. Zum Meistern musst du schreiben." : "Alles wird geschrieben. Am schnellsten zum Meistern."} Gemeistert = Stufe ${MASTER}.</p>
+  <label class="check"><input type="checkbox" id="speakChk"${meta.speak ? " checked" : ""}> Aussprache nach jeder Antwort vorlesen</label></section>`;
+  units.forEach((u, i) => {
+    const open = unlocked(i), done = unitDone(u);
+    h += `<section class="unit${open ? "" : " locked"}"><div class="uhead"><h2>Stufe ${i + 1}</h2><span class="badge ${done ? "done" : open ? "open" : ""}">${done ? "gemeistert" : open ? "offen" : "gesperrt"}</span></div>`;
+    u.batches.forEach(b => {
+      const c = counts(b), n = b.items.length;
+      h += `<button class="batch" type="button" data-act="batch" data-id="${b.id}"${open ? "" : " disabled"}><span class="bname">${esc(b.label)}<small>${b.kind === "w" ? "Wörter" : "Sätze"} ${b.range}</small></span><span class="bar"><i class="m" style="width:${c.m / n * 100}%"></i><i class="p" style="width:${c.p / n * 100}%"></i></span><span class="bnum">${c.m}/${n}</span></button>`;
+    });
+    if (!open) h += `<p class="sub">Wird freigeschaltet, wenn alle Pakete von Stufe ${i} gemeistert sind.</p>`;
+    h += `</section>`;
+  });
+  if (!units.length) h += `<p class="sub">Keine Wörter geladen.</p>`;
+  view.innerHTML = h;
+}
+function renderBatch(b) {
+  if (!b || !unlocked(b.unit)) return go("#/");
+  const c = counts(b), n = b.items.length;
+  view.innerHTML = `<div class="qtop"><button class="link" type="button" data-act="home">← Übersicht</button></div>
+  <section class="panel"><h2>${esc(b.label)}<small>Stufe ${b.unit + 1}</small></h2>
+  <div class="bar big"><i class="m" style="width:${c.m / n * 100}%"></i><i class="p" style="width:${c.p / n * 100}%"></i></div>
+  <p class="sub">${c.m} gemeistert · ${c.p} in Arbeit · ${c.n} neu.${batchDone(b) ? " Paket gemeistert, Runden frischen es nur auf." : ""}</p>
+  <div class="row"><button class="btn main" type="button" data-act="round" data-id="${b.id}">Üben · ${ROUND} Fragen</button><button class="btn" type="button" data-act="cards" data-id="${b.id}">Karteikarten</button></div></section>
+  <section class="panel"><ul class="wl">${b.items.map(it => `<li>${dots(it)}<div><b>${deHtml(it)}</b>${it.plural ? ` <small>· ${esc(it.plural)}</small>` : ""}<span class="en">${esc(it.english)}${it.info ? ` · <i>${esc(it.info)}</i>` : ""}</span>${it.example_de ? `<span class="exs">${esc(it.example_de)}</span>` : ""}</div>${spk(it.german)}</li>`).join("")}</ul></section>`;
+}
+
+/* ---------- routing ---------- */
+function go(h) { if (location.hash === h) route(); else location.hash = h; }
+function route() {
+  const h = location.hash || "#/";
+  if (h.startsWith("#/b/")) { FC = null; renderBatch(batches[h.slice(4)]); }
+  else if (h === "#/q") { if (Q && Q.answered) Q.i++; renderQ(); }
+  else if (h === "#/c") renderCards();
+  else { Q = null; FC = null; renderHome(); }
+  window.scrollTo({top: 0});
+}
+window.addEventListener("hashchange", route);
+
+/* ---------- events ---------- */
+view.addEventListener("click", e => {
+  const el = e.target.closest("[data-act]");
+  if (!el) return;
+  const a = el.dataset.act;
+  if (a === "say") { e.stopPropagation(); say(el.dataset.say); return; }
+  if (a === "home") go("#/");
+  else if (a === "batch") go("#/b/" + el.dataset.id);
+  else if (a === "round") startRound(batches[el.dataset.id]);
+  else if (a === "cards") startCards(batches[el.dataset.id]);
+  else if (a === "review") startReview();
+  else if (a === "mode") { meta.mode = el.dataset.mode; save(); renderHome(); }
+  else if (a === "quit") { const b = Q && Q.bid; Q = null; go(b ? "#/b/" + b : "#/"); }
+  else if (a === "next") nextQ();
+  else if (a === "opt" && Q && !Q.answered) {
+    const pick = Q.opts[+el.dataset.k], ok = pick === Q.cur.german;
+    view.querySelectorAll(".opt").forEach((b, k) => { b.disabled = true; if (Q.opts[k] === Q.cur.german) b.classList.add("right"); else if (k === +el.dataset.k) b.classList.add("wrong"); });
+    let note = "";
+    if (!ok && Q.cur.noun && pick.endsWith(" " + Q.cur.noun)) note = `Richtiges Wort, falscher Artikel: <b class="art-${Q.cur.art}">${Q.cur.art}</b> ${esc(Q.cur.noun)}.`;
+    answer(ok ? "ok" : "bad", note, "");
+  }
+  else if (a === "skip" && Q && !Q.answered) { const inp = $("ans"); answer("bad", "", inp ? inp.value : ""); if (inp) inp.readOnly = true; }
+  else if (a === "tile" && Q && !Q.answered) { const id = +el.dataset.id; if (!Q.tiles.built.includes(id)) { Q.tiles.built.push(id); renderTiles(); } }
+  else if (a === "untile" && Q && !Q.answered) { Q.tiles.built = Q.tiles.built.filter(x => x !== +el.dataset.id); renderTiles(); }
+  else if (a === "tilecheck" && Q && !Q.answered) {
+    const T = Q.tiles, got = T.built.map(id => T.words.find(w => w.id === id).w).join(" ");
+    if (T.built.length < T.words.length) { $("built").classList.add("wrong"); setTimeout(() => $("built") && $("built").classList.remove("wrong"), 500); return; }
+    const ok = got === T.target;
+    $("built").classList.add(ok ? "right" : "wrong");
+    view.querySelectorAll("[data-act=tilecheck],[data-act=skip]").forEach(b => b.disabled = true);
+    answer(ok ? "ok" : "bad", "", ok ? "" : got);
+  }
+  else if (a === "flip" && FC && !el.dataset.swiped) { FC.flipped = !FC.flipped; renderCards(); }
+  else if (a === "fcAgain") fcMove(false);
+  else if (a === "fcKnow") fcMove(true);
+});
+view.addEventListener("change", e => { if (e.target.id === "speakChk") { meta.speak = e.target.checked; save(); } });
+view.addEventListener("submit", e => {
+  e.preventDefault();
+  if (!Q) return;
+  if (Q.answered) { nextQ(); return; }
+  const inp = $("ans"), v = inp.value;
+  if (!clean(v)) { inp.focus(); return; }
+  const r = Q.cur.kind === "e" ? checkSentence(v, Q.cur) : checkWord(v, Q.cur);
+  inp.readOnly = true; inp.classList.add({ok: "right", bad: "wrong", almost: "almost"}[r.res]);
+  view.querySelectorAll(".keys button").forEach(b => b.disabled = true);
+  answer(r.res, r.note, v);
+});
+view.addEventListener("pointerdown", e => { if (e.target.closest(".key")) e.preventDefault(); });
+view.addEventListener("click", e => {
+  const k = e.target.closest(".key"); if (!k || !Q || Q.answered) return;
+  const inp = $("ans"), s = inp.selectionStart ?? inp.value.length, en = inp.selectionEnd ?? s;
+  inp.value = inp.value.slice(0, s) + k.dataset.k + inp.value.slice(en);
+  inp.focus(); inp.setSelectionRange(s + 1, s + 1);
+});
+document.addEventListener("keydown", e => {
+  if (e.target.tagName === "INPUT" && !(Q && Q.answered)) return;
+  if (location.hash === "#/q" && Q) {
+    if (!Q.answered && Q.ex === "mc" && /^[1-4]$/.test(e.key)) { const b = view.querySelector(`.opt[data-k="${+e.key - 1}"]`); if (b) b.click(); }
+    else if (Q.answered && e.key === "Enter" && e.target.id !== "nextBtn") { e.preventDefault(); nextQ(); }
+  } else if (location.hash === "#/c" && FC) {
+    if (e.key === "ArrowRight") fcMove(true); else if (e.key === "ArrowLeft") fcMove(false);
+    else if (e.key === " " || (e.key === "Enter" && e.target.id === "flash")) { e.preventDefault(); FC.flipped = !FC.flipped; renderCards(); $("flash") && $("flash").focus(); }
+  }
+});
+
+/* ---------- sync, files, backup ---------- */
+const msg = t => { $("msg").innerHTML = t; };
+function applyTexts(t, from) {
+  const before = W.length + E.length;
+  build(t);
+  store.set("adb.vocab.corpus", {t, at: Date.now(), from});
+  const diff = W.length + E.length - before;
+  if (from !== "quiet") msg(diff > 0 ? `+${diff} neue Einträge geladen.` : diff < 0 ? `${diff} Einträge entfernt.` : "Schon aktuell.");
+  if (!Q && !FC) route();
+}
+async function fetchText(name) {
+  for (const base of [RAW, "./"]) {
+    try { const r = await fetch(base + name, {cache: "no-store"}); if (r.ok) { const t = await r.text(); if (t.includes("\t")) return t; } } catch (e) {}
+  }
+  throw new Error(name);
+}
+async function sync(quiet) {
+  $("syncBtn").disabled = true; $("syncBtn").textContent = "…";
+  try {
+    const [words, expr] = await Promise.all([fetchText(FILES.words), fetchText(FILES.expr)]);
+    applyTexts({words, expr}, quiet ? "quiet" : "GitHub");
+  } catch (e) { if (!quiet) msg("Sync nicht möglich (offline?). Die gespeicherte Kopie bleibt aktiv."); }
+  $("syncBtn").disabled = false; $("syncBtn").textContent = "Sync";
+}
+$("syncBtn").addEventListener("click", () => sync(false));
+$("fileIn").addEventListener("change", async e => {
+  const t = Object.assign({}, texts); let n = 0;
+  for (const f of e.target.files) {
+    const txt = await f.text(), head = txt.split("\n")[0];
+    if (/\bexample_de\b/.test(head) || /\btype\b/.test(head)) { t.words = txt; n++; }
+    else if (/\bgerman\b/.test(head)) { t.expr = txt; n++; }
+  }
+  if (n) applyTexts(t, "Datei"); else msg("Keine passende TSV-Datei erkannt (Kopfzeile prüfen).");
+  e.target.value = "";
+});
+$("expBtn").addEventListener("click", () => {
+  const blob = new Blob([JSON.stringify({prog, meta, at: new Date().toISOString()}, null, 1)], {type: "application/json"});
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `wortschatz-fortschritt-${today()}.json`; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+});
+$("impIn").addEventListener("change", async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try { const d = JSON.parse(await f.text()); if (!d.prog) throw 0; prog = d.prog; meta = Object.assign(meta, d.meta || {}); save(); msg("Fortschritt geladen."); route(); }
+  catch (err) { msg("Diese Datei ist keine Fortschritts-Sicherung."); }
+  e.target.value = "";
+});
+$("resetBtn").addEventListener("click", () => { $("resetAsk").hidden = false; });
+$("resetNo").addEventListener("click", () => { $("resetAsk").hidden = true; });
+$("resetYes").addEventListener("click", () => { prog = {}; meta = Object.assign(meta, {unlocked: 0, days: {}}); save(); $("resetAsk").hidden = true; Q = null; FC = null; go("#/"); });
+
+/* ---------- boot ---------- */
+const cached = store.get("adb.vocab.corpus", null);
+build(cached && cached.t && cached.t.words ? cached.t : {words: $("tsv-words").textContent, expr: $("tsv-expr").textContent});
+if (location.hash === "#/q" || location.hash === "#/c") location.hash = "#/";
+route();
+if (navigator.onLine !== false) sync(true);
+}
+</script>
+</body>
+</html>
