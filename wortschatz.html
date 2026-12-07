@@ -138,6 +138,7 @@ form.ans input.right{border-color:var(--ok)}form.ans input.wrong{border-color:va
 .fbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
 .endlist{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px;font-size:15px}
 .endlist li{display:flex;gap:10px;align-items:center}
+.endlist .dots{flex:none}
 .endlist .r{width:1.2em;font-weight:600}
 .big{font:600 clamp(40px,10vw,56px)/1 "Barlow Semi Condensed",sans-serif;margin:6px 0}
 .cele{color:var(--ok);font:600 22px/1.3 "Barlow Semi Condensed",sans-serif;margin:10px 0 0}
@@ -1133,12 +1134,17 @@ function answer(res, note, user) {
   if (!Q || Q.answered) return;
   Q.answered = true;
   const it = Q.cur;
+  const prev = prog[it.key] ? JSON.parse(JSON.stringify(prog[it.key])) : null;
   record(it, res, Q.ex, Q.src);
-  Q.log.push({it, res});
+  const entry = {it, res};
+  Q.log.push(entry);
+  let reIdx = -1;
   if (res !== "ok" && (Q.requeued[it.key] || 0) < 2) {
     Q.requeued[it.key] = (Q.requeued[it.key] || 0) + 1;
-    Q.queue.splice(Math.min(Q.i + 4, Q.queue.length), 0, it);
+    reIdx = Math.min(Q.i + 4, Q.queue.length);
+    Q.queue.splice(reIdx, 0, it);
   }
+  Q.undo = res !== "ok" ? {it, prev, reIdx, entry} : null;
   const V = {ok: ["ok", "Richtig!"], bad: ["bad", "Leider falsch"], almost: ["almost", "Fast!"]}[res];
   let h = `<div class="fb"><p class="verdict ${V[0]}">${V[1]}</p>${note ? `<p class="note">${note}</p>` : ""}`;
   if (res !== "ok" && user) h += `<p class="why">Deine Antwort: <s>${esc(user)}</s></p>`;
@@ -1158,6 +1164,7 @@ function answer(res, note, user) {
     if (it.example_de) h += `<div class="ex"><p>${hl(it.example_de, it)}</p>${spk(it.example_de)}<p class="en">${esc(it.example_en)}</p></div>`;
     if (meta.speak) say(it.german);
   }
+  if (res !== "ok") h += `<div class="row" id="slipRow"><button class="btn" type="button" data-act="excuse">Nur ein Versehen, nicht zählen</button></div><p class="sub" id="slipSub">Sonst zählt es als Fehler und die Karte kommt in dieser Runde noch einmal.</p>`;
   h += `<button class="btn main" type="button" data-act="next" id="nextBtn">Weiter</button></div>`;
   $("fb").innerHTML = h;
   const tag = view.querySelector(".tag .dots"); if (tag) tag.outerHTML = dots(it);
@@ -1170,9 +1177,10 @@ function renderEnd() {
   const firsts = new Map();
   Q.log.forEach(l => { if (!firsts.has(l.it.key)) firsts.set(l.it.key, l); });
   const right = [...firsts.values()].filter(l => l.res === "ok").length;
+  const excused = [...firsts.values()].filter(l => l.res === "excused").length;
   const b = Q.bid ? batches[Q.bid] : null;
   updateUnlock();
-  let h = `<section class="card"><p class="ask">${Q.src === "review" ? "Wiederholung" : esc(b.label)} · Runde beendet</p><p class="big">${right} / ${firsts.size}</p><p class="ask">beim ersten Versuch richtig</p>`;
+  let h = `<section class="card"><p class="ask">${Q.src === "review" ? "Wiederholung" : esc(b.label)} · Runde beendet</p><p class="big">${right} / ${firsts.size - excused}</p><p class="ask">beim ersten Versuch richtig${excused ? ` · ${excused} als Versehen nicht gezählt` : ""}</p>`;
   if (b && !Q.wasDone && batchDone(b)) {
     h += `<p class="cele">Paket gemeistert! Alle ${b.items.length} sitzen.</p>`;
     const nextC = units[b.unit].batches.find(x => x.needs === b);
@@ -1180,7 +1188,7 @@ function renderEnd() {
   }
   if (meta.unlocked > Q.unlockedBefore) h += `<p class="cele">Stufe ${meta.unlocked + 1} ist freigeschaltet.</p>`;
   if (b) { const c = counts(b); h += `<div class="bar big"><i class="m" style="width:${c.m / b.items.length * 100}%"></i><i class="p" style="width:${c.p / b.items.length * 100}%"></i></div><p class="sub">${c.m} gemeistert · ${c.p} in Arbeit · ${c.n} neu</p>`; }
-  h += `<ul class="endlist">${[...firsts.values()].map(l => `<li><span class="r" style="color:var(--${l.res === "ok" ? "ok" : "bad"})">${l.res === "ok" ? "✓" : "✗"}</span>${dots(l.it)}<span>${itemLine(l.it)}</span></li>`).join("")}</ul>
+  h += `<ul class="endlist">${[...firsts.values()].map(l => `<li><span class="r" style="color:var(--${l.res === "ok" ? "ok" : l.res === "excused" ? "mute" : "bad"})">${l.res === "ok" ? "✓" : l.res === "excused" ? "–" : "✗"}</span>${dots(l.it)}<span>${itemLine(l.it)}</span></li>`).join("")}</ul>
   <div class="row">${b ? `<button class="btn main" type="button" data-act="round" data-id="${b.id}">Nächste Runde</button><button class="btn" type="button" data-act="batch" data-id="${b.id}">Zum Paket</button>` : ""}<button class="btn" type="button" data-act="home">Übersicht</button></div></section>`;
   view.innerHTML = h;
   Q = null;
@@ -1302,6 +1310,17 @@ view.addEventListener("click", e => {
   else if (a === "mode") { meta.mode = el.dataset.mode; save(); renderHome(); }
   else if (a === "quit") { const b = Q && Q.bid; Q = null; go(b ? "#/b/" + b : "#/"); }
   else if (a === "next") nextQ();
+  else if (a === "excuse" && Q && Q.undo) {
+    const u = Q.undo; Q.undo = null;
+    if (u.prev) prog[u.it.key] = u.prev; else delete prog[u.it.key];
+    save();
+    if (u.reIdx >= 0 && Q.queue[u.reIdx] === u.it) { Q.queue.splice(u.reIdx, 1); Q.requeued[u.it.key]--; }
+    u.entry.res = "excused";
+    const v = view.querySelector(".verdict"); v.className = "verdict almost"; v.textContent = "Nicht gezählt";
+    $("slipRow").remove(); $("slipSub").textContent = "Okay, als Versehen markiert: kein Fehler, keine Stufe verloren.";
+    const tag = view.querySelector(".tag .dots"); if (tag) tag.outerHTML = dots(u.it);
+    $("nextBtn").focus();
+  }
   else if (a === "pick" && Q && !Q.answered) {
     const g = el.dataset.grp;
     view.querySelectorAll(`.opt[data-grp="${g}"]`).forEach(b => b.setAttribute("aria-pressed", b === el ? "true" : "false"));
