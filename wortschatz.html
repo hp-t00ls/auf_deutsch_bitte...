@@ -145,6 +145,23 @@ footer{color:var(--mute);font-size:13px;margin-top:24px;line-height:1.6}
 footer details{margin-top:8px}
 footer summary{cursor:pointer;min-height:36px;display:flex;align-items:center}
 footer code{overflow-wrap:anywhere}
+.duo{display:grid;grid-template-columns:minmax(0,5.4em) minmax(0,1fr);gap:10px;margin-top:20px;align-items:start}
+.col{display:grid;gap:8px;align-content:start}
+.col .opts{margin-top:0}
+.lab{font-size:13px;color:var(--mute);margin:0 0 -2px}
+.opt.sm{justify-content:center;font-weight:600;padding:10px 4px;font-size:17px}
+.opt[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.col.need{animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.col form.ans{margin-top:0}
+.sent{font:500 clamp(21px,4.6vw,26px)/1.5 Barlow,sans-serif;margin:0 0 6px;overflow-wrap:break-word}
+.gap{display:inline-block;min-width:4.5em;border-bottom:3px solid var(--mute);padding:0 4px;text-align:center;line-height:1.25}
+.gap i{font-style:normal;font-size:.68em;color:var(--mute);font-weight:500}
+.gap.filled{border-color:currentColor;font-weight:600}
+.c-Nom{color:var(--der)}.c-Akk{color:var(--die)}.c-Dat{color:var(--das)}.c-Gen{color:var(--gold)}
+.chip.c-Nom,.chip.c-Akk,.chip.c-Dat,.chip.c-Gen{border-color:currentColor}
+.sol{flex-wrap:wrap}.sol .chip{font:600 15px/1.4 Barlow,sans-serif}
+.de-prompt{display:flex;align-items:center;gap:12px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
 </head>
@@ -159,7 +176,7 @@ footer code{overflow-wrap:anywhere}
 <footer>
   <details>
     <summary>Eigene Wörter &amp; Fortschritt</summary>
-    <p>Die Wörter stehen in <code>vocab_words.tsv</code> (Spalten: type, german, plural, english, alt, info, example_de, example_en) und die Sätze in <code>vocab_expressions.tsv</code> (german, english, note). Neue Zeilen <b>unten anhängen</b>: je 50 Zeilen ergeben ein Paket, 2 Wortpakete + 1 Satzpaket ergeben eine Stufe. Nach dem Bearbeiten auf GitHub „Sync“ drücken. Der Fortschritt hängt am deutschen Wort, nicht an der Zeilennummer.</p>
+    <p>Drei Dateien im Repo: <code>vocab_words.tsv</code> (Wörter), <code>vocab_cases.tsv</code> (dieselben Wörter in Fall-Sätzen, verknüpft über die Spalte <code>word</code>) und <code>vocab_expressions.tsv</code> (Redewendungen). Neue Zeilen <b>unten anhängen</b>: je 50 Wörter ergeben ein Wortpaket + ihr Fälle-Paket, je 50 Ausdrücke ein Ausdruckspaket. Format: siehe <code>DATA_FORMAT.md</code>. Nach dem Bearbeiten auf GitHub „Sync“ drücken. Der Fortschritt hängt am Inhalt, nicht an der Zeilennummer.</p>
     <div class="row">
       <label class="btn small" style="display:inline-flex;align-items:center">TSV laden<input type="file" id="fileIn" class="vh" accept=".tsv,.txt" multiple></label>
       <button class="btn small" id="expBtn" type="button">Fortschritt sichern</button>
@@ -373,116 +390,419 @@ adv	nämlich		namely; you see (gives a reason)		nie am Satzanfang	Ich komme nich
 konj	sodass		so that (result)	so dass	Verb am Ende	Es regnete stark, sodass wir zu Hause blieben.	It rained heavily, so we stayed at home.
 konj	damit		so that (purpose)		Verb am Ende	Ich spreche langsam, damit du mich verstehst.	I'm speaking slowly so that you understand me.
 </script>
-<script type="text/plain" id="tsv-expr">german	english	note
-Meiner Meinung nach hast du recht.	In my opinion, you're right.	„nach“ steht hinter „Meinung“; danach Verb auf Position 2.
-Ich bin der Meinung, dass wir mehr Zeit brauchen.	I think we need more time.	der Meinung sein, dass … (Verb am Ende)
-Da bin ich anderer Meinung.	I see that differently.	Genitiv: anderer Meinung sein
-Das kommt darauf an.	That depends.	
-Das ist mir egal.	I don't mind. / I don't care.	
-Das macht nichts.	That doesn't matter.	
-Ich habe keine Lust.	I don't feel like it.	Lust haben auf + Akk
-Was meinst du damit?	What do you mean by that?	
-Könnten Sie das bitte wiederholen?	Could you repeat that, please?	Konjunktiv II = höflich
-Wie sagt man das auf Deutsch?	How do you say that in German?	
-Ich bin mir nicht sicher.	I'm not sure.	sich (Dat) sicher sein
-Ich gehe davon aus, dass er kommt.	I assume he's coming.	davon ausgehen, dass …
-Worum geht es?	What's it about?	es geht um + Akk
-Das lohnt sich.	It's worth it.	
-Das hat sich erledigt.	That's sorted. / That's no longer needed.	
-Ich habe es eilig.	I'm in a hurry.	
-Mach dir keine Sorgen.	Don't worry.	sich (Dat) Sorgen machen
-Das ist nicht so schlimm.	It's not that bad.	
-Ich bin gespannt, wie es weitergeht.	I'm curious to see what happens next.	gespannt sein auf + Akk
-Das klingt gut.	That sounds good.	
-Damit bin ich einverstanden.	I agree with that.	einverstanden sein mit + Dat
-Ich verstehe, was du meinst.	I understand what you mean.	
-Kein Wunder!	No wonder!	
-Das stimmt nicht ganz.	That's not quite right.	
-Es tut mir leid, dass ich zu spät bin.	I'm sorry I'm late.	
-Schon gut.	It's fine. / Never mind.	
-Ich melde mich bei dir.	I'll get in touch with you.	sich melden bei + Dat
-Lass uns das später besprechen.	Let's discuss that later.	
-Wie wäre es mit Freitag?	How about Friday?	
-Passt es dir am Montag?	Does Monday suit you?	passen + Dat
-Es hat mich gefreut, Sie kennenzulernen.	It was nice to meet you.	
-Ich hätte gern einen Kaffee.	I'd like a coffee.	
-Das ist mir peinlich.	I'm embarrassed about that.	
-Ich habe mich verlaufen.	I've got lost (on foot).	mit dem Auto: sich verfahren
-Das geht mich nichts an.	That's none of my business.	
-Was ist los?	What's wrong? / What's going on?	
-Das ist nicht mein Ding.	That's not my thing.	umgangssprachlich
-Ich bin völlig fertig.	I'm completely worn out.	
-Drück mir die Daumen!	Keep your fingers crossed for me!	
-Ich verstehe nur Bahnhof.	It's all Greek to me.	Redewendung
-Es kommt mir so vor, als würde er lügen.	It seems to me as if he's lying.	als + Konjunktiv II, Verb direkt nach „als“
-Das hätte ich nicht gedacht.	I wouldn't have thought that.	Konjunktiv II Vergangenheit
-An deiner Stelle würde ich das nicht machen.	If I were you, I wouldn't do that.	
-Es wäre schön, wenn du mitkommen könntest.	It would be nice if you could come along.	
-Ich habe den Faden verloren.	I've lost my train of thought.	
-Das liegt mir auf der Zunge.	It's on the tip of my tongue.	
-Alles klar, bis dann!	Okay, see you then!	
-Ich bin dran.	It's my turn.	
-Na und?	So what?	
-Das ist mir Wurst.	I couldn't care less.	umgangssprachlich
-Ich möchte noch etwas hinzufügen.	I'd like to add something.	
-Darf ich kurz unterbrechen?	May I interrupt for a moment?	
-Lass mich bitte ausreden.	Please let me finish.	
-Das sehe ich genauso.	I see it exactly the same way.	
-Da muss ich dir widersprechen.	I have to disagree with you there.	widersprechen + Dat
-Da hast du nicht ganz unrecht.	You're not entirely wrong there.	
-Das ist nur eine Frage der Zeit.	It's only a matter of time.	
-Im Großen und Ganzen bin ich zufrieden.	All in all, I'm satisfied.	
-Es ist kaum zu glauben.	It's hard to believe.	
-Das ist leichter gesagt als getan.	That's easier said than done.	
-Man muss bedenken, dass es teuer ist.	You have to bear in mind that it's expensive.	
-Es spricht vieles dafür.	There's a lot to be said for it.	
-Es spricht nichts dagegen.	There's nothing against it.	
-Das hängt davon ab, ob wir Zeit haben.	That depends on whether we have time.	abhängen von + Dat → davon … ob
-Unter diesen Umständen komme ich nicht mit.	Under these circumstances I'm not coming.	
-Auf jeden Fall!	Definitely!	
-Auf keinen Fall.	No way.	
-Wie gesagt, ich habe keine Zeit.	As I said, I don't have time.	
-Mit anderen Worten, es ist zu spät.	In other words, it's too late.	
-Wir könnten zum Beispiel den Zug nehmen.	We could take the train, for example.	
-Ehrlich gesagt bin ich enttäuscht.	To be honest, I'm disappointed.	
-Das geht mir auf die Nerven.	That gets on my nerves.	
-Ich habe die Nase voll.	I'm fed up.	
-Das ist nicht der Rede wert.	It's not worth mentioning. / Don't mention it.	
-Ich gebe mir Mühe.	I'm making an effort.	sich (Dat) Mühe geben
-Es fällt mir schwer, früh aufzustehen.	I find it hard to get up early.	jdm schwerfallen + zu-Infinitiv
-Es fällt mir leicht, Vokabeln zu lernen.	I find it easy to learn vocabulary.	
-Ich komme nicht darauf.	I can't think of it.	
-Das kann ich mir nicht leisten.	I can't afford that.	sich (Dat) etwas leisten
-Ich habe mich daran gewöhnt.	I've got used to it.	sich gewöhnen an + Akk → daran
-Wir sollten auf Nummer sicher gehen.	We should play it safe.	
-Das ist Geschmackssache.	That's a matter of taste.	
-Das bringt nichts.	That's pointless.	
-Das kommt nicht in Frage.	That's out of the question.	
-Ich gebe dir Bescheid.	I'll let you know.	
-Ich bin auf deine Hilfe angewiesen.	I depend on your help.	angewiesen sein auf + Akk
-Das muss ich mir noch überlegen.	I still need to think about that.	sich (Dat) etwas überlegen
-Es handelt sich um ein Missverständnis.	It's a misunderstanding.	es handelt sich um + Akk
-Ich nehme an, dass du recht hast.	I assume you're right.	
-Ich mache mir Gedanken über die Zukunft.	I'm thinking about the future.	sich (Dat) Gedanken machen über + Akk
-Das ist mir wichtig.	That's important to me.	
-Es liegt an dir.	It's up to you.	
-Das liegt daran, dass ich wenig schlafe.	That's because I don't sleep much.	liegen an + Dat → daran, dass …
-Ich habe es satt.	I'm sick of it.	
-Hauptsache, es funktioniert.	The main thing is that it works.	
-Das ist doch nicht zu fassen!	That's unbelievable!	
-Es läuft gut.	It's going well.	
-Ich komme gut zurecht.	I'm managing fine.	zurechtkommen mit + Dat
-Ich kann mich nicht entscheiden.	I can't make up my mind.	
-Das war's für heute.	That's it for today.	
+<script type="text/plain" id="tsv-cases">word	sentence	hint	answer	case	why	english
+die Entscheidung	Ich stehe zu ___.	meine Entscheidung	meiner Entscheidung	Dat	stehen zu + Dat	I stand by my decision.
+die Erfahrung	Ich spreche aus ___.	eigene Erfahrung	eigener Erfahrung	Dat	aus + Dat; Adjektiv ohne Artikel, fem. Dat: -er	I'm speaking from my own experience.
+die Möglichkeit	Wir haben über ___ gesprochen.	jede Möglichkeit	jede Möglichkeit	Akk	sprechen über + Akk	We talked about every possibility.
+der Grund	Aus ___ komme ich später.	dieser Grund	diesem Grund	Dat	aus + Dat	For this reason I'll come later.
+die Meinung	Ich respektiere ___, auch wenn ich anders denke.	deine Meinung	deine Meinung	Akk	respektieren + Akk (direktes Objekt)	I respect your opinion, even if I think differently.
+das Ziel	Wir sind kurz vor ___.	das Ziel	dem Ziel	Dat	vor + Dat (wo?)	We're just short of the goal.
+der Vorteil	Trotz ___ bleibe ich skeptisch.	alle Vorteile	aller Vorteile	Gen	trotz + Gen	Despite all the advantages I remain sceptical.
+der Nachteil	Er hat mich auf ___ hingewiesen.	ein großer Nachteil	einen großen Nachteil	Akk	hinweisen auf + Akk	He pointed out a big disadvantage to me.
+die Ahnung	Ich habe ___, wo er wohnt.	keine Ahnung	keine Ahnung	Akk	haben + Akk	I have no idea where he lives.
+das Ergebnis	Wir warten noch auf ___.	das Ergebnis	das Ergebnis	Akk	warten auf + Akk	We're still waiting for the result.
+die Lösung	Wir suchen noch nach ___.	eine Lösung	einer Lösung	Dat	suchen nach + Dat	We're still looking for a solution.
+die Aufgabe	Ich habe mit ___ angefangen.	die erste Aufgabe	der ersten Aufgabe	Dat	anfangen mit + Dat	I've started on the first task.
+der Zusammenhang	Ich verstehe ___ nicht.	der Zusammenhang	den Zusammenhang	Akk	verstehen + Akk	I don't understand the connection.
+die Voraussetzung	Er erfüllt ___ für die Stelle.	alle Voraussetzungen	alle Voraussetzungen	Akk	erfüllen + Akk	He meets all the requirements for the job.
+die Ursache	Die Ärzte suchen nach ___.	die Ursache	der Ursache	Dat	suchen nach + Dat	The doctors are looking for the cause.
+die Folge	Er leidet noch unter ___ des Unfalls.	die Folgen	den Folgen	Dat	leiden unter + Dat; Dativ Plural: Nomen + -n	He's still suffering from the consequences of the accident.
+der Unterschied	Trotz ___ verstehen sie sich gut.	der große Unterschied	des großen Unterschieds	Gen	trotz + Gen	Despite the big difference they get on well.
+die Gelegenheit	Bei ___ rufe ich dich an.	die nächste Gelegenheit	der nächsten Gelegenheit	Dat	bei + Dat	I'll call you at the next opportunity.
+das Verhältnis	Wegen ___ zu seinem Chef sucht er einen neuen Job.	das schlechte Verhältnis	des schlechten Verhältnisses	Gen	wegen + Gen	Because of the bad relationship with his boss he's looking for a new job.
+die Absicht	Er hat es mit ___ getan.	die beste Absicht	der besten Absicht	Dat	mit + Dat	He did it with the best intentions.
+der Eindruck	Sie hat auf mich ___ gemacht.	ein guter Eindruck	einen guten Eindruck	Akk	einen Eindruck machen (Akk-Objekt)	She made a good impression on me.
+die Bedeutung	Er war sich ___ nicht bewusst.	die Bedeutung	der Bedeutung	Gen	sich + Gen bewusst sein	He wasn't aware of the significance.
+der Zweifel	Ohne ___ ist das die beste Lösung.	jeder Zweifel	jeden Zweifel	Akk	ohne + Akk	Without any doubt that's the best solution.
+die Gewohnheit	Aus ___ trinke ich morgens Kaffee.	alte Gewohnheit	alter Gewohnheit	Dat	aus + Dat; Adjektiv ohne Artikel, fem. Dat: -er	Out of old habit I drink coffee in the morning.
+der Alltag	Deutsch ist ein Teil ___ geworden.	mein Alltag	meines Alltags	Gen	Genitivattribut (Teil wovon?)	German has become part of my everyday life.
+sich entscheiden	Ich habe mich für ___ in Berlin entschieden.	der Job	den Job	Akk	sich entscheiden für + Akk	I decided on the job in Berlin.
+sich beschäftigen	Ich beschäftige mich gerade mit ___.	die deutsche Grammatik	der deutschen Grammatik	Dat	sich beschäftigen mit + Dat	I'm working on German grammar at the moment.
+sich erinnern	Erinnerst du dich an ___?	unser erster Urlaub	unseren ersten Urlaub	Akk	sich erinnern an + Akk	Do you remember our first holiday?
+sich gewöhnen	Ich habe mich an ___ gewöhnt.	das kalte Wetter	das kalte Wetter	Akk	sich gewöhnen an + Akk	I've got used to the cold weather.
+sich kümmern	Wer kümmert sich um ___?	der Hund	den Hund	Akk	sich kümmern um + Akk	Who's looking after the dog?
+abhängen	Das hängt von ___ ab.	das Wetter	dem Wetter	Dat	abhängen von + Dat	That depends on the weather.
+sich verlassen	Auf ___ kann man sich verlassen.	mein Bruder	meinen Bruder	Akk	sich verlassen auf + Akk	You can rely on my brother.
+teilnehmen	Ich nehme an ___ teil.	ein Deutschkurs	einem Deutschkurs	Dat	teilnehmen an + Dat	I'm taking part in a German course.
+vermeiden	Ich versuche, ___ zu vermeiden.	jeder Fehler	jeden Fehler	Akk	vermeiden + Akk	I try to avoid every mistake.
+erledigen	Ich muss heute noch ___ erledigen.	der Einkauf	den Einkauf	Akk	erledigen + Akk	I still have to do the shopping today.
+behaupten	Trotz ___ behauptet er, unschuldig zu sein.	die Beweise	der Beweise	Gen	trotz + Gen	Despite the evidence he claims to be innocent.
+vorschlagen	Ich habe ___ einen Kompromiss vorgeschlagen.	mein Chef	meinem Chef	Dat	jdm (Dat) etwas (Akk) vorschlagen	I suggested a compromise to my boss.
+überzeugen	Er hat mich von ___ überzeugt.	sein Plan	seinem Plan	Dat	überzeugen von + Dat	He convinced me of his plan.
+sich beschweren	Ich habe mich bei ___ beschwert.	der Vermieter	dem Vermieter	Dat	sich beschweren bei + Dat	I complained to the landlord.
+verzichten	Diese Woche verzichte ich auf ___.	der Zucker	den Zucker	Akk	verzichten auf + Akk	This week I'm going without sugar.
+zuverlässig	Sie ist eine sehr ___ Kollegin.	zuverlässig	zuverlässige	Nom	sein + Nominativ; nach „eine“ fem.: -e	She's a very reliable colleague.
+anstrengend	Nach ___ bin ich immer müde.	ein anstrengender Tag	einem anstrengenden Tag	Dat	nach + Dat	After an exhausting day I'm always tired.
+selbstverständlich	Für ___ ist das selbstverständlich.	mein Vater	meinen Vater	Akk	für + Akk	For my father that goes without saying.
+vorsichtig	Sei vorsichtig mit ___!	das Messer	dem Messer	Dat	mit + Dat	Be careful with the knife!
+zufrieden	Ich bin mit ___ sehr zufrieden.	meine neue Wohnung	meiner neuen Wohnung	Dat	zufrieden sein mit + Dat	I'm very happy with my new flat.
+eigentlich	Eigentlich wollte ich ___ anrufen.	mein Freund	meinen Freund	Akk	anrufen + Akk	Actually I wanted to call my friend.
+allerdings	Das Hotel ist schön, allerdings liegt es an ___.	eine laute Straße	einer lauten Straße	Dat	an + Dat (wo?)	The hotel is nice, though it's on a noisy street.
+trotzdem	Es regnete, trotzdem gingen wir in ___.	der Park	den Park	Akk	in + Akk (wohin?)	It was raining, but we went to the park anyway.
+inzwischen	Inzwischen wohne ich in ___.	eine kleine Wohnung	einer kleinen Wohnung	Dat	in + Dat (wo?)	By now I live in a small flat.
+obwohl	Obwohl ___ kaputt ist, fahre ich damit.	das Fahrrad	das Fahrrad	Nom	Subjekt im Nebensatz	Although the bike is broken, I ride it.
+die Verantwortung	Er übernimmt ___ für das Projekt.	die volle Verantwortung	die volle Verantwortung	Akk	übernehmen + Akk	He takes full responsibility for the project.
+der Vorschlag	Was hältst du von ___?	mein Vorschlag	meinem Vorschlag	Dat	halten von + Dat	What do you think of my suggestion?
+die Entwicklung	Er ist besorgt wegen ___.	die neue Entwicklung	der neuen Entwicklung	Gen	wegen + Gen	He's worried because of the new development.
+die Herausforderung	Er hat sich ___ gestellt.	die Herausforderung	der Herausforderung	Dat	sich etwas (Dat) stellen	He faced the challenge.
+das Verständnis	Ich danke Ihnen für ___.	Ihr Verständnis	Ihr Verständnis	Akk	danken für + Akk	Thank you for your understanding.
+die Ansicht	Nach ___ ist das falsch.	meine Ansicht	meiner Ansicht	Dat	nach + Dat (= laut)	In my view that's wrong.
+der Zustand	Ich mache mir Sorgen wegen ___.	sein Zustand	seines Zustands	Gen	wegen + Gen	I'm worried about his condition.
+die Beziehung	Er spricht nie über ___.	seine Beziehung	seine Beziehung	Akk	sprechen über + Akk	He never talks about his relationship.
+die Bedingung	Unter ___ komme ich mit.	eine Bedingung	einer Bedingung	Dat	unter + Dat	I'll come along on one condition.
+der Zweck	Das Geld ist für ___.	ein guter Zweck	einen guten Zweck	Akk	für + Akk	The money is for a good cause.
+die Rücksicht	Er nimmt keine Rücksicht auf ___.	der Nachbar	den Nachbarn	Akk	Rücksicht nehmen auf + Akk; n-Deklination	He shows no consideration for the neighbour.
+der Aufwand	Trotz ___ hat es sich gelohnt.	der große Aufwand	des großen Aufwands	Gen	trotz + Gen	Despite the great effort it was worth it.
+die Kenntnis	Mit ___ findest du schnell eine Stelle.	gute Kenntnisse	guten Kenntnissen	Dat	mit + Dat; Plural ohne Artikel: -en, Nomen + -n	With good skills you'll quickly find a job.
+der Fortschritt	Ich bin stolz auf ___.	mein Fortschritt	meinen Fortschritt	Akk	stolz sein auf + Akk	I'm proud of my progress.
+die Rechnung	Ich habe mich über ___ geärgert.	die hohe Rechnung	die hohe Rechnung	Akk	sich ärgern über + Akk	I was annoyed about the high bill.
+die Anmeldung	Nach ___ bekommst du eine Bestätigung.	die Anmeldung	der Anmeldung	Dat	nach + Dat (wann?)	After registering you get a confirmation.
+die Behörde	Ich habe einen Brief von ___ bekommen.	die Behörde	der Behörde	Dat	von + Dat	I got a letter from the authorities.
+der Antrag	Sie haben ___ abgelehnt.	mein Antrag	meinen Antrag	Akk	ablehnen + Akk	They rejected my application.
+die Frist	Innerhalb ___ musst du antworten.	die Frist	der Frist	Gen	innerhalb + Gen	You have to reply within the deadline.
+der Termin	Ich habe ___ völlig vergessen.	der Termin	den Termin	Akk	vergessen + Akk	I completely forgot the appointment.
+die Wirkung	Ich bin von ___ überrascht.	die starke Wirkung	der starken Wirkung	Dat	überrascht sein von + Dat	I'm surprised by the strong effect.
+das Gefühl	Er handelt immer nach ___.	sein Gefühl	seinem Gefühl	Dat	nach + Dat	He always acts on his feelings.
+die Rede	Nach ___ gab es viel Applaus.	seine Rede	seiner Rede	Dat	nach + Dat (wann?)	After his speech there was a lot of applause.
+der Streit	Wegen ___ reden sie nicht mehr miteinander.	der Streit	des Streits	Gen	wegen + Gen	Because of the argument they're no longer speaking.
+das Gespräch	Nach ___ mit dem Chef war ich erleichtert.	das Gespräch	dem Gespräch	Dat	nach + Dat (wann?)	After the conversation with the boss I was relieved.
+sich bewerben	Ich bewerbe mich um ___.	eine neue Stelle	eine neue Stelle	Akk	sich bewerben um + Akk	I'm applying for a new job.
+sich bedanken	Ich bedanke mich bei ___ für die Hilfe.	meine Kollegen	meinen Kollegen	Dat	sich bedanken bei + Dat; Dativ Plural: -n	I thank my colleagues for their help.
+sich freuen	Ich freue mich schon auf ___.	der Urlaub	den Urlaub	Akk	sich freuen auf + Akk (Zukunft)	I'm already looking forward to the holiday.
+sich ärgern	Ich ärgere mich über ___.	mein Fehler	meinen Fehler	Akk	sich ärgern über + Akk	I'm annoyed about my mistake.
+sich konzentrieren	Jetzt konzentriere ich mich auf ___.	der nächste Schritt	den nächsten Schritt	Akk	sich konzentrieren auf + Akk	Now I'm concentrating on the next step.
+sich unterhalten	Ich habe mich lange mit ___ unterhalten.	der neue Nachbar	dem neuen Nachbarn	Dat	sich unterhalten mit + Dat; n-Deklination	I had a long chat with the new neighbour.
+bestehen	Das Team besteht aus ___.	fünf Mitarbeiter	fünf Mitarbeitern	Dat	bestehen aus + Dat; Dativ Plural: -n	The team consists of five employees.
+gelten	Er gilt als ___.	ein guter Lehrer	ein guter Lehrer	Nom	gelten als + Nominativ	He's considered a good teacher.
+beitragen	Jeder kann zu ___ im Team beitragen.	ein besseres Klima	einem besseren Klima	Dat	beitragen zu + Dat	Everyone can contribute to a better atmosphere in the team.
+erwähnen	Er hat ___ mit keinem Wort erwähnt.	der Unfall	den Unfall	Akk	erwähnen + Akk	He didn't mention the accident with a single word.
+verlangen	Der Vermieter verlangt ___.	ein hoher Betrag	einen hohen Betrag	Akk	verlangen + Akk	The landlord is demanding a large sum.
+zögern	Er hat lange mit ___ gezögert.	die Antwort	der Antwort	Dat	zögern mit + Dat	He hesitated for a long time with his answer.
+sich beeilen	Beeil dich mit ___!	das Frühstück	dem Frühstück	Dat	mit + Dat	Hurry up with breakfast!
+gelingen	Der Kuchen ist ___ gut gelungen.	meine Mutter	meiner Mutter	Dat	gelingen + Dat (wem?)	My mother's cake turned out well.
+vertrauen	Ich vertraue ___.	mein bester Freund	meinem besten Freund	Dat	vertrauen + Dat	I trust my best friend.
+ehrlich	Ich mag ___ Menschen.	ehrlich	ehrliche	Akk	mögen + Akk; Plural ohne Artikel: -e	I like honest people.
+gründlich	Nach ___ unterschreibe ich den Vertrag.	eine gründliche Prüfung	einer gründlichen Prüfung	Dat	nach + Dat	After a thorough check I'll sign the contract.
+geduldig	Mit ___ lernt man besser.	ein geduldiger Lehrer	einem geduldigen Lehrer	Dat	mit + Dat	You learn better with a patient teacher.
+umständlich	Wegen ___ hat es lange gedauert.	das umständliche Formular	des umständlichen Formulars	Gen	wegen + Gen	Because of the cumbersome form it took a long time.
+neugierig	Ich bin neugierig auf ___.	dein neuer Freund	deinen neuen Freund	Akk	neugierig sein auf + Akk	I'm curious about your new boyfriend.
+ohnehin	Ich muss ohnehin zu ___.	die Post	der Post	Dat	zu + Dat	I have to go to the post office anyway.
+außerdem	Außerdem brauche ich ___.	ein neuer Laptop	einen neuen Laptop	Akk	brauchen + Akk	Besides, I need a new laptop.
+deshalb	Ich war krank, deshalb habe ich ___ abgesagt.	der Ausflug	den Ausflug	Akk	absagen + Akk	I was ill, that's why I cancelled the trip.
+sobald	Ich rufe dich an, sobald ich ___ gefunden habe.	der Schlüssel	den Schlüssel	Akk	finden + Akk	I'll call you as soon as I've found the key.
+während	Während ___ war ich sehr nervös.	die Prüfung	der Prüfung	Gen	während + Gen (Präposition)	During the exam I was very nervous.
+die Ausnahme	Mit ___ von Herrn Meier sind alle da.	die Ausnahme	der Ausnahme	Dat	mit + Dat	With the exception of Mr Meier, everyone is here.
+die Gesellschaft	Er spricht über die Probleme ___.	unsere Gesellschaft	unserer Gesellschaft	Gen	Genitivattribut (wessen Probleme?)	He talks about the problems of our society.
+die Umwelt	Zum Schutz ___ fahre ich Fahrrad.	die Umwelt	der Umwelt	Gen	Genitivattribut (Schutz wovon?)	I cycle to protect the environment.
+der Zufall	Durch ___ habe ich sie wiedergetroffen.	ein Zufall	einen Zufall	Akk	durch + Akk	I met her again by chance.
+der Rat	Ich bin ___ gefolgt.	dein Rat	deinem Rat	Dat	folgen + Dat	I followed your advice.
+die Sorge	Trotz ___ ist sie ruhig geblieben.	alle Sorgen	aller Sorgen	Gen	trotz + Gen	Despite all her worries she stayed calm.
+die Geduld	Ich bewundere ihn wegen ___.	seine Geduld	seiner Geduld	Gen	wegen + Gen	I admire him for his patience.
+das Vertrauen	Er hat ___ missbraucht.	unser Vertrauen	unser Vertrauen	Akk	missbrauchen + Akk	He abused our trust.
+die Erlaubnis	Mit ___ des Chefs arbeite ich heute zu Hause.	die Erlaubnis	der Erlaubnis	Dat	mit + Dat	With the boss's permission I'm working from home today.
+der Vertrag	Laut ___ muss ich drei Monate vorher kündigen.	mein Vertrag	meinem Vertrag	Dat	laut + Dat	According to my contract I have to give three months' notice.
+die Miete	Die Höhe ___ ist ein echtes Problem.	die Miete	der Miete	Gen	Genitivattribut (Höhe wovon?)	The amount of the rent is a real problem.
+der Vermieter	Ich habe gestern ___ angerufen.	der Vermieter	den Vermieter	Akk	anrufen + Akk	I called the landlord yesterday.
+die Kündigung	Nach ___ hatte er noch drei Monate Zeit.	die Kündigung	der Kündigung	Dat	nach + Dat (wann?)	After his notice he still had three months.
+die Versicherung	Ich habe mit ___ telefoniert.	meine Versicherung	meiner Versicherung	Dat	telefonieren mit + Dat	I spoke to my insurance on the phone.
+die Steuer	Nach Abzug ___ bleibt nicht viel übrig.	die Steuern	der Steuern	Gen	Genitivattribut (Abzug wovon?)	After tax there isn't much left.
+das Gehalt	Mit ___ kann ich gut leben.	mein Gehalt	meinem Gehalt	Dat	mit + Dat	I can live well on my salary.
+die Stelle	Er ist mit ___ sehr zufrieden.	seine neue Stelle	seiner neuen Stelle	Dat	zufrieden sein mit + Dat	He's very happy with his new job.
+die Fähigkeit	Ich zweifle nicht an ___.	deine Fähigkeiten	deinen Fähigkeiten	Dat	zweifeln an + Dat; Dativ Plural: -n	I don't doubt your abilities.
+die Aussprache	Ich arbeite jeden Tag an ___.	meine Aussprache	meiner Aussprache	Dat	arbeiten an + Dat	I work on my pronunciation every day.
+der Wortschatz	Ich möchte ___ erweitern.	mein Wortschatz	meinen Wortschatz	Akk	erweitern + Akk	I want to expand my vocabulary.
+die Verspätung	Wegen ___ habe ich den Anschluss verpasst.	die Verspätung	der Verspätung	Gen	wegen + Gen	Because of the delay I missed my connection.
+der Feierabend	Nach ___ gehe ich ins Fitnessstudio.	der Feierabend	dem Feierabend	Dat	nach + Dat (wann?)	After work I go to the gym.
+die Pflicht	Er kommt ___ nicht nach.	seine Pflichten	seinen Pflichten	Dat	nachkommen + Dat; Dativ Plural: -n	He doesn't fulfil his duties.
+das Recht	Ich bestehe auf ___.	mein Recht	meinem Recht	Dat	bestehen auf + Dat (!)	I insist on my right.
+die Kritik	Trotz ___ macht er einfach weiter.	die Kritik	der Kritik	Gen	trotz + Gen	Despite the criticism he simply carries on.
+sich vorstellen	Darf ich Ihnen ___ vorstellen?	mein Kollege	meinen Kollegen	Akk	jdm (Dat) jdn (Akk) vorstellen; n-Deklination	May I introduce my colleague to you?
+sich verabreden	Ich habe mich mit ___ verabredet.	eine alte Freundin	einer alten Freundin	Dat	sich verabreden mit + Dat	I've arranged to meet an old friend.
+sich verlieben	Sie hat sich in ___ verliebt.	ein Italiener	einen Italiener	Akk	sich verlieben in + Akk	She fell in love with an Italian.
+leiden	Viele Menschen leiden unter ___.	der Stress	dem Stress	Dat	leiden unter + Dat	Many people suffer from stress.
+sich wundern	Ich wundere mich über ___.	der hohe Preis	den hohen Preis	Akk	sich wundern über + Akk	I'm surprised at the high price.
+warnen	Ich warne dich vor ___.	der Hund	dem Hund	Dat	warnen vor + Dat	I'm warning you about the dog.
+sich weigern	Er weigert sich, ___ zu bezahlen.	der Rest	den Rest	Akk	bezahlen + Akk	He refuses to pay the rest.
+schaffen	Ich habe ___ endlich geschafft.	der Test	den Test	Akk	schaffen + Akk	I finally passed the test.
+klappen	Mit ___ hat es endlich geklappt.	der dritte Versuch	dem dritten Versuch	Dat	mit + Dat	On the third attempt it finally worked.
+ausreichen	Das Geld reicht nicht für ___ aus.	ein ganzer Monat	einen ganzen Monat	Akk	für + Akk	The money isn't enough for a whole month.
+vergleichen	Man kann Berlin nicht mit ___ vergleichen.	ein kleines Dorf	einem kleinen Dorf	Dat	vergleichen mit + Dat	You can't compare Berlin with a small village.
+verschieben	Wir verschieben das Treffen auf ___.	der nächste Montag	den nächsten Montag	Akk	verschieben auf + Akk	We're postponing the meeting until next Monday.
+erwarten	Ich erwarte heute ___.	ein wichtiger Anruf	einen wichtigen Anruf	Akk	erwarten + Akk	I'm expecting an important call today.
+sich lohnen	Der Besuch ___ lohnt sich.	das Museum	des Museums	Gen	Genitivattribut (Besuch wovon?)	The museum is worth a visit.
+berücksichtigen	Bitte berücksichtigen Sie auch ___.	der Zeitplan	den Zeitplan	Akk	berücksichtigen + Akk	Please take the schedule into account too.
+dringend	Wegen ___ muss ich jetzt los.	ein dringender Termin	eines dringenden Termins	Gen	wegen + Gen	I have to go now because of an urgent appointment.
+gemütlich	Wir saßen den ganzen Abend in ___.	ein gemütliches Café	einem gemütlichen Café	Dat	in + Dat (wo?)	We sat in a cosy café all evening.
+peinlich	Nach ___ sagte niemand etwas.	die peinliche Situation	der peinlichen Situation	Dat	nach + Dat (wann?)	After the embarrassing situation nobody said anything.
+erschöpft	Erschöpft von ___ ging er sofort ins Bett.	die lange Reise	der langen Reise	Dat	von + Dat	Exhausted from the long journey, he went straight to bed.
+überrascht	Ich war von ___ völlig überrascht.	sein Besuch	seinem Besuch	Dat	überrascht sein von + Dat	I was completely surprised by his visit.
+offensichtlich	Er hat offensichtlich ___ vergessen.	unser Termin	unseren Termin	Akk	vergessen + Akk	He's obviously forgotten our appointment.
+ziemlich	Es war ein ziemlich ___ Abend.	lang	langer	Nom	sein + Nominativ; nach „ein“ mask.: -er	It was a rather long evening.
+kaum	In ___ habe ich kaum geschlafen.	die letzte Nacht	der letzten Nacht	Dat	in + Dat (wann?)	I hardly slept last night.
+damals	Damals wohnte ich noch bei ___.	meine Großeltern	meinen Großeltern	Dat	bei + Dat; Dativ Plural: -n	Back then I still lived with my grandparents.
+falls	Falls du ___ brauchst, ruf mich an.	ein Fahrer	einen Fahrer	Akk	brauchen + Akk	If you need a driver, call me.
+die Ausbildung	Nach ___ hat er sofort eine Stelle gefunden.	die Ausbildung	der Ausbildung	Dat	nach + Dat (wann?)	After his training he found a job straight away.
+das Studium	Während ___ habe ich in Wien gelebt.	mein Studium	meines Studiums	Gen	während + Gen	During my studies I lived in Vienna.
+die Prüfung	Vor ___ war ich sehr nervös.	die Prüfung	der Prüfung	Dat	vor + Dat (wann?)	Before the exam I was very nervous.
+die Wissenschaft	Das ist ein großer Erfolg ___.	die moderne Wissenschaft	der modernen Wissenschaft	Gen	Genitivattribut (wessen Erfolg?)	That's a great success for modern science.
+die Forschung	Sie arbeitet seit Jahren in ___.	die Forschung	der Forschung	Dat	in + Dat (wo?)	She has worked in research for years.
+der Beweis	Die Polizei sucht nach ___.	ein Beweis	einem Beweis	Dat	suchen nach + Dat	The police are looking for evidence.
+die Behauptung	Ich muss ___ widersprechen.	diese Behauptung	dieser Behauptung	Dat	widersprechen + Dat	I have to contradict this claim.
+die Annahme	Ich gehe von ___ aus, dass alle kommen.	die Annahme	der Annahme	Dat	ausgehen von + Dat	I'm working on the assumption that everyone will come.
+die Einstellung	Wegen ___ hat er den Job bekommen.	seine positive Einstellung	seiner positiven Einstellung	Gen	wegen + Gen	He got the job because of his positive attitude.
+der Standpunkt	Ich verstehe ___, aber ich sehe es anders.	dein Standpunkt	deinen Standpunkt	Akk	verstehen + Akk	I understand your point of view, but I see it differently.
+die Auswirkung	Experten warnen vor ___.	die Auswirkungen	den Auswirkungen	Dat	warnen vor + Dat; Dativ Plural: -n	Experts warn of the effects.
+der Einfluss	Er steht unter ___ seiner Eltern.	der Einfluss	dem Einfluss	Dat	unter + Dat	He's under his parents' influence.
+die Maßnahme	Trotz ___ steigen die Preise.	alle Maßnahmen	aller Maßnahmen	Gen	trotz + Gen	Despite all the measures prices are rising.
+die Regierung	Viele Bürger sind mit ___ unzufrieden.	die Regierung	der Regierung	Dat	unzufrieden sein mit + Dat	Many citizens are unhappy with the government.
+die Wahl	Vor ___ gab es viele Debatten.	die Wahl	der Wahl	Dat	vor + Dat (wann?)	Before the election there were many debates.
+die Zukunft	Ich habe keine Angst vor ___.	die Zukunft	der Zukunft	Dat	Angst haben vor + Dat	I'm not afraid of the future.
+die Vergangenheit	Er hat aus ___ gelernt.	die Vergangenheit	der Vergangenheit	Dat	lernen aus + Dat	He has learnt from the past.
+der Zeitpunkt	Zu ___ war ich nicht zu Hause.	dieser Zeitpunkt	diesem Zeitpunkt	Dat	zu + Dat	At that point I wasn't at home.
+der Zeitraum	Innerhalb ___ müssen wir fertig sein.	dieser Zeitraum	dieses Zeitraums	Gen	innerhalb + Gen	We have to be finished within this period.
+der Aufenthalt	Während ___ in München habe ich viel gelernt.	mein Aufenthalt	meines Aufenthalts	Gen	während + Gen	During my stay in Munich I learnt a lot.
+die Unterkunft	Wir haben lange nach ___ gesucht.	eine günstige Unterkunft	einer günstigen Unterkunft	Dat	suchen nach + Dat	We looked for cheap accommodation for a long time.
+der Hinweis	Vielen Dank für ___!	der Hinweis	den Hinweis	Akk	für + Akk	Thanks a lot for the tip!
+die Erklärung	Ich bin mit ___ nicht zufrieden.	seine Erklärung	seiner Erklärung	Dat	zufrieden sein mit + Dat	I'm not satisfied with his explanation.
+das Missverständnis	Wegen ___ haben wir uns gestritten.	ein Missverständnis	eines Missverständnisses	Gen	wegen + Gen	We argued because of a misunderstanding.
+die Ausrede	Er kommt immer mit ___.	eine neue Ausrede	einer neuen Ausrede	Dat	mit + Dat	He always comes up with a new excuse.
+sich auseinandersetzen	Ich setze mich gerade mit ___ auseinander.	das Thema	dem Thema	Dat	sich auseinandersetzen mit + Dat	I'm currently getting to grips with the topic.
+hinweisen	Ich möchte auf ___ hinweisen.	ein wichtiger Punkt	einen wichtigen Punkt	Akk	hinweisen auf + Akk	I'd like to point out an important point.
+sich eignen	Das Buch eignet sich gut für ___.	ein Anfänger	einen Anfänger	Akk	sich eignen für + Akk	The book is well suited to a beginner.
+zweifeln	Er zweifelt an ___.	die Geschichte	der Geschichte	Dat	zweifeln an + Dat	He doubts the story.
+sich einsetzen	Sie setzt sich für ___ ein.	der Klimaschutz	den Klimaschutz	Akk	sich einsetzen für + Akk	She campaigns for climate protection.
+verfügen	Das Hotel verfügt über ___.	ein großer Pool	einen großen Pool	Akk	verfügen über + Akk	The hotel has a large pool.
+sich beziehen	Ich beziehe mich auf ___.	Ihr letzter Brief	Ihren letzten Brief	Akk	sich beziehen auf + Akk	I'm referring to your last letter.
+betonen	Der Minister betonte ___ der Lage.	der Ernst	den Ernst	Akk	betonen + Akk	The minister stressed the seriousness of the situation.
+feststellen	Der Arzt hat ___ festgestellt.	ein Bruch	einen Bruch	Akk	feststellen + Akk	The doctor found a fracture.
+annehmen	Sie hat ___ in Hamburg angenommen.	der Job	den Job	Akk	annehmen + Akk	She accepted the job in Hamburg.
+ablehnen	Er hat ___ sofort abgelehnt.	mein Vorschlag	meinen Vorschlag	Akk	ablehnen + Akk	He rejected my suggestion immediately.
+zustimmen	Ich stimme ___ zu.	dein Vorschlag	deinem Vorschlag	Dat	zustimmen + Dat	I agree with your suggestion.
+widersprechen	Er widerspricht ___ ständig.	sein Chef	seinem Chef	Dat	widersprechen + Dat	He constantly contradicts his boss.
+begründen	Kannst du ___ begründen?	dein Standpunkt	deinen Standpunkt	Akk	begründen + Akk	Can you justify your point of view?
+zusammenfassen	Fass bitte ___ des Textes zusammen.	der Inhalt	den Inhalt	Akk	zusammenfassen + Akk	Please summarise the content of the text.
+wesentlich	Das ist ein ___ Unterschied.	wesentlich	wesentlicher	Nom	sein + Nominativ; nach „ein“ mask.: -er	That's an essential difference.
+eindeutig	Trotz ___ wurde er freigesprochen.	eindeutige Beweise	eindeutiger Beweise	Gen	trotz + Gen; Plural ohne Artikel: -er	Despite clear evidence he was acquitted.
+nachvollziehbar	Aus ___ hat sie gekündigt.	nachvollziehbare Gründe	nachvollziehbaren Gründen	Dat	aus + Dat; Plural ohne Artikel: -en, Nomen + -n	She quit for understandable reasons.
+umstritten	Bei ___ muss man vorsichtig sein.	ein umstrittenes Thema	einem umstrittenen Thema	Dat	bei + Dat	You have to be careful with a controversial topic.
+vergleichbar	Die Mieten sind mit ___ in Berlin vergleichbar.	die Mieten	den Mieten	Dat	vergleichbar mit + Dat; Dativ Plural: -n	The rents are comparable to the rents in Berlin.
+einerseits	Einerseits liebe ich ___, andererseits ist sie zu teuer.	die Stadt	die Stadt	Akk	lieben + Akk	On the one hand I love the city, on the other it's too expensive.
+zumindest	Zumindest hat er sich bei ___ entschuldigt.	seine Freundin	seiner Freundin	Dat	sich entschuldigen bei + Dat	At least he apologised to his girlfriend.
+nämlich	Ich komme nicht, ich habe nämlich ___ beim Arzt.	ein Termin	einen Termin	Akk	haben + Akk	I'm not coming, I've got a doctor's appointment, you see.
+sodass	Es regnete stark, sodass wir in ___ blieben.	das Hotel	dem Hotel	Dat	in + Dat (wo?)	It rained heavily, so we stayed in the hotel.
+damit	Ich erkläre es ___, damit er es versteht.	mein Sohn	meinem Sohn	Dat	jdm (Dat) etwas (Akk) erklären	I'm explaining it to my son so that he understands it.
+</script>
+<script type="text/plain" id="tsv-expr">german	english	alt	note
+Meiner Meinung nach hast du recht.	In my opinion, you're right.		„nach“ steht hinter „Meinung“; danach Verb auf Position 2.
+Ich bin der Meinung, dass wir mehr Zeit brauchen.	I think we need more time.		der Meinung sein, dass … (Verb am Ende)
+Da bin ich anderer Meinung.	I see that differently.		Genitiv: anderer Meinung sein
+Das kommt darauf an.	That depends.		
+Das ist mir egal.	I don't mind. / I don't care.		
+Das macht nichts.	That doesn't matter.		
+Ich habe keine Lust.	I don't feel like it.		Lust haben auf + Akk
+Was meinst du damit?	What do you mean by that?		
+Könnten Sie das bitte wiederholen?	Could you repeat that, please?		Konjunktiv II = höflich
+Wie sagt man das auf Deutsch?	How do you say that in German?		
+Ich bin mir nicht sicher.	I'm not sure.		sich (Dat) sicher sein
+Ich gehe davon aus, dass er kommt.	I assume he's coming.		davon ausgehen, dass …
+Worum geht es?	What's it about?		es geht um + Akk
+Das lohnt sich.	It's worth it.		
+Das hat sich erledigt.	That's sorted. / That's no longer needed.		
+Ich habe es eilig.	I'm in a hurry.		
+Mach dir keine Sorgen.	Don't worry.		sich (Dat) Sorgen machen
+Das ist nicht so schlimm.	It's not that bad.		
+Ich bin gespannt, wie es weitergeht.	I'm curious to see what happens next.		gespannt sein auf + Akk
+Das klingt gut.	That sounds good.		
+Damit bin ich einverstanden.	I agree with that.		einverstanden sein mit + Dat
+Ich verstehe, was du meinst.	I understand what you mean.		
+Kein Wunder!	No wonder!		
+Das stimmt nicht ganz.	That's not quite right.		
+Es tut mir leid, dass ich zu spät bin.	I'm sorry I'm late.		
+Schon gut.	It's fine. / Never mind.		
+Ich melde mich bei dir.	I'll get in touch with you.		sich melden bei + Dat
+Lass uns das später besprechen.	Let's discuss that later.		
+Wie wäre es mit Freitag?	How about Friday?		
+Passt es dir am Montag?	Does Monday suit you?		passen + Dat
+Es hat mich gefreut, Sie kennenzulernen.	It was nice to meet you.		
+Ich hätte gern einen Kaffee.	I'd like a coffee.		
+Das ist mir peinlich.	I'm embarrassed about that.		
+Ich habe mich verlaufen.	I've got lost (on foot).		mit dem Auto: sich verfahren
+Das geht mich nichts an.	That's none of my business.		
+Was ist los?	What's wrong? / What's going on?		
+Das ist nicht mein Ding.	That's not my thing.		umgangssprachlich
+Ich bin völlig fertig.	I'm completely worn out.		
+Drück mir die Daumen!	Keep your fingers crossed for me!		
+Ich verstehe nur Bahnhof.	It's all Greek to me.		Redewendung
+Es kommt mir so vor, als würde er lügen.	It seems to me as if he's lying.		als + Konjunktiv II, Verb direkt nach „als“
+Das hätte ich nicht gedacht.	I wouldn't have thought that.		Konjunktiv II Vergangenheit
+An deiner Stelle würde ich das nicht machen.	If I were you, I wouldn't do that.		
+Es wäre schön, wenn du mitkommen könntest.	It would be nice if you could come along.		
+Ich habe den Faden verloren.	I've lost my train of thought.		
+Das liegt mir auf der Zunge.	It's on the tip of my tongue.		
+Alles klar, bis dann!	Okay, see you then!		
+Ich bin dran.	It's my turn.		
+Na und?	So what?		
+Das ist mir Wurst.	I couldn't care less.		umgangssprachlich
+Ich möchte noch etwas hinzufügen.	I'd like to add something.		
+Darf ich kurz unterbrechen?	May I interrupt for a moment?		
+Lass mich bitte ausreden.	Please let me finish.		
+Das sehe ich genauso.	I see it exactly the same way.		
+Da muss ich dir widersprechen.	I have to disagree with you there.		widersprechen + Dat
+Da hast du nicht ganz unrecht.	You're not entirely wrong there.		
+Das ist nur eine Frage der Zeit.	It's only a matter of time.		
+Im Großen und Ganzen bin ich zufrieden.	All in all, I'm satisfied.		
+Es ist kaum zu glauben.	It's hard to believe.		
+Das ist leichter gesagt als getan.	That's easier said than done.		
+Man muss bedenken, dass es teuer ist.	You have to bear in mind that it's expensive.		
+Es spricht vieles dafür.	There's a lot to be said for it.		
+Es spricht nichts dagegen.	There's nothing against it.		
+Das hängt davon ab, ob wir Zeit haben.	That depends on whether we have time.		abhängen von + Dat → davon … ob
+Unter diesen Umständen komme ich nicht mit.	Under these circumstances I'm not coming.		
+Auf jeden Fall!	Definitely!		
+Auf keinen Fall.	No way.		
+Wie gesagt, ich habe keine Zeit.	As I said, I don't have time.		
+Mit anderen Worten, es ist zu spät.	In other words, it's too late.		
+Wir könnten zum Beispiel den Zug nehmen.	We could take the train, for example.		
+Ehrlich gesagt bin ich enttäuscht.	To be honest, I'm disappointed.		
+Das geht mir auf die Nerven.	That gets on my nerves.		
+Ich habe die Nase voll.	I'm fed up.		
+Das ist nicht der Rede wert.	It's not worth mentioning. / Don't mention it.		
+Ich gebe mir Mühe.	I'm making an effort.		sich (Dat) Mühe geben
+Es fällt mir schwer, früh aufzustehen.	I find it hard to get up early.		jdm schwerfallen + zu-Infinitiv
+Es fällt mir leicht, Vokabeln zu lernen.	I find it easy to learn vocabulary.		
+Ich komme nicht darauf.	I can't think of it.		
+Das kann ich mir nicht leisten.	I can't afford that.		sich (Dat) etwas leisten
+Ich habe mich daran gewöhnt.	I've got used to it.		sich gewöhnen an + Akk → daran
+Wir sollten auf Nummer sicher gehen.	We should play it safe.		
+Das ist Geschmackssache.	That's a matter of taste.		
+Das bringt nichts.	That's pointless.		
+Das kommt nicht in Frage.	That's out of the question.		
+Ich gebe dir Bescheid.	I'll let you know.		
+Ich bin auf deine Hilfe angewiesen.	I depend on your help.		angewiesen sein auf + Akk
+Das muss ich mir noch überlegen.	I still need to think about that.		sich (Dat) etwas überlegen
+Es handelt sich um ein Missverständnis.	It's a misunderstanding.		es handelt sich um + Akk
+Ich nehme an, dass du recht hast.	I assume you're right.		
+Ich mache mir Gedanken über die Zukunft.	I'm thinking about the future.		sich (Dat) Gedanken machen über + Akk
+Das ist mir wichtig.	That's important to me.		
+Es liegt an dir.	It's up to you.		
+Das liegt daran, dass ich wenig schlafe.	That's because I don't sleep much.		liegen an + Dat → daran, dass …
+Ich habe es satt.	I'm sick of it.		
+Hauptsache, es funktioniert.	The main thing is that it works.		
+Das ist doch nicht zu fassen!	That's unbelievable!		
+Es läuft gut.	It's going well.		
+Ich komme gut zurecht.	I'm managing fine.		zurechtkommen mit + Dat
+Ich kann mich nicht entscheiden.	I can't make up my mind.		
+Das war's für heute.	That's it for today.		
+Das ist nicht mein Fall.	It's not my cup of tea.	Das ist nicht mein Ding.	
+Ich drücke dir die Daumen.	I'll keep my fingers crossed for you.		
+Das ist ein Kinderspiel.	That's a piece of cake.	Das ist kinderleicht.	
+Hals- und Beinbruch!	Break a leg!	Toi, toi, toi!	
+Es regnet in Strömen.	It's raining cats and dogs.	Es schüttet.	
+Ich bin ganz Ohr.	I'm all ears.		
+Lass uns Feierabend machen.	Let's call it a day.	Machen wir Feierabend.	
+Besser spät als nie.	Better late than never.		
+Das ist doch keine Hexerei.	It's not rocket science.		
+Das kommt mir bekannt vor.	That rings a bell.		vorkommen + Dat
+Red nicht um den heißen Brei herum.	Don't beat around the bush.		
+Du hast den Nagel auf den Kopf getroffen.	You hit the nail on the head.		
+Ich habe Schmetterlinge im Bauch.	I have butterflies in my stomach.		= verliebt; nervous = Ich bin aufgeregt.
+Es ist höchste Zeit.	It's high time.		
+Das bringt das Fass zum Überlaufen.	That's the last straw.		
+Ich habe wie ein Murmeltier geschlafen.	I slept like a log.	Ich habe wie ein Stein geschlafen.	
+Die Zeit vergeht wie im Flug.	Time flies.		
+Das geht aufs Haus.	It's on the house.		
+Ich fühle mich nicht wohl.	I'm feeling under the weather.	Mir geht es nicht gut.	
+Immer mit der Ruhe.	Easy does it.		
+Kein Problem.	No worries.	Keine Sorge.	
+Lange nicht gesehen!	Long time no see!		
+Wenn man vom Teufel spricht!	Speak of the devil!		
+Übung macht den Meister.	Practice makes perfect.		
+Das geht dich nichts an.	It's none of your business.		
+Kümmer dich um deine eigenen Angelegenheiten.	Mind your own business.	Kümmere dich um deine eigenen Angelegenheiten.	
+Ich bin pleite.	I'm broke.		
+Das ist Abzocke.	That's a rip-off.		umgangssprachlich
+Ich nehme dich beim Wort.	I'll take you at your word.		
+Weiter so!	Keep it up!		
+Mach dir keinen Stress.	Take it easy.		
+Abgemacht.	It's a deal.		
+Lass uns getrennt zahlen.	Let's split the bill.		Kellner: „Zusammen oder getrennt?“
+Prost!	Cheers! (toast)	Zum Wohl!	
+Guten Appetit!	Enjoy your meal!	Mahlzeit!	
+Gute Besserung!	Get well soon!		
+Schönes Wochenende!	Have a nice weekend!		
+Gesundheit!	Bless you! (after a sneeze)		
+Schlaf eine Nacht darüber.	Sleep on it.		
+Aus den Augen, aus dem Sinn.	Out of sight, out of mind.		
+Morgenstund hat Gold im Mund.	The early bird catches the worm.		
+Jedes Unglück hat auch sein Gutes.	Every cloud has a silver lining.		
+Wir schlagen zwei Fliegen mit einer Klappe.	We'll kill two birds with one stone.		
+Ich bin ins Fettnäpfchen getreten.	I put my foot in it.		
+Das steht auf einem anderen Blatt.	That's another story.		
+Er nimmt dich auf den Arm.	He's pulling your leg.		
+Ich habe viel um die Ohren.	I've got a lot on my plate.		
+Ich bin unterwegs.	I'm on my way.	Ich bin auf dem Weg.	
+Das ist mir zu hoch.	That's over my head.		
+Jetzt oder nie!	Now or never!		
+Vielen Dank im Voraus.	Thanks in advance.		
+Mit freundlichen Grüßen	Kind regards (formal letter)		ohne Komma am Ende
+Ich freue mich auf Ihre Antwort.	I look forward to hearing from you.		sich freuen auf + Akk
+Kannst du mir einen Gefallen tun?	Could you do me a favour?		
+Ich bin dabei!	Count me in!		
+Ich bin spät dran.	I'm running late.		
+Mir ist etwas dazwischengekommen.	Something came up.		dazwischenkommen + Dat
+Lass uns in Kontakt bleiben.	Let's keep in touch.		
+Hast du kurz Zeit?	Have you got a minute?		
+Was machst du beruflich?	What do you do for a living?		
+Ich bin selbstständig.	I'm self-employed.		
+Ich bin krankgeschrieben.	I'm off sick.		
+Ich arbeite heute im Homeoffice.	I'm working from home today.	Ich arbeite heute von zu Hause.	
+Kommen wir zur Sache.	Let's get to the point.		
+Darum geht es nicht.	That's beside the point.		
+Ich habe es mir anders überlegt.	I've changed my mind.		
+Kurz gesagt, es hat nicht geklappt.	To cut a long story short, it didn't work.		
+Das ist Ansichtssache.	It's a matter of opinion.		
+Ich verstehe deinen Standpunkt.	I see your point.		
+Das ergibt Sinn.	That makes sense.	Das macht Sinn.	
+Das ergibt keinen Sinn.	That doesn't make sense.	Das macht keinen Sinn.	
+Soviel ich weiß, ist er im Urlaub.	As far as I know, he's on holiday.		
+Von mir aus ist das okay.	As far as I'm concerned, that's fine.	Meinetwegen ist das okay.	
+Ich freue mich darauf.	I'm looking forward to it.		
+Wie schade!	What a pity!		
+Ich kann ihn nicht leiden.	I can't stand him.		
+Du fehlst mir.	I miss you.	Ich vermisse dich.	fehlen + Dat
+Ich bin stolz auf dich.	I'm proud of you.		stolz sein auf + Akk
+Du hast recht.	You're right.		
+Ich habe mich geirrt.	I was wrong.		
+Es war meine Schuld.	It was my fault.		
+Nichts für ungut.	No offence.		
+Nimm es nicht persönlich.	Don't take it personally.		
+Lass dir Zeit.	Take your time.		
+Es lohnt sich nicht.	It's not worth it.		
+Wie ist es gelaufen?	How did it go?		
+Alles ist glatt gelaufen.	Everything went smoothly.		
+Ich habe langsam den Dreh raus.	I'm getting the hang of it.		
+Ich bin aus der Übung.	I'm out of practice.		
+Ich bin daran gewöhnt.	I'm used to it.		gewöhnt sein an + Akk
+Ich bin nicht in Stimmung.	I'm not in the mood.		
+Die Welt ist klein!	It's a small world!		
+Viel Glück!	Good luck!		
+Viel Spaß!	Have fun!		
+Was für ein Zufall!	What a coincidence!		
+Das behalte ich im Hinterkopf.	I'll keep that in mind.	Ich werde daran denken.	
+Lass mich darüber nachdenken.	Let me think about it.		nachdenken über + Akk
+Was auch passiert, ich helfe dir.	Whatever happens, I'll help you.		
+Bis bald!	See you soon!		
+Kopf hoch!	Chin up!		
 </script>
 <script>
 {
 const RAW = "https://raw.githubusercontent.com/hp-t00ls/auf_deutsch_bitte.../main/";
-const FILES = {words: "vocab_words.tsv", expr: "vocab_expressions.tsv"};
+const FILES = {words: "vocab_words.tsv", cases: "vocab_cases.tsv", expr: "vocab_expressions.tsv"};
 const BATCH = 50, ROUND = 10, MASTER = 4, MC_CAP = 2, REVIEW_MAX = 15;
 const IVS = [1, 3, 7, 14, 30, 60, 120];
 const DAY = 864e5;
-const TYPE = {n: "Nomen", v: "Verb", adj: "Adjektiv", adv: "Adverb", konj: "Konnektor", "präp": "Präposition", x: "Ausdruck"};
+const TYPE = {n: "Nomen", v: "Verb", adj: "Adjektiv", adv: "Adverb", konj: "Konnektor", "präp": "Präposition", x: "Ausdruck", c: "Fall"};
+const CASES = {Nom: "Nominativ", Akk: "Akkusativ", Dat: "Dativ", Gen: "Genitiv"};
 const ARTS = ["der", "die", "das"];
 const $ = id => document.getElementById(id);
 const view = $("view");
@@ -502,31 +822,40 @@ function parseTsv(text) {
   const head = lines.shift().split("\t").map(s => s.trim());
   return lines.map(l => { const c = l.split("\t"), o = {}; head.forEach((h, i) => o[h] = (c[i] || "").trim()); return o; });
 }
-let W = [], E = [], units = [], batches = {}, texts = null;
+const splitAlts = s => (s || "").split(";").map(x => x.trim()).filter(Boolean);
+let W = [], C = [], E = [], units = [], batches = {}, texts = null, orphans = 0;
 function build(t) {
   texts = t;
-  const seen = new Set();
+  const seen = new Set(), uniq = it => !seen.has(it.key) && seen.add(it.key);
   W = parseTsv(t.words).filter(r => r.german && r.english).map(r => {
-    const it = Object.assign({}, r, {kind: "w", type: (r.type || "x").toLowerCase(), key: "w:" + r.german});
+    const it = Object.assign({}, r, {kind: "w", type: (r.type || "x").toLowerCase(), key: "w:" + r.german, alts: splitAlts(r.alt)});
     const m = /^(der|die|das)\s+(.+)$/.exec(r.german);
     if (m && it.type === "n") { it.art = m[1]; it.noun = m[2]; }
-    it.alts = (r.alt || "").split(";").map(s => s.trim()).filter(Boolean);
     return it;
-  }).filter(it => !seen.has(it.key) && seen.add(it.key));
-  E = parseTsv(t.expr).filter(r => r.german && r.english).map(r => Object.assign({}, r, {kind: "e", type: "x", key: "e:" + r.german, alts: []}))
-    .filter(it => !seen.has(it.key) && seen.add(it.key));
+  }).filter(uniq);
+  C = parseTsv(t.cases).filter(r => r.word && r.sentence && r.sentence.includes("___") && r.answer && CASES[r.case])
+    .map(r => Object.assign({}, r, {kind: "c", type: "c", key: "c:" + r.word + "|" + r.sentence, german: r.answer, alts: []})).filter(uniq);
+  E = parseTsv(t.expr).filter(r => r.german && r.english).map(r => Object.assign({}, r, {kind: "e", type: "x", key: "e:" + r.german, alts: splitAlts(r.alt)})).filter(uniq);
   const chunk = a => { const o = []; for (let i = 0; i < a.length; i += BATCH) o.push(a.slice(i, i + BATCH)); return o; };
   const wb = chunk(W), eb = chunk(E);
+  const wordIdx = new Map(W.map((w, i) => [w.german, i]));
+  orphans = C.filter(c => !wordIdx.has(c.word)).length;
   units = []; batches = {};
-  const n = Math.max(Math.ceil(wb.length / 2), eb.length);
+  const n = Math.max(wb.length, eb.length);
   for (let u = 0; u < n; u++) {
     const bs = [];
-    [2 * u, 2 * u + 1].forEach(k => { if (wb[k]) bs.push({id: "w" + k, kind: "w", label: `Wörter ${k + 1}`, range: `${k * BATCH + 1}–${k * BATCH + wb[k].length}`, items: wb[k], unit: u}); });
-    if (eb[u]) bs.push({id: "e" + u, kind: "e", label: `Ausdrücke ${u + 1}`, range: `${u * BATCH + 1}–${u * BATCH + eb[u].length}`, items: eb[u], unit: u});
-    bs.forEach(b => batches[b.id] = b);
+    if (wb[u]) {
+      const wbat = {id: "w" + u, kind: "w", label: `Wörter ${u + 1}`, sub: `Wörter ${u * BATCH + 1}–${u * BATCH + wb[u].length}`, items: wb[u], unit: u};
+      bs.push(wbat);
+      const names = new Set(wb[u].map(w => w.german));
+      const ci = C.filter(c => names.has(c.word)).sort((a, b) => wordIdx.get(a.word) - wordIdx.get(b.word));
+      if (ci.length) bs.push({id: "c" + u, kind: "c", label: `Fälle ${u + 1}`, sub: `dieselben Wörter im Satz`, items: ci, unit: u, needs: wbat});
+    }
+    if (eb[u]) bs.push({id: "e" + u, kind: "e", label: `Ausdrücke ${u + 1}`, sub: `Sätze ${u * BATCH + 1}–${u * BATCH + eb[u].length}`, items: eb[u], unit: u});
+    bs.forEach(b => { batches[b.id] = b; b.items.forEach(it => it.bid = b.id); });
     units.push({i: u, batches: bs});
   }
-  $("info").textContent = `${W.length} Wörter · ${E.length} Ausdrücke`;
+  $("info").textContent = `${W.length} Wörter · ${C.length} Fälle · ${E.length} Ausdrücke`;
 }
 
 /* ---------- progress ---------- */
@@ -538,28 +867,24 @@ const lv = it => P(it).lv || 0;
 const mastered = it => lv(it) >= MASTER;
 const batchDone = b => b.items.every(mastered);
 const unitDone = u => u.batches.length > 0 && u.batches.every(batchDone);
-function updateUnlock() {
-  for (let i = 0; i < units.length; i++) if (unitDone(units[i])) meta.unlocked = Math.max(meta.unlocked, i + 1);
-  save();
-}
+function updateUnlock() { for (let i = 0; i < units.length; i++) if (unitDone(units[i])) meta.unlocked = Math.max(meta.unlocked, i + 1); save(); }
 const unlocked = i => i === 0 || i <= meta.unlocked;
+const batchOpen = b => unlocked(b.unit) && (!b.needs || batchDone(b.needs) || b.items.some(it => lv(it) > 0));
 const counts = b => { let m = 0, p = 0; b.items.forEach(it => { const l = lv(it); if (l >= MASTER) m++; else if (l > 0) p++; }); return {m, p, n: b.items.length - m - p}; };
-const dueItems = () => { const now = Date.now(); return [...W, ...E].filter(it => mastered(it) && unlocked(batchOf(it).unit) && (P(it).due || 0) <= now); };
-const batchOf = it => Object.values(batches).find(b => b.items.includes(it));
+const dueItems = () => { const now = Date.now(); return [...W, ...C, ...E].filter(it => mastered(it) && batches[it.bid] && batchOpen(batches[it.bid]) && (P(it).due || 0) <= now); };
 function streak() {
-  let d = new Date(), n = 0;
+  const d = new Date(); let n = 0;
   if (!meta.days[today()]) d.setDate(d.getDate() - 1);
   while (meta.days[d.toLocaleDateString("sv")]) { n++; d.setDate(d.getDate() - 1); }
   return n;
 }
 
 /* ---------- helpers ---------- */
-function deHtml(it) {
-  if (it.art) return `<span class="art-${it.art}">${it.art}</span> ${esc(it.noun)}`;
-  return esc(it.german);
-}
+const deHtml = (it, plain) => it.art ? (plain ? `${it.art} ${esc(it.noun)}` : `<span class="art-${it.art}">${it.art}</span> ${esc(it.noun)}`) : esc(it.german);
 const dots = it => { const l = Math.min(lv(it), MASTER); return `<span class="dots${l >= MASTER ? " full" : ""}" title="Stufe ${l}/${MASTER}" aria-label="Stufe ${l} von ${MASTER}">${[0, 1, 2, 3].map(k => `<i class="${k < l ? "on" : ""}"></i>`).join("")}</span>`; };
 const spk = text => `<button class="spk" type="button" data-act="say" data-say="${esc(text)}" aria-label="Anhören">${SPK}</button>`;
+const filled = it => it.sentence.replace("___", it.answer);
+const sentHtml = (it, done) => esc(it.sentence).replace("___", done ? `<span class="gap filled c-${it.case}">${esc(it.answer)}</span>` : `<span class="gap"><i>${esc(it.hint)}</i></span>`);
 let voice = null;
 function pickVoice() { try { const vs = speechSynthesis.getVoices(); voice = vs.find(v => v.lang === "de-DE" && /google|anna|helena|katja/i.test(v.name)) || vs.find(v => /^de/i.test(v.lang)) || null; } catch (e) {} }
 if ("speechSynthesis" in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
@@ -603,47 +928,88 @@ function checkWord(user, it) {
     const m = /^(der|die|das|den|dem|des)\s+(.+)$/i.exec(u);
     const nounU = m ? m[2] : u;
     const close = fold(nounU) === fold(it.noun) || (it.noun.length >= 5 && lev(fold(nounU), fold(it.noun)) <= 1);
-    if (close && !m) return {res: "bad", note: `Artikel fehlt! Immer mit Artikel lernen: <b class="art-${it.art}">${it.art}</b> ${esc(it.noun)}.`};
+    if (close && !m) return {res: "bad", note: `Artikel fehlt! Immer mit Artikel: <b class="art-${it.art}">${it.art}</b> ${esc(it.noun)}.`};
     if (close && m && m[1].toLowerCase() !== it.art) return {res: "bad", note: `Falscher Artikel: <b class="art-${it.art}">${it.art}</b> ${esc(it.noun)}, nicht ${esc(m[1].toLowerCase())}.`};
   }
   if (/^sich /.test(it.german) && fold(u) === fold(clean(it.german.slice(5)))) return {res: "almost", note: `Fast! Das Verb ist reflexiv: <b>${esc(it.german)}</b>.`};
-  const lim = t.length >= 5 ? 1 : 0;
-  if (lim && lev(fold(u), fold(t)) <= lim) return {res: "almost", note: "Fast! Achte auf die Schreibung."};
+  if (t.length >= 5 && lev(fold(u), fold(t)) <= 1) return {res: "almost", note: "Fast! Achte auf die Schreibung."};
   return {res: "bad"};
 }
 function checkSentence(user, it) {
-  const u = fold(clean(user)), t = fold(clean(it.german));
+  const u = fold(clean(user));
   if (!u) return {res: "bad"};
-  if (u === t) return {res: "ok"};
-  const d = lev(u, t);
-  if (d <= 1) return {res: "ok", note: "Kleiner Tippfehler, zählt trotzdem."};
-  if (d <= Math.max(2, Math.floor(t.length / 20))) return {res: "almost", note: "Fast! Vergleiche genau mit der Lösung."};
-  return {res: "bad"};
+  let best = null;
+  [it.german, ...it.alts].forEach((g, k) => {
+    const t = fold(clean(g)), d = lev(u, t);
+    let r = d === 0 ? {res: "ok"} : d <= 1 ? {res: "ok", note: "Kleiner Tippfehler, zählt trotzdem."} : d <= Math.max(2, Math.floor(t.length / 20)) ? {res: "almost", note: "Fast! Vergleiche genau mit der Lösung."} : {res: "bad"};
+    if (k > 0 && r.res === "ok") r = {res: "ok", note: `Auch richtig! Am häufigsten sagt man: <b>${esc(it.german)}</b>.`};
+    const rank = {ok: 0, almost: 1, bad: 2};
+    if (!best || rank[r.res] < rank[best.res]) best = r;
+  });
+  return best;
+}
+function checkForm(user, it) {
+  const u = clean(user), t = clean(it.answer);
+  if (!u) return false;
+  return u.toLocaleLowerCase("de") === t.toLocaleLowerCase("de") || fold(u) === fold(t);
+}
+
+/* ---------- declension distractors ---------- */
+const DEF = {der: ["e", "en"], die: ["e", "en"], das: ["e"], den: ["en"], dem: ["en"], des: ["en"]};
+const DIES = {er: ["e", "en"], e: ["e", "en"], es: ["e", "en"], en: ["en"], em: ["en"]};
+const EIN = {"": ["er", "es"], e: ["e", "en"], en: ["en"], em: ["en"], es: ["en"], er: ["en"]};
+function detForms(tok) {
+  const lo = tok.toLocaleLowerCase("de"), cap = s => tok !== lo ? s[0].toUpperCase() + s.slice(1) : s;
+  if (DEF[lo]) return Object.entries(DEF).map(([f, a]) => [cap(f), a]);
+  let m = /^(dies|jed|jen|welch|all|manch|solch)(er|e|es|en|em)$/.exec(lo);
+  if (m) return Object.entries(DIES).map(([e, a]) => [cap(m[1] + e), a]);
+  m = /^(ein|kein|mein|dein|sein|ihr|unser)(|e|en|em|es|er)$/.exec(lo);
+  if (m) return Object.entries(EIN).map(([e, a]) => [cap(m[1] + e), a]);
+  return null;
+}
+const adjStem = tok => tok === tok.toLocaleLowerCase("de") && /^[a-zäöüß]{3,}(e|en|er|es|em)$/.test(tok) ? tok.replace(/(en|er|es|em|e)$/, "") : null;
+function declOptions(it) {
+  if (it._opts) return it._opts;
+  const toks = it.answer.split(/\s+/), set = new Set();
+  const di = toks.findIndex(detForms), dets = di >= 0 ? detForms(toks[di]) : null;
+  const adj = toks.map((t, i) => i !== di ? adjStem(t) : null);
+  if (dets || adj.some(Boolean)) for (let n = 0; n < 300 && set.size < 12; n++) {
+    const d = dets ? dets[Math.random() * dets.length | 0] : null;
+    const ends = d ? d[1] : ["e", "en", "er", "es", "em"];
+    const end = ends[Math.random() * ends.length | 0];
+    const s = toks.map((t, i) => i === di ? d[0] : adj[i] ? adj[i] + end : t).join(" ");
+    if (s !== it.answer) set.add(s);
+  }
+  return it._opts = [...set];
 }
 
 /* ---------- exercise choice ---------- */
 function exFor(it, src) {
-  const l = lv(it), mode = meta.mode;
-  if (mode === "mc") return "mc";
-  if (mode === "write") return "write";
-  if (src === "review") return it.kind === "e" ? "tiles" : "write";
-  if (l < MC_CAP) return "mc";
-  if (it.kind === "e") return l < 3 ? "tiles" : "write";
-  return "write";
+  const l = lv(it), m = meta.mode;
+  if (it.kind === "e") return "write";
+  if (it.kind === "c") {
+    const can = declOptions(it).length >= 3;
+    if (m === "write" || src === "review") return "cwrite";
+    if (m === "mc") return can ? "cmc" : "cwrite";
+    return l < MC_CAP && can ? "cmc" : "cwrite";
+  }
+  if (m === "write") return "write";
+  const rev = Math.random() < (m === "mc" || l < MC_CAP ? .5 : .25);
+  if (rev) return "rev";
+  if (m === "mc") return "mc";
+  return src !== "review" && l < MC_CAP ? "mc" : "write";
 }
-function mcOptions(it) {
-  const b = batchOf(it);
-  const pool = it.kind === "e" ? E : W;
-  const sameType = x => x !== it && x.type === it.type && x.german !== it.german;
-  let cands = shuffle(b.items.filter(sameType));
-  if (cands.length < 3) cands = cands.concat(shuffle(pool.filter(x => sameType(x) && !cands.includes(x))));
-  if (cands.length < 3) cands = cands.concat(shuffle(pool.filter(x => x !== it && !cands.includes(x))));
-  const opts = [it.german];
-  if (it.noun) { const wrong = shuffle(ARTS.filter(a => a !== it.art))[0]; opts.push(`${wrong} ${it.noun}`); }
-  for (const c of cands) { if (opts.length >= 4) break; if (!opts.includes(c.german)) opts.push(c.german); }
-  return shuffle(opts);
+function others(it, n, field) {
+  const b = batches[it.bid], pool = it.kind === "e" ? E : W;
+  const val = x => field === "noun" ? x.noun : field === "english" ? x.english : x.german;
+  const ok = x => x !== it && val(x) && val(x) !== val(it) && (field === "noun" ? !!x.noun : x.type === it.type);
+  let c = shuffle(b.items.filter(ok));
+  if (c.length < n) c = c.concat(shuffle(pool.filter(x => ok(x) && !c.includes(x))));
+  if (c.length < n) c = c.concat(shuffle(pool.filter(x => x !== it && val(x) && !c.includes(x))));
+  const out = [];
+  for (const x of c) { if (out.length >= n) break; if (!out.includes(val(x))) out.push(val(x)); }
+  return out;
 }
-const tokens = s => s.split(/\s+/).map(w => w.replace(/^[„“"»«(]+|[.,!?;:„“"”»«)…]+$/g, "")).filter(Boolean);
 
 /* ---------- grading ---------- */
 function record(it, res, ex, src) {
@@ -654,8 +1020,8 @@ function record(it, res, ex, src) {
     p.ok++;
     if (src === "review" && was) { p.iv = Math.min((p.iv ?? 0) + 1, IVS.length - 1); p.due = Date.now() + IVS[p.iv] * DAY; }
     else {
-      const cap = ex === "mc" ? MC_CAP : MASTER;
-      if (p.lv < cap) p.lv++;
+      const cap = ["mc", "rev", "cmc"].includes(ex) ? MC_CAP : MASTER;
+      if (p.lv < cap) p.lv = Math.min(cap, p.lv + (it.kind === "e" ? 2 : 1));
       if (p.lv >= MASTER && !was) { p.iv = 0; p.due = Date.now() + IVS[0] * DAY; }
     }
   } else if (res === "bad") {
@@ -672,17 +1038,16 @@ function record(it, res, ex, src) {
 let Q = null, FC = null;
 function roundItems(b) {
   const notM = b.items.filter(it => !mastered(it));
-  if (!notM.length) return {items: shuffle(b.items).slice(0, ROUND), refresh: true};
+  if (!notM.length) return shuffle(b.items).slice(0, ROUND);
   const inProg = shuffle(notM.filter(it => lv(it) > 0)).sort((a, c) => lv(a) - lv(c));
-  const fresh = notM.filter(it => lv(it) === 0);
+  const fresh = shuffle(notM.filter(it => lv(it) === 0));
   let pick = inProg.slice(0, 6);
   pick = pick.concat(fresh.slice(0, ROUND - pick.length));
   if (pick.length < ROUND) pick = pick.concat(inProg.slice(6, 6 + ROUND - pick.length));
-  return {items: shuffle(pick), refresh: false};
+  return shuffle(pick);
 }
 function startRound(b) {
-  const r = roundItems(b);
-  Q = {queue: r.items, i: 0, src: "batch", bid: b.id, log: [], requeued: {}, wasDone: batchDone(b), unlockedBefore: meta.unlocked, refresh: r.refresh};
+  Q = {queue: roundItems(b), i: 0, src: "batch", bid: b.id, log: [], requeued: {}, wasDone: batchDone(b), unlockedBefore: meta.unlocked};
   go("#/q");
 }
 function startReview() {
@@ -691,39 +1056,79 @@ function startReview() {
   Q = {queue: items, i: 0, src: "review", log: [], requeued: {}, unlockedBefore: meta.unlocked};
   go("#/q");
 }
+const optBtn = (val, k, grp, label, cls) => `<button class="opt${cls ? " " + cls : ""}" type="button" data-act="pick" data-grp="${grp}" data-k="${k}" aria-pressed="false">${label}</button>`;
+const keysHtml = () => `<div class="keys" id="keys">${["ä", "ö", "ü", "ß", "Ä", "Ö", "Ü"].map(k => `<button class="key" type="button" data-k="${k}" tabindex="-1">${k}</button>`).join("")}<button class="btn small" type="button" data-act="skip">Weiß nicht</button></div>`;
+const inputHtml = ph => `<form class="ans" id="ansForm" autocomplete="off"><label class="vh" for="ans">Antwort</label><input id="ans" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="${ph}"><button class="btn main" type="submit">Prüfen</button></form>`;
 
 function renderQ() {
   if (!Q) return go("#/");
   if (Q.i >= Q.queue.length) return renderEnd();
   const it = Q.queue[Q.i];
-  Q.cur = it; Q.answered = false; Q.ex = exFor(it, Q.src);
-  const pct = Math.round(Q.i / Q.queue.length * 100);
+  Q.cur = it; Q.answered = false; Q.ex = exFor(it, Q.src); Q.sel = {};
+  const pct = Math.round(Q.i / Q.queue.length * 100), ex = Q.ex;
+  let tag = `<span class="chip">${esc(TYPE[it.type] || it.type)}</span>`;
+  if (ex === "rev") tag += `<span class="chip">DE → EN</span>`;
+  else if (it.kind === "w") tag += `<span class="chip">EN → DE</span>`;
+  if (Q.src === "review") tag += `<span class="chip">Wiederholung</span>`;
   let h = `<div class="qtop"><button class="link" type="button" data-act="quit">✕ Beenden</button><div class="bar"><i style="width:${pct}%"></i></div><span class="count">${Q.i + 1} / ${Q.queue.length}</span></div>
-  <section class="card"><div class="tag"><span class="chip">${esc(TYPE[it.type] || it.type)}</span>${it.noun && Q.ex !== "mc" ? `<span class="chip">mit Artikel</span>` : ""}${Q.src === "review" ? `<span class="chip">Wiederholung</span>` : ""}${dots(it)}</div>
-  <p class="prompt${it.kind === "e" ? " sm" : ""}">${esc(it.english)}</p>`;
-  if (Q.ex === "mc") {
-    Q.opts = mcOptions(it);
-    h += `<p class="ask">Wähle die deutsche Übersetzung.</p><div class="opts">${Q.opts.map((o, k) => `<button class="opt" type="button" data-act="opt" data-k="${k}"><kbd>${k + 1}</kbd><span>${esc(o)}</span></button>`).join("")}</div>`;
-  } else if (Q.ex === "tiles") {
-    const tk = tokens(it.german);
-    Q.tiles = {words: shuffle(tk.map((w, id) => ({w, id}))), built: [], target: tk.join(" ")};
-    h += `<p class="ask">Bau den Satz: tippe die Wörter in der richtigen Reihenfolge.</p><div class="built" id="built"></div><div class="tiles" id="tiles"></div>
-    <div class="row"><button class="btn main" type="button" data-act="tilecheck">Prüfen</button><button class="btn" type="button" data-act="skip">Weiß nicht</button></div>`;
+  <section class="card"><div class="tag">${tag}${dots(it)}</div>`;
+  if (it.kind === "c") {
+    h += `<p class="sent">${sentHtml(it, false)}</p><p class="ask">Welcher Fall? Und wie heißt die Form?</p>`;
+    const caseCol = `<div class="col" id="colA"><p class="lab">Fall</p>${Object.keys(CASES).map((c, k) => optBtn(c, k, "a", c, "sm c-" + c)).join("")}</div>`;
+    Q.A = Object.keys(CASES);
+    if (ex === "cmc") {
+      Q.B = shuffle([it.answer, ...shuffle(declOptions(it)).slice(0, 3)]);
+      h += `<div class="duo">${caseCol}<div class="col" id="colB"><p class="lab">Form</p>${Q.B.map((o, k) => optBtn(o, k, "b", esc(o))).join("")}</div></div>`;
+    } else {
+      h += `<div class="duo">${caseCol}<div class="col" id="colB"><p class="lab">Form</p>${inputHtml(esc(it.hint))}</div></div>${keysHtml()}`;
+    }
+  } else if (ex === "rev") {
+    h += `<div class="de-prompt"><p class="prompt">${deHtml(it, true)}</p>${spk(it.german)}</div><p class="ask">Was bedeutet das?</p>`;
+    Q.B = shuffle([it.english, ...others(it, 3, "english")]);
+    h += `<div class="opts">${Q.B.map((o, k) => optBtn(o, k, "b", `<kbd>${k + 1}</kbd><span>${esc(o)}</span>`)).join("")}</div>`;
+  } else if (ex === "mc") {
+    h += `<p class="prompt">${esc(it.english)}</p>`;
+    if (it.noun) {
+      Q.A = ARTS; Q.B = shuffle([it.noun, ...others(it, 3, "noun")]);
+      h += `<p class="ask">Wähle Artikel und Wort.</p><div class="duo"><div class="col" id="colA"><p class="lab">Artikel</p>${ARTS.map((a, k) => optBtn(a, k, "a", a, "sm")).join("")}</div><div class="col" id="colB"><p class="lab">Wort</p>${Q.B.map((o, k) => optBtn(o, k, "b", esc(o))).join("")}</div></div>`;
+    } else {
+      Q.B = shuffle([it.german, ...others(it, 3, "german")]);
+      h += `<p class="ask">Wähle die deutsche Übersetzung.</p><div class="opts">${Q.B.map((o, k) => optBtn(o, k, "b", `<kbd>${k + 1}</kbd><span>${esc(o)}</span>`)).join("")}</div>`;
+    }
   } else {
-    h += `<p class="ask">${it.kind === "e" ? "Schreib den Satz auf Deutsch." : it.noun ? "Schreib das Wort mit Artikel." : "Schreib das Wort auf Deutsch."}</p>
-    <form class="ans" id="ansForm" autocomplete="off"><label class="vh" for="ans">Antwort</label><input id="ans" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="${it.noun ? "der / die / das …" : "Antwort…"}"><button class="btn main" type="submit">Prüfen</button></form>
-    <div class="keys" id="keys">${["ä", "ö", "ü", "ß", "Ä", "Ö", "Ü"].map(k => `<button class="key" type="button" data-k="${k}" tabindex="-1">${k}</button>`).join("")}<button class="btn small" type="button" data-act="skip">Weiß nicht</button></div>`;
+    h += `<p class="prompt${it.kind === "e" ? " sm" : ""}">${esc(it.english)}</p><p class="ask">${it.kind === "e" ? "Wie sagt man das auf Deutsch? Schreib die gängige Redewendung." : it.noun ? "Schreib das Wort mit Artikel." : "Schreib das Wort auf Deutsch."}</p>${inputHtml(it.noun ? "der / die / das …" : "Antwort…")}${keysHtml()}`;
   }
   h += `<div id="fb"></div></section>`;
   view.innerHTML = h;
-  if (Q.ex === "tiles") renderTiles();
-  if (Q.ex === "write") setTimeout(() => $("ans") && $("ans").focus(), 30);
+  if ($("ans")) setTimeout(() => $("ans") && $("ans").focus(), 30);
 }
-function renderTiles() {
-  const T = Q.tiles;
-  $("built").innerHTML = T.built.map(id => `<button class="tile" type="button" data-act="untile" data-id="${id}">${esc(T.words.find(w => w.id === id).w)}</button>`).join("");
-  $("tiles").innerHTML = T.words.map(w => `<button class="tile${T.built.includes(w.id) ? " used" : ""}" type="button" data-act="tile" data-id="${w.id}"${T.built.includes(w.id) ? ` tabindex="-1" aria-hidden="true"` : ""}>${esc(w.w)}</button>`).join("");
+function mark(grp, k, cls) { const b = view.querySelector(`.opt[data-grp="${grp}"][data-k="${k}"]`); if (b) b.classList.add(cls); }
+function lockOpts() { view.querySelectorAll(".opt, .keys button").forEach(b => b.disabled = true); const i = $("ans"); if (i) i.readOnly = true; }
+function tryPicks() {
+  const it = Q.cur, ex = Q.ex, s = Q.sel;
+  const duo = (ex === "mc" && it.noun) || ex === "cmc";
+  if (s.b === undefined || (duo && s.a === undefined)) return;
+  if (ex === "rev" || (ex === "mc" && !it.noun)) {
+    const want = ex === "rev" ? it.english : it.german, got = Q.B[s.b];
+    lockOpts(); Q.B.forEach((o, k) => { if (o === want) mark("b", k, "right"); else if (k === s.b) mark("b", k, "wrong"); });
+    return answer(got === want ? "ok" : "bad", "", "");
+  }
+  if (ex === "mc") {
+    const aOk = Q.A[s.a] === it.art, bOk = Q.B[s.b] === it.noun;
+    lockOpts(); markDuo(Q.A.indexOf(it.art), Q.B.indexOf(it.noun), aOk, bOk);
+    const note = aOk && !bOk ? "Artikel stimmt, aber das Wort ist falsch." : !aOk && bOk ? `Richtiges Wort, falscher Artikel: <b class="art-${it.art}">${it.art}</b> ${esc(it.noun)}.` : "";
+    return answer(aOk && bOk ? "ok" : "bad", note, aOk && bOk ? "" : `${Q.A[s.a]} ${Q.B[s.b]}`);
+  }
+  const aOk = Q.A[s.a] === it.case, bOk = Q.B[s.b] === it.answer;
+  lockOpts(); markDuo(Q.A.indexOf(it.case), Q.B.indexOf(it.answer), aOk, bOk);
+  answer(aOk && bOk ? "ok" : "bad", caseNote(aOk, bOk, it), aOk && bOk ? "" : `${Q.A[s.a]} · ${Q.B[s.b]}`);
 }
+function markDuo(ai, bi, aOk, bOk) {
+  mark("a", ai, "right"); if (!aOk) mark("a", Q.sel.a, "wrong");
+  mark("b", bi, "right"); if (!bOk) mark("b", Q.sel.b, "wrong");
+}
+const caseNote = (aOk, bOk, it) => aOk && !bOk ? `Fall richtig (${CASES[it.case]}), aber die Endung stimmt nicht.` : !aOk && bOk ? `Form richtig, aber der Fall ist <b class="c-${it.case}">${CASES[it.case]}</b>.` : "";
+
 function answer(res, note, user) {
   if (!Q || Q.answered) return;
   Q.answered = true;
@@ -737,19 +1142,30 @@ function answer(res, note, user) {
   const V = {ok: ["ok", "Richtig!"], bad: ["bad", "Leider falsch"], almost: ["almost", "Fast!"]}[res];
   let h = `<div class="fb"><p class="verdict ${V[0]}">${V[1]}</p>${note ? `<p class="note">${note}</p>` : ""}`;
   if (res !== "ok" && user) h += `<p class="why">Deine Antwort: <s>${esc(user)}</s></p>`;
-  h += `<div class="sol"><span>${deHtml(it)}</span>${spk(it.german)}</div>`;
-  if (it.plural) h += `<p class="why">Plural: <b>${esc(it.plural)}</b></p>`;
-  if (it.info) h += `<p class="why">${esc(it.info)}</p>`;
-  if (it.note) h += `<p class="why">${esc(it.note)}</p>`;
-  if (it.example_de) h += `<div class="ex"><p>${hl(it.example_de, it)}</p>${spk(it.example_de)}<p class="en">${esc(it.example_en)}</p></div>`;
+  if (it.kind === "c") {
+    const sent = view.querySelector(".sent"); if (sent) sent.innerHTML = sentHtml(it, true);
+    h += `<div class="sol"><span class="chip c-${it.case}">${CASES[it.case]}</span><span class="c-${it.case}">${esc(it.answer)}</span></div>`;
+    if (it.why) h += `<p class="why">Warum? <b>${esc(it.why)}</b></p>`;
+    h += `<div class="ex"><p>${esc(filled(it))}</p>${spk(filled(it))}<p class="en">${esc(it.english)}</p></div>`;
+    if (meta.speak) say(filled(it));
+  } else {
+    h += `<div class="sol"><span>${deHtml(it)}</span>${spk(it.german)}</div>`;
+    if (Q.ex === "rev") h += `<p class="why">= <b>${esc(it.english)}</b></p>`;
+    if (it.plural) h += `<p class="why">Plural: <b>${esc(it.plural)}</b></p>`;
+    if (it.info) h += `<p class="why">${esc(it.info)}</p>`;
+    if (it.kind === "e" && it.alts.length) h += `<p class="why">Auch möglich: ${it.alts.map(esc).join(" · ")}</p>`;
+    if (it.note) h += `<p class="why">${esc(it.note)}</p>`;
+    if (it.example_de) h += `<div class="ex"><p>${hl(it.example_de, it)}</p>${spk(it.example_de)}<p class="en">${esc(it.example_en)}</p></div>`;
+    if (meta.speak) say(it.german);
+  }
   h += `<button class="btn main" type="button" data-act="next" id="nextBtn">Weiter</button></div>`;
   $("fb").innerHTML = h;
   const tag = view.querySelector(".tag .dots"); if (tag) tag.outerHTML = dots(it);
-  if (meta.speak) say(it.german);
   $("nextBtn").focus({preventScroll: true});
   $("fb").scrollIntoView({behavior: "smooth", block: "nearest"});
 }
 function nextQ() { if (!Q) return; Q.i++; renderQ(); window.scrollTo({top: 0}); }
+const itemLine = it => it.kind === "c" ? `${sentHtml(it, true)} <span class="why">· ${CASES[it.case]}</span>` : `${deHtml(it)} <span class="why">· ${esc(it.english)}</span>`;
 function renderEnd() {
   const firsts = new Map();
   Q.log.forEach(l => { if (!firsts.has(l.it.key)) firsts.set(l.it.key, l); });
@@ -757,10 +1173,14 @@ function renderEnd() {
   const b = Q.bid ? batches[Q.bid] : null;
   updateUnlock();
   let h = `<section class="card"><p class="ask">${Q.src === "review" ? "Wiederholung" : esc(b.label)} · Runde beendet</p><p class="big">${right} / ${firsts.size}</p><p class="ask">beim ersten Versuch richtig</p>`;
-  if (b && !Q.wasDone && batchDone(b)) h += `<p class="cele">Paket gemeistert! Alle ${b.items.length} sitzen.</p>`;
+  if (b && !Q.wasDone && batchDone(b)) {
+    h += `<p class="cele">Paket gemeistert! Alle ${b.items.length} sitzen.</p>`;
+    const nextC = units[b.unit].batches.find(x => x.needs === b);
+    if (nextC) h += `<p class="cele">${esc(nextC.label)} ist jetzt offen: dieselben Wörter mit Fällen.</p>`;
+  }
   if (meta.unlocked > Q.unlockedBefore) h += `<p class="cele">Stufe ${meta.unlocked + 1} ist freigeschaltet.</p>`;
   if (b) { const c = counts(b); h += `<div class="bar big"><i class="m" style="width:${c.m / b.items.length * 100}%"></i><i class="p" style="width:${c.p / b.items.length * 100}%"></i></div><p class="sub">${c.m} gemeistert · ${c.p} in Arbeit · ${c.n} neu</p>`; }
-  h += `<ul class="endlist">${[...firsts.values()].map(l => `<li><span class="r" style="color:var(--${l.res === "ok" ? "ok" : "bad"})">${l.res === "ok" ? "✓" : "✗"}</span>${dots(l.it)}<span>${deHtml(l.it)} <span class="why">· ${esc(l.it.english)}</span></span></li>`).join("")}</ul>
+  h += `<ul class="endlist">${[...firsts.values()].map(l => `<li><span class="r" style="color:var(--${l.res === "ok" ? "ok" : "bad"})">${l.res === "ok" ? "✓" : "✗"}</span>${dots(l.it)}<span>${itemLine(l.it)}</span></li>`).join("")}</ul>
   <div class="row">${b ? `<button class="btn main" type="button" data-act="round" data-id="${b.id}">Nächste Runde</button><button class="btn" type="button" data-act="batch" data-id="${b.id}">Zum Paket</button>` : ""}<button class="btn" type="button" data-act="home">Übersicht</button></div></section>`;
   view.innerHTML = h;
   Q = null;
@@ -769,9 +1189,13 @@ function renderEnd() {
 /* ---------- flashcards ---------- */
 function startCards(b) {
   const notM = b.items.filter(it => !mastered(it));
-  FC = {deck: shuffle(notM.length ? notM : b.items), flipped: false, known: 0, total: 0, bid: b.id};
+  FC = {deck: shuffle(notM.length ? notM : b.items), flipped: false, known: 0, bid: b.id};
   FC.total = FC.deck.length;
   go("#/c");
+}
+function cardBack(it) {
+  if (it.kind === "c") return `<div class="sol"><span class="chip c-${it.case}">${CASES[it.case]}</span><span class="c-${it.case}">${esc(it.answer)}</span></div>${it.why ? `<p class="why">${esc(it.why)}</p>` : ""}<div class="ex" style="text-align:left"><p>${esc(filled(it))}</p>${spk(filled(it))}<p class="en">${esc(it.english)}</p></div>`;
+  return `<div class="sol"><span>${deHtml(it)}</span>${spk(it.german)}</div>${it.plural ? `<p class="why">Plural: <b>${esc(it.plural)}</b></p>` : ""}${it.info ? `<p class="why">${esc(it.info)}</p>` : ""}${it.note ? `<p class="why">${esc(it.note)}</p>` : ""}${it.example_de ? `<div class="ex" style="text-align:left"><p>${hl(it.example_de, it)}</p>${spk(it.example_de)}<p class="en">${esc(it.example_en)}</p></div>` : ""}`;
 }
 function renderCards() {
   if (!FC) return go("#/");
@@ -781,15 +1205,15 @@ function renderCards() {
     return;
   }
   const it = FC.deck[0];
+  const front = it.kind === "c" ? `<p class="sent">${sentHtml(it, FC.flipped)}</p>` : `<p class="prompt${it.kind === "e" ? " sm" : ""}">${esc(it.english)}</p>`;
   view.innerHTML = `<div class="qtop"><button class="link" type="button" data-act="batch" data-id="${b.id}">← ${esc(b.label)}</button><div class="bar"><i style="width:${FC.known / FC.total * 100}%"></i></div><span class="count">${FC.deck.length} übrig</span></div>
   <section class="card flash" id="flash" data-act="flip" role="button" tabindex="0" aria-label="Karte umdrehen">
-    <div class="tag"><span class="chip">${esc(TYPE[it.type] || it.type)}</span></div>
-    <p class="prompt${it.kind === "e" ? " sm" : ""}">${esc(it.english)}</p>
-    ${FC.flipped ? `<div class="back"><div class="sol"><span>${deHtml(it)}</span>${spk(it.german)}</div>${it.plural ? `<p class="why">Plural: <b>${esc(it.plural)}</b></p>` : ""}${it.info ? `<p class="why">${esc(it.info)}</p>` : ""}${it.note ? `<p class="why">${esc(it.note)}</p>` : ""}${it.example_de ? `<div class="ex" style="text-align:left"><p>${hl(it.example_de, it)}</p>${spk(it.example_de)}<p class="en">${esc(it.example_en)}</p></div>` : ""}</div>` : `<p class="tap">Tippen zum Umdrehen</p>`}
+    <div class="tag"><span class="chip">${esc(TYPE[it.type] || it.type)}</span></div>${front}
+    ${FC.flipped ? `<div class="back">${cardBack(it)}</div>` : `<p class="tap">Tippen zum Umdrehen</p>`}
   </section>
   <div class="fbtns"><button class="btn" type="button" data-act="fcAgain">← Nochmal</button><button class="btn main" type="button" data-act="fcKnow">Weiß ich →</button></div>
   <p class="sub" style="text-align:center">Wischen geht auch: links = nochmal, rechts = weiß ich. Karteikarten zählen nicht für die Stufen.</p>`;
-  if (FC.flipped && meta.speak) say(it.german);
+  if (FC.flipped && meta.speak) say(it.kind === "c" ? filled(it) : it.german);
   const el = $("flash"); let x0 = null;
   el.addEventListener("pointerdown", e => { x0 = e.clientX; });
   el.addEventListener("pointermove", e => { if (x0 !== null) el.style.transform = `translateX(${(e.clientX - x0) * .6}px) rotate(${(e.clientX - x0) / 40}deg)`; });
@@ -803,21 +1227,26 @@ function fcMove(know) {
 }
 
 /* ---------- home & batch ---------- */
+const MODE_TXT = {
+  mix: "Wörter: Richtung EN↔DE zufällig; neue Wörter zuerst als Auswahl (Artikel + Wort), danach schreiben. Fälle: Fall + Form wählen, später die Form schreiben. Ausdrücke: immer schreiben.",
+  mc: "Nur Auswahl bringt Wörter und Fälle bis Stufe 2. Zum Meistern musst du schreiben. Ausdrücke werden immer geschrieben.",
+  write: "Wörter EN → DE schreiben, Fälle: Fall wählen + Form schreiben, Ausdrücke schreiben. Am schnellsten zum Meistern."
+};
 function renderHome() {
   updateUnlock();
   const due = dueItems().length;
-  const mw = W.filter(mastered).length, me = E.filter(mastered).length;
-  let h = `<section class="panel"><div class="kpis"><div><b>${streak()}</b><span>Tage in Folge</span></div><div><b>${meta.days[today()] || 0}</b><span>Antworten heute</span></div><div><b>${mw}<small>/${W.length}</small></b><span>Wörter gemeistert</span></div><div><b>${me}<small>/${E.length}</small></b><span>Ausdrücke gemeistert</span></div></div>
+  const k = a => a.filter(mastered).length;
+  let h = `<section class="panel"><div class="kpis"><div><b>${streak()}</b><span>Tage in Folge</span></div><div><b>${meta.days[today()] || 0}</b><span>Antworten heute</span></div><div><b>${k(W)}<small>/${W.length}</small></b><span>Wörter gemeistert</span></div><div><b>${k(E)}<small>/${E.length}</small></b><span>Ausdrücke gemeistert</span></div></div>
   ${due ? `<button class="btn main wide" type="button" data-act="review">Wiederholen · ${due} fällig</button>` : `<p class="sub" style="margin:0">Keine Wiederholung fällig. Gemeisterte Karten kommen nach 1, 3, 7, 14, 30 … Tagen zurück.</p>`}
-  <div class="seg" role="radiogroup" aria-label="Abfrageart">${[["mix", "Gemischt"], ["mc", "Auswahl"], ["write", "Schreiben"]].map(([k, l]) => `<button type="button" role="radio" data-act="mode" data-mode="${k}" aria-checked="${meta.mode === k}">${l}</button>`).join("")}</div>
-  <p class="sub">${meta.mode === "mix" ? "Neue Karten erst als Auswahl, dann schreiben (Sätze: erst bauen, dann schreiben)." : meta.mode === "mc" ? "Nur Auswahl bringt Karten bis Stufe 2. Zum Meistern musst du schreiben." : "Alles wird geschrieben. Am schnellsten zum Meistern."} Gemeistert = Stufe ${MASTER}.</p>
+  <div class="seg" role="radiogroup" aria-label="Abfrageart">${[["mix", "Gemischt"], ["mc", "Auswahl"], ["write", "Schreiben"]].map(([key, l]) => `<button type="button" role="radio" data-act="mode" data-mode="${key}" aria-checked="${meta.mode === key}">${l}</button>`).join("")}</div>
+  <p class="sub">${MODE_TXT[meta.mode]} Gemeistert = Stufe ${MASTER}.</p>
   <label class="check"><input type="checkbox" id="speakChk"${meta.speak ? " checked" : ""}> Aussprache nach jeder Antwort vorlesen</label></section>`;
   units.forEach((u, i) => {
     const open = unlocked(i), done = unitDone(u);
     h += `<section class="unit${open ? "" : " locked"}"><div class="uhead"><h2>Stufe ${i + 1}</h2><span class="badge ${done ? "done" : open ? "open" : ""}">${done ? "gemeistert" : open ? "offen" : "gesperrt"}</span></div>`;
     u.batches.forEach(b => {
-      const c = counts(b), n = b.items.length;
-      h += `<button class="batch" type="button" data-act="batch" data-id="${b.id}"${open ? "" : " disabled"}><span class="bname">${esc(b.label)}<small>${b.kind === "w" ? "Wörter" : "Sätze"} ${b.range}</small></span><span class="bar"><i class="m" style="width:${c.m / n * 100}%"></i><i class="p" style="width:${c.p / n * 100}%"></i></span><span class="bnum">${c.m}/${n}</span></button>`;
+      const c = counts(b), n = b.items.length, bo = batchOpen(b);
+      h += `<button class="batch" type="button" data-act="batch" data-id="${b.id}"${bo ? "" : " disabled"}><span class="bname">${esc(b.label)}<small>${open && !bo ? `nach ${esc(b.needs.label)}` : esc(b.sub)}</small></span><span class="bar"><i class="m" style="width:${c.m / n * 100}%"></i><i class="p" style="width:${c.p / n * 100}%"></i></span><span class="bnum">${c.m}/${n}</span></button>`;
     });
     if (!open) h += `<p class="sub">Wird freigeschaltet, wenn alle Pakete von Stufe ${i} gemeistert sind.</p>`;
     h += `</section>`;
@@ -826,14 +1255,18 @@ function renderHome() {
   view.innerHTML = h;
 }
 function renderBatch(b) {
-  if (!b || !unlocked(b.unit)) return go("#/");
+  if (!b || !batchOpen(b)) return go("#/");
   const c = counts(b), n = b.items.length;
+  const row = it => it.kind === "c"
+    ? `<li>${dots(it)}<div><b>${sentHtml(it, true)}</b><span class="en"><span class="c-${it.case}">${CASES[it.case]}</span> · ${esc(it.why)}</span><span class="exs">${esc(it.english)}</span></div>${spk(filled(it))}</li>`
+    : `<li>${dots(it)}<div><b>${deHtml(it)}</b>${it.plural ? ` <small>· ${esc(it.plural)}</small>` : ""}<span class="en">${esc(it.english)}${it.info ? ` · <i>${esc(it.info)}</i>` : ""}</span>${it.example_de ? `<span class="exs">${esc(it.example_de)}</span>` : ""}</div>${spk(it.german)}</li>`;
+  const intro = {w: "Wörter mit Artikel, Plural und Beispielsatz. Abfrage in beide Richtungen.", c: "Dieselben Wörter im Satz: Fall erkennen und die richtige Form bilden.", e: "Englische Redewendung → gängiges deutsches Gegenstück. Immer schreiben."}[b.kind];
   view.innerHTML = `<div class="qtop"><button class="link" type="button" data-act="home">← Übersicht</button></div>
-  <section class="panel"><h2>${esc(b.label)}<small>Stufe ${b.unit + 1}</small></h2>
+  <section class="panel"><h2>${esc(b.label)}<small>Stufe ${b.unit + 1}</small></h2><p class="sub">${intro}</p>
   <div class="bar big"><i class="m" style="width:${c.m / n * 100}%"></i><i class="p" style="width:${c.p / n * 100}%"></i></div>
   <p class="sub">${c.m} gemeistert · ${c.p} in Arbeit · ${c.n} neu.${batchDone(b) ? " Paket gemeistert, Runden frischen es nur auf." : ""}</p>
   <div class="row"><button class="btn main" type="button" data-act="round" data-id="${b.id}">Üben · ${ROUND} Fragen</button><button class="btn" type="button" data-act="cards" data-id="${b.id}">Karteikarten</button></div></section>
-  <section class="panel"><ul class="wl">${b.items.map(it => `<li>${dots(it)}<div><b>${deHtml(it)}</b>${it.plural ? ` <small>· ${esc(it.plural)}</small>` : ""}<span class="en">${esc(it.english)}${it.info ? ` · <i>${esc(it.info)}</i>` : ""}</span>${it.example_de ? `<span class="exs">${esc(it.example_de)}</span>` : ""}</div>${spk(it.german)}</li>`).join("")}</ul></section>`;
+  <section class="panel"><ul class="wl">${b.items.map(row).join("")}</ul></section>`;
 }
 
 /* ---------- routing ---------- */
@@ -850,6 +1283,13 @@ window.addEventListener("hashchange", route);
 
 /* ---------- events ---------- */
 view.addEventListener("click", e => {
+  const k = e.target.closest(".key");
+  if (k && Q && !Q.answered) {
+    const inp = $("ans"), s = inp.selectionStart ?? inp.value.length, en = inp.selectionEnd ?? s;
+    inp.value = inp.value.slice(0, s) + k.dataset.k + inp.value.slice(en);
+    inp.focus(); inp.setSelectionRange(s + 1, s + 1);
+    return;
+  }
   const el = e.target.closest("[data-act]");
   if (!el) return;
   const a = el.dataset.act;
@@ -862,23 +1302,18 @@ view.addEventListener("click", e => {
   else if (a === "mode") { meta.mode = el.dataset.mode; save(); renderHome(); }
   else if (a === "quit") { const b = Q && Q.bid; Q = null; go(b ? "#/b/" + b : "#/"); }
   else if (a === "next") nextQ();
-  else if (a === "opt" && Q && !Q.answered) {
-    const pick = Q.opts[+el.dataset.k], ok = pick === Q.cur.german;
-    view.querySelectorAll(".opt").forEach((b, k) => { b.disabled = true; if (Q.opts[k] === Q.cur.german) b.classList.add("right"); else if (k === +el.dataset.k) b.classList.add("wrong"); });
-    let note = "";
-    if (!ok && Q.cur.noun && pick.endsWith(" " + Q.cur.noun)) note = `Richtiges Wort, falscher Artikel: <b class="art-${Q.cur.art}">${Q.cur.art}</b> ${esc(Q.cur.noun)}.`;
-    answer(ok ? "ok" : "bad", note, "");
+  else if (a === "pick" && Q && !Q.answered) {
+    const g = el.dataset.grp;
+    view.querySelectorAll(`.opt[data-grp="${g}"]`).forEach(b => b.setAttribute("aria-pressed", b === el ? "true" : "false"));
+    Q.sel[g] = +el.dataset.k;
+    if (Q.ex !== "cwrite") tryPicks();
+    else if ($("ans")) $("ans").focus();
   }
-  else if (a === "skip" && Q && !Q.answered) { const inp = $("ans"); answer("bad", "", inp ? inp.value : ""); if (inp) inp.readOnly = true; }
-  else if (a === "tile" && Q && !Q.answered) { const id = +el.dataset.id; if (!Q.tiles.built.includes(id)) { Q.tiles.built.push(id); renderTiles(); } }
-  else if (a === "untile" && Q && !Q.answered) { Q.tiles.built = Q.tiles.built.filter(x => x !== +el.dataset.id); renderTiles(); }
-  else if (a === "tilecheck" && Q && !Q.answered) {
-    const T = Q.tiles, got = T.built.map(id => T.words.find(w => w.id === id).w).join(" ");
-    if (T.built.length < T.words.length) { $("built").classList.add("wrong"); setTimeout(() => $("built") && $("built").classList.remove("wrong"), 500); return; }
-    const ok = got === T.target;
-    $("built").classList.add(ok ? "right" : "wrong");
-    view.querySelectorAll("[data-act=tilecheck],[data-act=skip]").forEach(b => b.disabled = true);
-    answer(ok ? "ok" : "bad", "", ok ? "" : got);
+  else if (a === "skip" && Q && !Q.answered) {
+    const inp = $("ans"), v = inp ? inp.value : "";
+    lockOpts();
+    if (Q.ex === "cwrite") mark("a", Q.A.indexOf(Q.cur.case), "right");
+    answer("bad", "", v);
   }
   else if (a === "flip" && FC && !el.dataset.swiped) { FC.flipped = !FC.flipped; renderCards(); }
   else if (a === "fcAgain") fcMove(false);
@@ -889,24 +1324,24 @@ view.addEventListener("submit", e => {
   e.preventDefault();
   if (!Q) return;
   if (Q.answered) { nextQ(); return; }
-  const inp = $("ans"), v = inp.value;
+  const inp = $("ans"), v = inp.value, it = Q.cur;
   if (!clean(v)) { inp.focus(); return; }
-  const r = Q.cur.kind === "e" ? checkSentence(v, Q.cur) : checkWord(v, Q.cur);
-  inp.readOnly = true; inp.classList.add({ok: "right", bad: "wrong", almost: "almost"}[r.res]);
-  view.querySelectorAll(".keys button").forEach(b => b.disabled = true);
+  if (Q.ex === "cwrite") {
+    if (Q.sel.a === undefined) { const col = $("colA"); col.classList.remove("need"); void col.offsetWidth; col.classList.add("need"); return; }
+    const aOk = Q.A[Q.sel.a] === it.case, bOk = checkForm(v, it);
+    lockOpts(); mark("a", Q.A.indexOf(it.case), "right"); if (!aOk) mark("a", Q.sel.a, "wrong");
+    inp.classList.add(bOk ? "right" : "wrong");
+    return answer(aOk && bOk ? "ok" : "bad", caseNote(aOk, bOk, it), aOk && bOk ? "" : `${Q.A[Q.sel.a]} · ${v}`);
+  }
+  const r = it.kind === "e" ? checkSentence(v, it) : checkWord(v, it);
+  lockOpts(); inp.classList.add({ok: "right", bad: "wrong", almost: "almost"}[r.res]);
   answer(r.res, r.note, v);
 });
 view.addEventListener("pointerdown", e => { if (e.target.closest(".key")) e.preventDefault(); });
-view.addEventListener("click", e => {
-  const k = e.target.closest(".key"); if (!k || !Q || Q.answered) return;
-  const inp = $("ans"), s = inp.selectionStart ?? inp.value.length, en = inp.selectionEnd ?? s;
-  inp.value = inp.value.slice(0, s) + k.dataset.k + inp.value.slice(en);
-  inp.focus(); inp.setSelectionRange(s + 1, s + 1);
-});
 document.addEventListener("keydown", e => {
   if (e.target.tagName === "INPUT" && !(Q && Q.answered)) return;
   if (location.hash === "#/q" && Q) {
-    if (!Q.answered && Q.ex === "mc" && /^[1-4]$/.test(e.key)) { const b = view.querySelector(`.opt[data-k="${+e.key - 1}"]`); if (b) b.click(); }
+    if (!Q.answered && /^[1-4]$/.test(e.key) && !view.querySelector(".duo")) { const b = view.querySelector(`.opt[data-k="${+e.key - 1}"]`); if (b) b.click(); }
     else if (Q.answered && e.key === "Enter" && e.target.id !== "nextBtn") { e.preventDefault(); nextQ(); }
   } else if (location.hash === "#/c" && FC) {
     if (e.key === "ArrowRight") fcMove(true); else if (e.key === "ArrowLeft") fcMove(false);
@@ -917,11 +1352,12 @@ document.addEventListener("keydown", e => {
 /* ---------- sync, files, backup ---------- */
 const msg = t => { $("msg").innerHTML = t; };
 function applyTexts(t, from) {
-  const before = W.length + E.length;
+  const before = W.length + C.length + E.length;
   build(t);
   store.set("adb.vocab.corpus", {t, at: Date.now(), from});
-  const diff = W.length + E.length - before;
-  if (from !== "quiet") msg(diff > 0 ? `+${diff} neue Einträge geladen.` : diff < 0 ? `${diff} Einträge entfernt.` : "Schon aktuell.");
+  const diff = W.length + C.length + E.length - before;
+  const orph = orphans ? ` ${orphans} Fall-Sätze passen zu keinem Wort (Spalte „word“ prüfen).` : "";
+  if (from !== "quiet" || orphans) msg((from === "quiet" ? "" : diff > 0 ? `+${diff} neue Einträge geladen.` : diff < 0 ? `${diff} Einträge entfernt.` : "Schon aktuell.") + orph);
   if (!Q && !FC) route();
 }
 async function fetchText(name) {
@@ -933,9 +1369,9 @@ async function fetchText(name) {
 async function sync(quiet) {
   $("syncBtn").disabled = true; $("syncBtn").textContent = "…";
   try {
-    const [words, expr] = await Promise.all([fetchText(FILES.words), fetchText(FILES.expr)]);
-    applyTexts({words, expr}, quiet ? "quiet" : "GitHub");
-  } catch (e) { if (!quiet) msg("Sync nicht möglich (offline?). Die gespeicherte Kopie bleibt aktiv."); }
+    const [words, cases, expr] = await Promise.all([fetchText(FILES.words), fetchText(FILES.cases), fetchText(FILES.expr)]);
+    applyTexts({words, cases, expr}, quiet ? "quiet" : "GitHub");
+  } catch (e) { if (!quiet) msg("Sync nicht möglich (offline, oder die Dateien sind noch nicht auf main). Die gespeicherte Kopie bleibt aktiv."); }
   $("syncBtn").disabled = false; $("syncBtn").textContent = "Sync";
 }
 $("syncBtn").addEventListener("click", () => sync(false));
@@ -943,7 +1379,8 @@ $("fileIn").addEventListener("change", async e => {
   const t = Object.assign({}, texts); let n = 0;
   for (const f of e.target.files) {
     const txt = await f.text(), head = txt.split("\n")[0];
-    if (/\bexample_de\b/.test(head) || /\btype\b/.test(head)) { t.words = txt; n++; }
+    if (/\bsentence\b/.test(head)) { t.cases = txt; n++; }
+    else if (/\btype\b/.test(head)) { t.words = txt; n++; }
     else if (/\bgerman\b/.test(head)) { t.expr = txt; n++; }
   }
   if (n) applyTexts(t, "Datei"); else msg("Keine passende TSV-Datei erkannt (Kopfzeile prüfen).");
@@ -966,7 +1403,8 @@ $("resetYes").addEventListener("click", () => { prog = {}; meta = Object.assign(
 
 /* ---------- boot ---------- */
 const cached = store.get("adb.vocab.corpus", null);
-build(cached && cached.t && cached.t.words ? cached.t : {words: $("tsv-words").textContent, expr: $("tsv-expr").textContent});
+const embedded = {words: $("tsv-words").textContent, cases: $("tsv-cases").textContent, expr: $("tsv-expr").textContent};
+build(cached && cached.t && cached.t.words && cached.t.cases && cached.t.expr ? cached.t : embedded);
 if (location.hash === "#/q" || location.hash === "#/c") location.hash = "#/";
 route();
 if (navigator.onLine !== false) sync(true);
