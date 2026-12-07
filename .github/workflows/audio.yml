@@ -1,0 +1,64 @@
+name: Generate audio
+
+# Creates natural-sounding MP3s for every word, case sentence and expression
+# (Piper, German voice "Thorsten", high quality) and commits them to audio/.
+# Runs by itself whenever a vocab_*.tsv file changes; can also be started by hand
+# under Actions → Generate audio → Run workflow.
+
+on:
+  push:
+    paths:
+      - "vocab_*.tsv"
+      - "tools/make_audio.py"
+      - ".github/workflows/audio.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: audio-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  audio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Cache voice model
+        uses: actions/cache@v4
+        with:
+          path: .voice
+          key: piper-de_DE-thorsten-high-v1
+
+      - name: Install Piper and ffmpeg
+        run: |
+          pip install piper-tts==1.9.0
+          command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+
+      - name: Download German voice
+        run: |
+          mkdir -p .voice
+          base=https://huggingface.co/rhasspy/piper-voices/resolve/main/de/de_DE/thorsten/high
+          for f in de_DE-thorsten-high.onnx de_DE-thorsten-high.onnx.json; do
+            [ -s ".voice/$f" ] || curl -sSfL --retry 3 -o ".voice/$f" "$base/$f"
+          done
+
+      - name: Generate audio
+        run: python tools/make_audio.py --model .voice/de_DE-thorsten-high.onnx
+
+      - name: Commit audio
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add audio
+          if git diff --cached --quiet; then echo "No audio changes."; exit 0; fi
+          git commit -m "Generate audio for vocabulary"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

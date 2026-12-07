@@ -59,3 +59,7 @@ Give Claude your raw material in any form: course handouts, word lists, photos o
 3. Write one natural example sentence and one case sentence for each word, and a short dialogue context plus usage note for each expression (gap with a declined article, pronoun or adjective, mixing all four cases).
 4. Drop duplicates of words already in the files.
 5. Output complete TSV rows, ready to paste at the bottom of each file. Keep words and their case rows in matching batches of 50.
+
+## Audio
+
+`.github/workflows/audio.yml` runs `tools/make_audio.py` whenever a `vocab_*.tsv` file changes. It records every word, example sentence, case sentence and expression with the Piper voice „Thorsten“ (German, high quality) and commits the MP3s plus `audio/index.json` to `audio/`. Only new or changed texts are recorded, and files for deleted rows are removed. The app plays these recordings and falls back to the device voice for texts that aren't recorded yet. You can also start the job by hand: GitHub → Actions → *Generate audio* → *Run workflow*.
