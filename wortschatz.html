@@ -1070,19 +1070,19 @@ function declOptions(it) {
 
 /* ---------- exercise choice ---------- */
 function exFor(it, src) {
-  const l = lv(it), m = meta.mode;
+  const l = lv(it), m = meta.mode, rnd = Math.random();
   if (it.kind === "e") return "write";
   if (it.kind === "c") {
     const can = declOptions(it).length >= 3;
-    if (m === "write" || src === "review") return "cwrite";
-    if (m === "mc") return can ? "cmc" : "cwrite";
-    return l < MC_CAP && can ? "cmc" : "cwrite";
+    if (m === "write" || src === "review" || !can) return "cwrite";
+    if (m === "mc") return "cmc";
+    return rnd < (l < MC_CAP ? .4 : .85) ? "cwrite" : "cmc";      // writing from the first round
   }
   if (m === "write") return "write";
-  const rev = Math.random() < (m === "mc" || l < MC_CAP ? .5 : .25);
-  if (rev) return "rev";
+  if (Math.random() < (l < MC_CAP ? .3 : .2)) return "rev";        // German shown → pick the English
   if (m === "mc") return "mc";
-  return src !== "review" && l < MC_CAP ? "mc" : "write";
+  const pWrite = src === "review" ? .85 : l === 0 ? .5 : l === 1 ? .6 : .85;
+  return rnd < pWrite ? "write" : "mc";                            // English shown → write or choose
 }
 function others(it, n, field) {
   const b = batches[it.bid], pool = it.kind === "e" ? E : W;
@@ -1332,7 +1332,7 @@ function fcMove(know) {
 
 /* ---------- home & batch ---------- */
 const MODE_TXT = {
-  mix: "Wörter: Richtung EN↔DE zufällig; neue Wörter zuerst als Auswahl (Artikel + Wort), danach schreiben. Fälle: Fall + Form wählen, später die Form schreiben. Ausdrücke: immer schreiben.",
+  mix: "Wörter: Richtung EN↔DE zufällig; von Anfang an gemischt schreiben (mit Artikel) oder auswählen (Artikel + Wort), je besser du ein Wort kannst, desto öfter schreiben. Fälle: Fall wählen + Form schreiben oder auswählen. Ausdrücke: immer schreiben.",
   mc: "Nur Auswahl bringt Wörter und Fälle bis Stufe 2. Zum Meistern musst du schreiben. Ausdrücke werden immer geschrieben.",
   write: "Wörter EN → DE schreiben, Fälle: Fall wählen + Form schreiben, Ausdrücke schreiben. Am schnellsten zum Meistern."
 };
