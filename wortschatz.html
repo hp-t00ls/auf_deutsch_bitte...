@@ -174,24 +174,30 @@ kbd.hk,.keyhelp kbd{font:500 12px Barlow,sans-serif;color:var(--mute);border:1px
 kbd.hk{display:none}
 @media(hover:hover) and (pointer:fine){kbd.hk{display:inline-block}}
 @media(min-width:960px){
-  .wrap{max-width:1200px;padding-top:28px}
-  .v-home,.v-batch,.v-quiz{display:grid;gap:20px;align-items:start}
-  .v-home,.v-batch{grid-template-columns:minmax(0,360px) minmax(0,1fr)}
+  .wrap{max-width:none;padding:28px clamp(24px,3vw,56px) 40px}
+  .v-home,.v-batch,.v-quiz{display:grid;gap:24px;align-items:start}
+  .v-home,.v-batch{grid-template-columns:minmax(300px,380px) minmax(0,1fr)}
   .v-home .side,.v-batch .side{position:sticky;top:20px}
   .side+.mainc{margin-top:0}
-  .v-home .mainc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+  .v-home .mainc{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px;align-items:start}
   .v-home .mainc .unit+.unit{margin-top:0}
   .v-batch .mainc>.panel{margin-top:0}
-  .v-quiz{grid-template-columns:minmax(0,1fr) 300px}
+  .v-batch ul.wl{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));column-gap:32px}
+  .v-batch ul.wl li{border-top:1px solid var(--line)}
+  .v-quiz{grid-template-columns:minmax(0,1fr) minmax(280px,360px)}
   .qside{display:block;position:sticky;top:20px}
-  .v-cards,.v-end{max-width:780px;margin:0 auto}
-  .card{padding:32px 40px}
-  .duo{grid-template-columns:minmax(0,7.5em) minmax(0,1fr)}
+  .v-cards,.v-end{max-width:960px;margin:0 auto}
+  .card{padding:36px clamp(32px,3vw,56px)}
+  .prompt{font-size:clamp(34px,3vw,48px)}
+  .prompt.sm{font-size:clamp(28px,2.4vw,38px)}
+  .sent{font-size:clamp(24px,2vw,32px)}
+  .opt{font-size:19px;min-height:58px}
+  .opts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .duo{grid-template-columns:minmax(0,8em) minmax(0,1fr)}
+  .duo .col#colB:has(.opt){grid-template-columns:repeat(2,minmax(0,1fr))}
+  .duo .col#colB .lab{grid-column:1/-1}
   .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media(min-width:1200px){
-  .v-batch ul.wl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
-  .v-batch ul.wl li:nth-child(2){border-top:0}
+  .fb .btn.main{max-width:420px}
 }
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
