@@ -19,7 +19,7 @@
    COLOUR deep plum-black ground, warm paper ink; Nom blue, Akk coral, Dat green, Gen gold
    TYPE Barlow Semi Condensed (DIN-like German signage) + Barlow
    LAYOUT phone: tabs, card, keys, stats below. Wide: card column + stats column side by side */
-:root{color-scheme:dark;--bg:#16121a;--sf:#221b27;--sf2:#2c2332;--line:#3d3346;--ink:#f3ece6;--mute:#b9adbb;--nom:#8ab4ff;--akk:#ff8f7d;--dat:#7fd9a5;--gen:#f3c76a;--ok:#7fd9a5;--bad:#ff8f7d}
+:root{color-scheme:dark;--bg:#16121a;--sf:#221b27;--sf2:#2c2332;--line:#3d3346;--ink:#f3ece6;--mute:#b9adbb;--nom:#f0a64a;--akk:#c58bd8;--dat:#e9d8a6;--gen:#b8b86a;--warn:#f3c76a;--focus:#d8d0e0;--ok:#7fd9a5;--bad:#ff8f7d}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
 body{font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -32,7 +32,7 @@ h2{font:600 20px/1.2 "Barlow Semi Condensed",Barlow,sans-serif;margin:0 0 10px}
 .sync span{max-width:22em}
 .btn{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--sf2);cursor:pointer;font-weight:500}
 .btn:hover{border-color:var(--mute)}
-.btn:focus-visible,select:focus-visible,input:focus-visible,.tab:focus-visible,.key:focus-visible{outline:2px solid var(--nom);outline-offset:2px}
+.btn:focus-visible,select:focus-visible,input:focus-visible,.tab:focus-visible,.key:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 .btn.main{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
 .btn.small{min-height:36px;padding:0 12px;font-size:14px}
 .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
@@ -52,7 +52,7 @@ select{min-height:44px;font-size:16px;border-radius:10px;border:1px solid var(--
 .check{display:flex!important;align-items:center;gap:8px;grid-template-columns:none!important;font-size:14px!important;color:var(--ink)!important;min-height:44px}
 .check input{width:20px;height:20px;accent-color:var(--nom)}
 .card{background:var(--sf);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,4vw,28px);position:relative;box-shadow:0 1px 0 #ffffff0d inset}
-.card::before{content:"";position:absolute;left:clamp(18px,4vw,28px);right:clamp(18px,4vw,28px);top:58px;border-top:1px solid #ff8f7d33}
+.card::before{content:"";position:absolute;left:clamp(18px,4vw,28px);right:clamp(18px,4vw,28px);top:58px;border-top:1px solid #f3ece61f}
 .tag{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:14px;color:var(--mute);min-height:26px;margin-bottom:26px}
 .tag b{font-weight:600;color:var(--ink)}
 .count{margin-left:auto;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -79,7 +79,7 @@ form.ans input[readonly]{opacity:.75}
 .fb p{margin:4px 0}
 .fb .why{color:var(--mute)}
 .fb .why b{color:var(--ink);font-weight:500}
-.note{color:var(--gen)}
+.note{color:var(--warn)}
 .sess{display:flex;justify-content:space-between;gap:12px;color:var(--mute);font-size:14px;margin:10px 4px 0;font-variant-numeric:tabular-nums}
 .empty{color:var(--mute);padding:20px 0}
 .panel{background:var(--sf);border:1px solid var(--line);border-radius:20px;padding:18px}
@@ -102,7 +102,7 @@ ul.slips{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:15px
 ul.slips li{border-left:3px solid var(--line);padding-left:10px}
 ul.slips small{display:block;color:var(--mute);font-size:13px}
 .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.err{color:var(--gen);font-size:14px;margin-top:8px}
+.err{color:var(--warn);font-size:14px;margin-top:8px}
 .err ul{margin:4px 0 0;padding-left:18px}
 footer{color:var(--mute);font-size:13px;margin-top:24px;line-height:1.6}
 footer code{overflow-wrap:anywhere}
@@ -763,7 +763,7 @@ function renderCard(filled) {
     $("prompt").innerHTML = `<p class="sent">${esc(it.before)}${gapHtml(it, filled)}${esc(it.after)}</p>${en}<div class="hint"><span class="chip">${esc(it.noun)}${it.plural ? " (Pl.)" : ""}</span><span class="chip">${esc(it.article)}</span></div>`;
   } else {
     $("tag").innerHTML = `<b>Plural</b><span>${esc(it.english)}</span><span class="count">${seen}</span>`;
-    $("prompt").innerHTML = `<p class="big">${esc(it.article)} ${esc(it.singular)}</p><p class="sent">die ${filled ? `<span class="gap filled" style="color:var(--gen)">${esc(it.answers[0])}</span>` : `<span class="gap">&nbsp;</span>`}</p>`;
+    $("prompt").innerHTML = `<p class="big">${esc(it.article)} ${esc(it.singular)}</p><p class="sent">die ${filled ? `<span class="gap filled" style="color:var(--warn)">${esc(it.answers[0])}</span>` : `<span class="gap">&nbsp;</span>`}</p>`;
   }
 }
 
@@ -836,7 +836,7 @@ function grade(user, gaveUp) {
     h += `<p><b style="color:${CASE_COL[it.case]}">${esc(it.case)}</b> ← ${esc(it.trigger)} (${esc(it.ttype)})</p>`;
     if (it.answers.length > 1) h += `<p class="why">Beide Formen sind korrekt: ${it.answers.map(esc).join(" / ")}</p>`;
   } else {
-    h += `<p><b style="color:var(--gen)">die ${esc(it.answers[0])}</b></p><p class="why"><b>Regel:</b> ${esc(PLURAL_RULES[it.pattern][1])}</p>`;
+    h += `<p><b style="color:var(--warn)">die ${esc(it.answers[0])}</b></p><p class="why"><b>Regel:</b> ${esc(PLURAL_RULES[it.pattern][1])}</p>`;
   }
   $("fb").innerHTML = h; $("fb").classList.add("on");
   $("ans").readOnly = true; $("goBtn").textContent = "Weiter"; $("skipBtn").hidden = true;
@@ -868,14 +868,14 @@ function agg(items, key) {
 function heatCell(a, col) {
   if (!a) return `<td class="na">–</td>`;
   const p = a[0] / a[1];
-  const tone = p >= .8 ? "var(--ok)" : p >= .5 ? "var(--gen)" : "var(--bad)";
+  const tone = p >= .8 ? "var(--ok)" : p >= .5 ? "var(--warn)" : "var(--bad)";
   return `<td style="background:color-mix(in srgb, ${col} 14%, var(--bg));box-shadow:inset 0 -4px 0 ${tone}" title="${a[0]}/${a[1]}">${Math.round(p * 100)}%</td>`;
 }
 function barsHtml(m, label) {
   const rows = [...m.entries()].sort((x, y) => x[1][0] / x[1][1] - y[1][0] / y[1][1]);
   if (!rows.length) return `<p class="empty" style="padding:4px 0">Noch keine Antworten in diesem Modus.</p>`;
   return rows.map(([k, [c, n]]) => {
-    const p = c / n, col = p >= .8 ? "var(--ok)" : p >= .5 ? "var(--gen)" : "var(--bad)";
+    const p = c / n, col = p >= .8 ? "var(--ok)" : p >= .5 ? "var(--warn)" : "var(--bad)";
     return `<div class="bar"><span title="${esc(label(k))}">${esc(label(k))}</span><span class="t"><i style="width:${Math.max(3, p * 100)}%;background:${col}"></i></span><span>${c}/${n}</span></div>`;
   }).join("");
 }
@@ -886,7 +886,7 @@ function renderStats() {
     $("heatTitle").textContent = "Schwachstellen";
     $("heatSub").textContent = "Trefferquote nach Genus, aus allen bisherigen Antworten.";
     const g = agg(items, it => it.article);
-    $("heat").innerHTML = `<table class="heat"><tr>${["der", "die", "das"].map(a => `<th>${a}</th>`).join("")}</tr><tr>${["der", "die", "das"].map(a => heatCell(g.get(a), "var(--gen)")).join("")}</tr></table>`;
+    $("heat").innerHTML = `<table class="heat"><tr>${["der", "die", "das"].map(a => `<th>${a}</th>`).join("")}</tr><tr>${["der", "die", "das"].map(a => heatCell(g.get(a), "var(--warn)")).join("")}</tr></table>`;
     $("barsTitle").textContent = "Nach Pluralmuster";
     $("bars").innerHTML = barsHtml(agg(items, it => it.pattern), k => PLURAL_RULES[k][0]);
   } else {
