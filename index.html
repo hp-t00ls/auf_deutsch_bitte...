@@ -112,9 +112,18 @@ footer code{overflow-wrap:anywhere}
 <body>
 <div class="wrap">
 <header>
-  <div><a href="wortschatz.html" style="color:var(--mute);font-size:14px;text-decoration:none">Wortschatz →</a><h1>Auf Deutsch, bitte</h1></div>
+  <div><a id="pageLink" href="wortschatz.html" style="color:var(--mute);font-size:14px;text-decoration:none">Wortschatz →</a><h1>Auf Deutsch, bitte</h1></div>
   <div class="sync"><span id="corpusInfo">Lade Korpus…</span><button class="btn small" id="syncBtn" type="button">Sync</button></div>
 </header>
+<script>
+/* Link to the sibling page via the page's own address, so it also works on preview
+   sites (htmlpreview.github.io/?…/FROM, raw.githack.com/…/FROM) and local files. */
+(function () {
+  var a = document.getElementById("pageLink"), from = "index.html", to = "wortschatz.html";
+  var h = location.href.split("#")[0], i = h.lastIndexOf(from);
+  if (a && i >= 0) a.href = h.slice(0, i) + to + h.slice(i + from.length);
+})();
+</script>
 <div id="syncMsg" class="err" role="status"></div>
 
 <div class="grid">

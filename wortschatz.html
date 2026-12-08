@@ -211,9 +211,18 @@ kbd.hk{display:none}
 <body>
 <div class="wrap">
 <header>
-  <div><a href="index.html">← Grammatik-Drills</a><h1>Wortschatz</h1></div>
+  <div><a id="pageLink" href="index.html">← Grammatik-Drills</a><h1>Wortschatz</h1></div>
   <div class="sync"><span id="info">Lade…</span><button class="btn small" id="syncBtn" type="button">Sync</button></div>
 </header>
+<script>
+/* Link to the sibling page via the page's own address, so it also works on preview
+   sites (htmlpreview.github.io/?…/FROM, raw.githack.com/…/FROM) and local files. */
+(function () {
+  var a = document.getElementById("pageLink"), from = "wortschatz.html", to = "index.html";
+  var h = location.href.split("#")[0], i = h.lastIndexOf(from);
+  if (a && i >= 0) a.href = h.slice(0, i) + to + h.slice(i + from.length);
+})();
+</script>
 <div id="msg" class="err" role="status"></div>
 <main id="view" aria-live="polite"></main>
 <footer>
@@ -839,7 +848,7 @@ Kopf hoch!	Chin up!		Ermutigung, wenn jemand traurig ist.	Du hast die Stelle nic
 </script>
 <script>
 {
-const BUILD = "8.12. 10:55 (Erdfarben)";
+const BUILD = "8.12. 11:05";
 const RAW = "https://raw.githubusercontent.com/hp-t00ls/auf_deutsch_bitte.../main/";
 const FILES = {words: "vocab_words.tsv", cases: "vocab_cases.tsv", expr: "vocab_expressions.tsv"};
 const BATCH = 50, ROUND = 10, MASTER = 4, MC_CAP = 2, REVIEW_MAX = 15;
