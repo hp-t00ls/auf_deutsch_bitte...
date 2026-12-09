@@ -1,0 +1,21 @@
+{
+  "name": "Auf Deutsch, bitte",
+  "short_name": "Deutsch",
+  "description": "Wortschatz, Fälle und Grammatik-Drills – Daten und Code kommen aus GitHub.",
+  "lang": "de",
+  "start_url": "./wortschatz.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#16121a",
+  "theme_color": "#16121a",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Wortschatz", "url": "./wortschatz.html", "icons": [{"src": "icon-192.png", "sizes": "192x192"}]},
+    {"name": "Grammatik-Drills", "url": "./index.html", "icons": [{"src": "icon-192.png", "sizes": "192x192"}]}
+  ]
+}

@@ -63,3 +63,7 @@ Give Claude your raw material in any form: course handouts, word lists, photos o
 ## Audio
 
 `.github/workflows/audio.yml` runs `tools/make_audio.py` whenever a `vocab_*.tsv` file changes. It records every word, example sentence, case sentence and expression with the Piper voice „Thorsten“ (German, high quality) and commits the MP3s plus `audio/index.json` to `audio/`. Only new or changed texts are recorded, and files for deleted rows are removed. The app plays these recordings and falls back to the device voice for texts that aren't recorded yet. You can also start the job by hand: GitHub → Actions → *Generate audio* → *Run workflow*.
+
+## Installed app
+
+The repo is a small installable web app (PWA): `manifest.webmanifest`, `sw.js` and the icons. Hosted with GitHub Pages (Settings → Pages → Deploy from a branch → `claude/phone-app`, folder `/`), it can be added to the home screen. On every start with internet, and on **Sync**, it loads the newest pages, word lists and audio index from GitHub, and it keeps a copy for offline use (recordings are saved once played).
