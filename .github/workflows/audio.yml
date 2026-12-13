@@ -9,6 +9,7 @@ on:
   push:
     paths:
       - "vocab_*.tsv"
+      - "months/*/vocab_*.tsv"
       - "tools/make_audio.py"
       - ".github/workflows/audio.yml"
   workflow_dispatch:

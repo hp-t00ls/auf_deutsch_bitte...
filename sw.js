@@ -3,7 +3,7 @@
      online), cached copy when offline.
    - Recordings (mp3): cached after the first play, so they work offline too. */
 const SHELL = "adb-shell-v1", AUDIO = "adb-audio-v1";
-const PRECACHE = ["./", "./wortschatz.html", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
+const PRECACHE = ["./", "./wortschatz.html", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./b1c1_corpus.tsv", "./sentence_corpus.tsv", "./plural_nouns.tsv"];
 
 self.addEventListener("install", e => {
   self.skipWaiting();

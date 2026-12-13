@@ -39,15 +39,17 @@ def read_tsv(name):
 
 def collect():
     texts = []
-    for r in read_tsv("vocab_words.tsv"):
-        if r.get("german") and r.get("english"):
-            texts += [r["german"], r.get("example_de", "")]
-    for r in read_tsv("vocab_cases.tsv"):
-        if r.get("sentence") and r.get("answer") and "___" in r["sentence"]:
-            texts.append(r["sentence"].replace("___", r["answer"], 1))
-    for r in read_tsv("vocab_expressions.tsv"):
-        if r.get("german") and r.get("english"):
-            texts += [r["german"], r.get("example_de", "")]
+    roots = [Path(".")] + sorted(p for p in Path("months").glob("*") if p.is_dir())
+    for root in roots:
+        for r in read_tsv(root / "vocab_words.tsv"):
+            if r.get("german") and r.get("english"):
+                texts += [r["german"], r.get("example_de", "")]
+        for r in read_tsv(root / "vocab_cases.tsv"):
+            if r.get("sentence") and r.get("answer") and "___" in r["sentence"]:
+                texts.append(r["sentence"].replace("___", r["answer"], 1))
+        for r in read_tsv(root / "vocab_expressions.tsv"):
+            if r.get("german") and r.get("english"):
+                texts += [r["german"], r.get("example_de", "")]
     texts += EXTRAS
     seen, out = set(), []
     for t in texts:
