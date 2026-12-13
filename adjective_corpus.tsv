@@ -1,0 +1,49 @@
+level	topic	german	english
+B1	Arbeit	{Frischer|frisch|Adjektiv-stark|Nom|m|ohne Artikel zeigt das Adjektiv den Kasus: Nominativ maskulin -er} Kaffee steht für die Kollegen schon in der Küche bereit.	Fresh coffee is already waiting for the colleagues in the kitchen.
+B1	Alltag	{Gute|gut|Adjektiv-stark|Nom|f|ohne Artikel: Nominativ feminin -e} Laune ist ansteckend, besonders an einem langen Montagmorgen.	A good mood is contagious, especially on a long Monday morning.
+B1	Gesundheit	{Kaltes|kalt|Adjektiv-stark|Nom|n|ohne Artikel: Nominativ neutral -es} Wasser hilft manchmal mehr als jede Kopfschmerztablette.	Cold water sometimes helps more than any headache pill.
+B2	Arbeit	{Erfahrene|erfahren|Adjektiv-stark|Nom|pl|ohne Artikel: Nominativ Plural -e} Mitarbeiter werden in unserer Branche händeringend gesucht.	Experienced staff are desperately sought in our industry.
+B1	Essen	Zum Frühstück trinke ich nur {schwarzen|schwarz|Adjektiv-stark|Akk|m|ohne Artikel: Akkusativ maskulin -en} Tee ohne Zucker.	For breakfast I only drink black tea without sugar.
+B2	Arbeit	Für dieses Projekt brauchen wir {schnelle|schnell|Adjektiv-stark|Akk|f|ohne Artikel: Akkusativ feminin -e} Unterstützung aus der IT-Abteilung.	For this project we need quick support from the IT department.
+B1	Reisen	Wir hatten im Urlaub fast jeden Tag {schönes|schön|Adjektiv-stark|Akk|n|ohne Artikel: Akkusativ neutral -es} Wetter.	We had nice weather almost every day on holiday.
+B1	Arbeit	Die Firma sucht {neue|neu|Adjektiv-stark|Akk|pl|ohne Artikel: Akkusativ Plural -e} Räume, weil das Team stark gewachsen ist.	The company is looking for new premises because the team has grown a lot.
+B1	Freizeit	Bei {starkem|stark|Adjektiv-stark|Dat|m|bei + Dativ, ohne Artikel: Dativ maskulin -em} Wind fällt der Ausflug mit dem Boot leider aus.	In strong wind the boat trip is unfortunately cancelled.
+B2	Soziales	Mit {großer|groß|Adjektiv-stark|Dat|f|mit + Dativ, ohne Artikel: Dativ feminin -er} Freude haben wir Ihre Einladung zur Hochzeit angenommen.	We accepted your wedding invitation with great pleasure.
+B2	Alltag	Nach {langem|lang|Adjektiv-stark|Dat|n|nach + Dativ, ohne Artikel: Dativ neutral -em} Warten hat endlich jemand von der Hotline abgehoben.	After a long wait, someone at the hotline finally picked up.
+B2	Reisen	Mit {kleinen|klein|Adjektiv-stark|Dat|pl|mit + Dativ, ohne Artikel: Dativ Plural -en} Kindern ist eine Fernreise oft anstrengender als gedacht.	With small children a long-haul trip is often more tiring than expected.
+B2	Freizeit	Trotz {starken|stark|Adjektiv-stark|Gen|m|trotz + Genitiv, ohne Artikel: Genitiv maskulin -en (das Nomen zeigt schon -s)} Regens fand das Konzert im Freien statt.	Despite heavy rain the concert took place outdoors.
+C1	Gesundheit	Die Patientin musste sich wegen {akuter|akut|Adjektiv-stark|Gen|f|wegen + Genitiv, ohne Artikel: Genitiv feminin -er} Atemnot sofort hinlegen.	The patient had to lie down at once because of acute shortness of breath.
+B2	Freizeit	Trotz {schlechten|schlecht|Adjektiv-stark|Gen|n|trotz + Genitiv, ohne Artikel: Genitiv neutral -en (das Nomen zeigt schon -s)} Wetters war die Wanderung ein voller Erfolg.	Despite bad weather the hike was a complete success.
+C1	Umwelt	Die Bürgerinitiative fordert den Schutz {alter|alt|Adjektiv-stark|Gen|pl|Genitivattribut ohne Artikel: Genitiv Plural -er} Bäume im Stadtpark.	The citizens' initiative demands the protection of old trees in the city park.
+B1	Arbeit	Der {neue|neu|Adjektiv-schwach|Nom|m|nach bestimmtem Artikel: Nominativ maskulin -e} Kollege aus Hamburg fängt am Montag an.	The new colleague from Hamburg starts on Monday.
+B2	Wohnen	Die {aktuelle|aktuell|Adjektiv-schwach|Nom|f|nach bestimmtem Artikel: Nominativ feminin -e} Lage auf dem Wohnungsmarkt ist für Studierende schwierig.	The current situation on the housing market is difficult for students.
+B1	Alltag	Das {kleine|klein|Adjektiv-schwach|Nom|n|nach bestimmtem Artikel: Nominativ neutral -e} Café an der Ecke hat leider zugemacht.	The little café on the corner has sadly closed.
+B1	Alltag	Die {neuen|neu|Adjektiv-schwach|Nom|pl|nach bestimmtem Artikel im Plural: immer -en} Regeln gelten ab dem ersten Januar.	The new rules apply from the first of January.
+B1	Arbeit	Hast du den {letzten|letzt|Adjektiv-schwach|Akk|m|nach bestimmtem Artikel: Akkusativ maskulin -en} Bericht schon an die Chefin geschickt?	Have you already sent the latest report to the boss?
+B1	Soziales	Wir haben die {ganze|ganz|Adjektiv-schwach|Akk|f|nach bestimmtem Artikel: Akkusativ feminin -e} Nacht über die Zukunft diskutiert.	We discussed the future all night long.
+B1	Einkaufen	Kannst du mir das {rote|rot|Adjektiv-schwach|Akk|n|nach bestimmtem Artikel: Akkusativ neutral -e} Kleid aus dem Schaufenster zeigen?	Can you show me the red dress from the shop window?
+B1	Wohnen	Ich habe die {alten|alt|Adjektiv-schwach|Akk|pl|nach bestimmtem Artikel im Plural: immer -en} Unterlagen endlich aussortiert.	I finally sorted out the old documents.
+B1	Arbeit	Mit dem {neuen|neu|Adjektiv-schwach|Dat|m|nach bestimmtem Artikel im Dativ: immer -en} Vertrag bin ich insgesamt sehr zufrieden.	Overall I am very happy with the new contract.
+B1	Alltag	In der {nächsten|nächst|Adjektiv-schwach|Dat|f|nach bestimmtem Artikel im Dativ: immer -en} Woche habe ich leider keine Zeit für ein Treffen.	Next week I unfortunately have no time for a meeting.
+B2	Arbeit	Seit dem {letzten|letzt|Adjektiv-schwach|Dat|n|nach bestimmtem Artikel im Dativ: immer -en} Gespräch hat sich die Stimmung im Team verbessert.	Since the last conversation the mood in the team has improved.
+B1	Wohnen	Mit den {neuen|neu|Adjektiv-schwach|Dat|pl|nach bestimmtem Artikel im Dativ: immer -en} Nachbarn verstehen wir uns hervorragend.	We get on brilliantly with the new neighbours.
+B1	Alltag	Am Ende des {langen|lang|Adjektiv-schwach|Gen|m|nach bestimmtem Artikel im Genitiv: immer -en} Tages waren alle völlig erschöpft.	At the end of the long day everyone was completely exhausted.
+B2	Politik	Die Ergebnisse der {letzten|letzt|Adjektiv-schwach|Gen|f|nach bestimmtem Artikel im Genitiv: immer -en} Umfrage wurden heute veröffentlicht.	The results of the latest survey were published today.
+B1	Reisen	Wegen des {schlechten|schlecht|Adjektiv-schwach|Gen|n|nach bestimmtem Artikel im Genitiv: immer -en} Wetters wurde der Flug gestrichen.	Because of the bad weather the flight was cancelled.
+C1	Wirtschaft	Die Interessen der {kleinen|klein|Adjektiv-schwach|Gen|pl|nach bestimmtem Artikel im Genitiv: immer -en} Unternehmen werden in der Debatte oft übersehen.	The interests of small businesses are often overlooked in the debate.
+B1	Wohnen	Ein {guter|gut|Adjektiv-gemischt|Nom|m|nach ein (ohne Endung) zeigt das Adjektiv den Kasus: Nominativ maskulin -er} Freund hat mir beim Umzug geholfen.	A good friend helped me with the move.
+B1	Arbeit	Eine {kurze|kurz|Adjektiv-gemischt|Nom|f|nach eine: Nominativ feminin -e} Pause würde uns allen guttun.	A short break would do us all good.
+B1	Alltag	Mein {altes|alt|Adjektiv-gemischt|Nom|n|nach mein (ohne Endung) zeigt das Adjektiv den Kasus: Nominativ neutral -es} Fahrrad steht seit Monaten im Keller.	My old bike has been in the cellar for months.
+B1	Soziales	Meine {besten|best|Adjektiv-gemischt|Nom|pl|nach meine/keine im Plural: immer -en} Freunde wohnen inzwischen alle in anderen Städten.	My best friends now all live in other cities.
+B2	Arbeit	Wir suchen einen {erfahrenen|erfahren|Adjektiv-gemischt|Akk|m|nach einen: Akkusativ maskulin -en} Projektleiter für unser Team in Berlin.	We are looking for an experienced project manager for our team in Berlin.
+B1	Arbeit	Sie hat eine {spannende|spannend|Adjektiv-gemischt|Akk|f|nach eine: Akkusativ feminin -e} Stelle bei einem Start-up gefunden.	She found an exciting job at a start-up.
+B1	Wohnen	Ich habe ein {günstiges|günstig|Adjektiv-gemischt|Akk|n|nach ein (ohne Endung) zeigt das Adjektiv den Kasus: Akkusativ neutral -es} Zimmer in der Nähe der Uni gefunden.	I found a cheap room near the university.
+B2	Alltag	Er hat keine {neuen|neu|Adjektiv-gemischt|Akk|pl|nach keine im Plural: immer -en} Informationen zu dem Unfall bekommen.	He didn't get any new information about the accident.
+B2	Soziales	In einem {ruhigen|ruhig|Adjektiv-gemischt|Dat|m|nach einem im Dativ: immer -en} Moment konnte ich endlich mit ihr sprechen.	In a quiet moment I was finally able to talk to her.
+B2	Arbeit	Nach einer {langen|lang|Adjektiv-gemischt|Dat|f|nach einer im Dativ: immer -en} Diskussion haben wir uns schließlich geeinigt.	After a long discussion we finally reached an agreement.
+B1	Alltag	Mit meinem {neuen|neu|Adjektiv-gemischt|Dat|n|nach meinem im Dativ: immer -en} Handy kann ich endlich gute Fotos machen.	With my new phone I can finally take good photos.
+B2	Arbeit	Er spricht oft mit seinen {ehemaligen|ehemalig|Adjektiv-gemischt|Dat|pl|nach seinen im Dativ: immer -en} Kollegen über die alten Zeiten.	He often talks with his former colleagues about the old days.
+B2	Verwaltung	Trotz eines {kleinen|klein|Adjektiv-gemischt|Gen|m|nach eines im Genitiv: immer -en} Fehlers wurde der Antrag genehmigt.	Despite a small mistake the application was approved.
+C1	Politik	Die Folgen einer {falschen|falsch|Adjektiv-gemischt|Gen|f|nach einer im Genitiv: immer -en} Entscheidung können wir jetzt nicht mehr ändern.	We can no longer change the consequences of a wrong decision.
+B1	Reisen	Wegen eines {technischen|technisch|Adjektiv-gemischt|Gen|n|nach eines im Genitiv: immer -en} Problems verspätet sich der Zug um zwanzig Minuten.	Because of a technical problem the train is twenty minutes late.
+C1	Arbeit	Die Aussagen ihrer {früheren|früher|Adjektiv-gemischt|Gen|pl|nach ihrer im Genitiv: immer -en} Mitarbeiter widersprechen sich teilweise.	The statements of her former employees partly contradict each other.
