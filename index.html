@@ -63,7 +63,7 @@ select{min-height:44px;font-size:16px;border-radius:10px;border:1px solid var(--
 .big{font:600 clamp(32px,8vw,46px)/1.1 "Barlow Semi Condensed",sans-serif;letter-spacing:-.01em;margin:4px 0 6px}
 .gap{display:inline-block;min-width:4.2em;border-bottom:3px solid var(--mute);padding:0 4px;text-align:center;line-height:1.2}
 .gap i{font-style:normal;font-size:.62em;color:var(--mute);font-weight:500}
-.gap .nh{color:var(--ink);opacity:.75;white-space:nowrap}
+.sent .nh{color:var(--mute);font-size:.8em;white-space:nowrap}
 .hintbox{margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--bg);border:1px dashed var(--line);font-size:15px}
 .hintbox p{margin:2px 0}
 .hintbox .c-Nom{color:var(--nom)}.hintbox .c-Akk{color:var(--akk)}.hintbox .c-Dat{color:var(--dat)}.hintbox .c-Gen{color:var(--gen)}
@@ -480,11 +480,6 @@ function pick() {
 
 function gapHtml(it, filled) {
   if (filled) return `<span class="gap filled" style="color:${CASE_COL[it.case] || "var(--ink)"}">${esc(it.answers[0])}</span>`;
-  // Lücken: base word + the noun it belongs to in the nominative, e.g. "ein (das Café)"
-  if (it.mode === "gaps" && it.noun) {
-    const n = it.noun.replace(/^Bezugswort: /, "→ ");
-    return `<span class="gap"><i>${it.type === "n-Deklination" ? esc(n) : `${esc(it.base)} <span class="nh">(${esc(n)})</span>`}</i></span>`;
-  }
   return `<span class="gap">${it.base ? `<i>${esc(it.base)}</i>` : "&nbsp;"}</span>`;
 }
 function showHint() {
@@ -508,7 +503,9 @@ function renderCard(filled) {
   const seen = r ? `${r.c}/${r.n} richtig` : "neu";
   if (it.mode === "gaps") {
     $("tag").innerHTML = `<b>${esc(it.level)}</b><span>${esc(it.topic)}</span><span class="count">${seen}</span>`;
-    $("prompt").innerHTML = `<p class="sent">${esc(it.before)}${gapHtml(it, filled)}${esc(it.after)}</p><p class="en">${esc(it.english)}</p>`;
+    // the noun this gap belongs to, in the nominative, at the end of the sentence: "… Film? (der Film)"
+    const nh = it.noun ? ` <span class="nh">(${esc(it.noun.replace(/^Bezugswort: /, "→ "))})</span>` : "";
+    $("prompt").innerHTML = `<p class="sent">${esc(it.before)}${gapHtml(it, filled)}${esc(it.after)}${nh}</p><p class="en">${esc(it.english)}</p>`;
   } else if (it.mode === "sent") {
     $("tag").innerHTML = `<b>${esc(it.trigger)}</b><span>${esc(it.ttype)}</span><span class="count">${seen}</span>`;
     const en = (ui.enFirst || filled) ? `<p class="en">${esc(it.english)}</p>` : "";
