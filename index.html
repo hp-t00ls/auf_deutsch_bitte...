@@ -63,6 +63,10 @@ select{min-height:44px;font-size:16px;border-radius:10px;border:1px solid var(--
 .big{font:600 clamp(32px,8vw,46px)/1.1 "Barlow Semi Condensed",sans-serif;letter-spacing:-.01em;margin:4px 0 6px}
 .gap{display:inline-block;min-width:4.2em;border-bottom:3px solid var(--mute);padding:0 4px;text-align:center;line-height:1.2}
 .gap i{font-style:normal;font-size:.62em;color:var(--mute);font-weight:500}
+.gap .nh{color:var(--ink);opacity:.75;white-space:nowrap}
+.hintbox{margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--bg);border:1px dashed var(--line);font-size:15px}
+.hintbox p{margin:2px 0}
+.hintbox .c-Nom{color:var(--nom)}.hintbox .c-Akk{color:var(--akk)}.hintbox .c-Dat{color:var(--dat)}.hintbox .c-Gen{color:var(--gen)}
 .gap.filled{border-color:currentColor;font-weight:600}
 .en{color:var(--mute);margin:0 0 4px;font-size:16px}
 .hint{display:inline-flex;flex-wrap:wrap;gap:6px;margin:8px 0 0;font-size:14px}
@@ -148,8 +152,10 @@ footer code{overflow-wrap:anywhere}
     </form>
     <div class="keys" id="keys">
       <button class="key" type="button" data-k="ä">ä</button><button class="key" type="button" data-k="ö">ö</button><button class="key" type="button" data-k="ü">ü</button><button class="key" type="button" data-k="ß">ß</button>
+      <button class="btn small" id="hintBtn" type="button">Hinweis</button>
       <button class="btn small" id="skipBtn" type="button">Weiß nicht</button>
     </div>
+    <div class="hintbox" id="hintBox" hidden></div>
     <div class="fb" id="fb"></div>
   </section>
   <div class="sess"><span id="sessScore">Heute: 0 / 0</span><span id="sessStreak"></span></div>
@@ -242,6 +248,112 @@ function parseTsv(text) {
 
 function hash(s) { let h = 5381; for (const c of s) h = (h * 33 + c.codePointAt(0)) >>> 0; return h.toString(36); }
 
+/* Lücken helpers: nominative noun hint + case/ending hint. Shared by the page (pasted in) and the node test. */
+const NOM_ART = {m: "der", f: "die", n: "das", pl: "die"};
+const DET_TYPES = ["Artikel", "Possessiv", "Demonstrativ"];
+const isAdj = type => /^Adjektiv/.test(type);
+function tokenize(src, MARK) {
+  // stream of {mark:true, f:[word,base,type,case,gn,why], k} | {word} | {punct}
+  const out = []; let last = 0, k = 0;
+  const push = txt => { for (const m of txt.matchAll(/([\p{L}\p{M}\p{N}₀-₉'’-]+)|([.,;:!?–—])/gu)) out.push(m[1] ? {word: m[1]} : {punct: m[2]}); };
+  for (const m of src.matchAll(MARK)) { push(src.slice(last, m.index)); out.push({mark: true, f: m.slice(1).map(x => x.trim()), k: k++}); last = m.index + m[0].length; }
+  push(src.slice(last));
+  return out;
+}
+const isNounWord = w => /^[A-ZÄÖÜ]/.test(w);
+function nominative(word, cs, gn) {
+  // Undo the Dativ-Plural -n and the Genitiv -(e)s so the hint shows the nominative.
+  if (gn === "pl" && cs === "Dat") {
+    if (/(er|el)n$/.test(word)) return word.slice(0, -1);                                   // Schülern -> Schüler
+    if (/[^aeiouäöü]en$/.test(word) && !/(ung|heit|keit|schaft|ion|tät|ent|ist|ant)en$|innen$/.test(word)) return word.slice(0, -1); // Freunden -> Freunde
+  }
+  if ((gn === "m" || gn === "n") && cs === "Gen") {
+    if (/(s|ß|z|x)es$/.test(word)) return word.slice(0, -2);   // Hauses -> Haus
+    if (/[^s]s$/.test(word)) return word.slice(0, -1);          // Films -> Film
+  }
+  return word;
+}
+function nounHint(tokens, k) {
+  const i = tokens.findIndex(t => t.mark && t.k === k), me = tokens[i].f;
+  const [ , base, type, cs, gn] = me;
+  if (type === "n-Deklination") return `${NOM_ART[gn]} ${base}`;
+  if ((DET_TYPES.includes(type) || isAdj(type)) && NOM_ART[gn]) {
+    for (let j = i + 1; j < tokens.length; j++) {
+      const t = tokens[j];
+      if (t.punct) return "";
+      if (t.mark) { if (t.f[2] === "n-Deklination") return `${NOM_ART[gn]} ${t.f[1]}`; if (isAdj(t.f[2])) continue; return ""; }
+      if (isNounWord(t.word)) return `${NOM_ART[gn]} ${nominative(t.word, cs, gn)}`;
+    }
+    return "";
+  }
+  if (type === "Relativpronomen" && NOM_ART[gn]) {
+    let j = i - 1;
+    while (j >= 0 && !tokens[j].punct) j--;                     // back to the comma before the relative clause
+    for (j = j - 1; j >= 0; j--) {
+      const t = tokens[j];
+      if (t.punct) break;
+      if (t.mark && t.f[2] === "n-Deklination") return `Bezugswort: ${NOM_ART[gn]} ${t.f[1]}`;
+      if (t.word && isNounWord(t.word)) {
+        const det = j > 0 ? tokens[j - 1] : null;                  // article right before the noun?
+        if (det && det.mark && ["Artikel", "Possessiv", "Demonstrativ"].includes(det.f[2])) return `Bezugswort: ${NOM_ART[gn]} ${nominative(t.word, det.f[3], gn)}`;
+        return `Bezugswort: ${t.word} (${gn === "pl" ? "Plural" : {m: "maskulin", f: "feminin", n: "neutrum"}[gn]})`;
+      }
+    }
+  }
+  return "";
+}
+/* ---- Hinweis: case + ending rule, without giving away the answer ---- */
+const CASE_NAME = {Nom: "Nominativ", Akk: "Akkusativ", Dat: "Dativ", Gen: "Genitiv"};
+const GN_NAME = {m: "maskulin Sg.", f: "feminin Sg.", n: "neutrum Sg.", pl: "Plural"};
+const DER_END = {Nom: {m: "er", f: "e", n: "es", pl: "e"}, Akk: {m: "en", f: "e", n: "es", pl: "e"}, Dat: {m: "em", f: "er", n: "em", pl: "en"}, Gen: {m: "es", f: "er", n: "es", pl: "er"}};
+const DEF_ART = {Nom: {m: "der", f: "die", n: "das", pl: "die"}, Akk: {m: "den", f: "die", n: "das", pl: "die"}, Dat: {m: "dem", f: "der", n: "dem", pl: "den"}, Gen: {m: "des", f: "der", n: "des", pl: "der"}};
+const EIN_WORDS = /^(ein|kein|mein|dein|sein|ihr|unser|euer|Ihr)$/i;
+const DIES_WORDS = /^(dies|jed|jen|welch|all|manch|solch)(er|e|es)?$/i;
+const einEnd = (cs, gn) => (cs === "Nom" && (gn === "m" || gn === "n")) || (cs === "Akk" && gn === "n") ? "" : DER_END[cs][gn];
+function adjEnd(kind, cs, gn) {
+  if (kind === "stark") return cs === "Gen" && (gn === "m" || gn === "n") ? "en" : DER_END[cs][gn];
+  return ((cs === "Nom" && gn !== "pl") || (cs === "Akk" && (gn === "f" || gn === "n"))) ? "e" : "en";   // schwach
+}
+function gemischtEnd(cs, gn) { // after ein-word
+  if (cs === "Nom" && gn === "m") return "er";
+  if ((cs === "Nom" || cs === "Akk") && gn === "n") return "es";
+  if ((cs === "Nom" || cs === "Akk") && gn === "f") return "e";
+  return "en";
+}
+const stem = w => w.replace(/(en|er|es|em|e)$/, "");
+function gapHint(tokens, k) {
+  const i = tokens.findIndex(t => t.mark && t.k === k);
+  const [word, base, type, cs, gn, why] = tokens[i].f;
+  const parts = [`<b class="c-${cs}">${CASE_NAME[cs]}</b>`];
+  if (GN_NAME[gn]) parts.push(GN_NAME[gn]);
+  let rule = "";
+  const low = (word || "").toLowerCase();
+  if (type === "Artikel" || type === "Possessiv" || type === "Demonstrativ") {
+    if (/^der$/i.test(base) && DEF_ART[cs] && DEF_ART[cs][gn] === low) rule = `bestimmter Artikel: ${CASE_NAME[cs]} ${GN_NAME[gn]} → Signal-Endung -${DER_END[cs][gn]}`;
+    else if (EIN_WORDS.test(base) && DER_END[cs] && (base.toLowerCase().replace(/er$/, "") === "eu" ? false : true)) {
+      const e = einEnd(cs, gn), form = (base + e).toLowerCase();
+      if (form === low) rule = e ? `ein-Wort (${base}…) wie der-Artikel → Endung -${e}` : `ein-Wort im ${CASE_NAME[cs]} ${GN_NAME[gn]}: keine Endung`;
+    } else if (DIES_WORDS.test(base) && DER_END[cs]) {
+      const st = base.replace(/(er|e|es)$/i, ""), e = DER_END[cs][gn];
+      if ((st + e).toLowerCase() === low) rule = `der-Wort (${st}-) wie der-Artikel → Endung -${e}`;
+    }
+  } else if (isAdj(type)) {
+    let det = null;
+    for (let j = i - 1; j >= 0; j--) { const t = tokens[j]; if (t.punct) break; if (t.mark && isAdj(t.f[2])) continue; det = t; break; }
+    const dw = det ? (det.mark ? det.f[1] : det.word) : "";
+    const labelled = (/^Adjektiv-(schwach|gemischt|stark)$/.exec(type) || [])[1];
+    const inferred = det && det.mark && ["Artikel", "Possessiv", "Demonstrativ"].includes(det.f[2]) ? (EIN_WORDS.test(det.f[1]) ? "gemischt" : "schwach") : (det && /^(der|die|das|dem|den|des|dies\w*|jed\w*|all\w*)$/i.test(det.word || "") ? "schwach" : det && EIN_WORDS.test((det.word || "").replace(/(e|en|em|er|es)$/, "")) ? "gemischt" : "stark");
+    const kind = labelled || inferred;
+    const e = kind === "schwach" ? adjEnd("schwach", cs, gn) : kind === "gemischt" ? gemischtEnd(cs, gn) : adjEnd("stark", cs, gn);
+    const label = {schwach: "nach der-Wort (schwach)", gemischt: "nach ein-Wort (gemischt)", stark: "ohne Artikel (stark): das Adjektiv zeigt den Fall"}[kind];
+    if ((stem(base) + e).toLowerCase() === low || (base + e).toLowerCase() === low) rule = `Adjektiv ${label} → Endung -${e}`;
+  } else if (type === "n-Deklination") rule = "n-Deklination: außer im Nominativ Singular Endung -(e)n" + (cs === "Gen" && /ns$/.test(word) ? " (Genitiv: -ns)" : "");
+  else if (type === "Relativpronomen") rule = "Relativpronomen: Genus/Zahl vom Bezugswort, Fall aus dem Nebensatz";
+  else if (type === "Pronomen" || type === "Reflexiv") rule = type === "Reflexiv" ? "Reflexivpronomen" : "Personalpronomen";
+  const whyOk = why && !new RegExp(`(^|[^\\p{L}])${word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}([^\\p{L}]|$)`, "iu").test(why);
+  return {head: parts.join(" · "), rule, why: whyOk ? why : ""};
+}
+
 function buildGaps(text, errs) {
   const out = [];
   for (const r of parseTsv(text).rows) {
@@ -249,6 +361,7 @@ function buildGaps(text, errs) {
     const marks = [...src.matchAll(MARK)];
     if (!marks.length) { errs.push(`b1c1 Zeile ${r._line}: keine {…}-Markierung`); continue; }
     const plain = src.replace(MARK, (m, w) => w);
+    const toks = tokenize(src, MARK);
     const bad = [];
     const items = marks.map((m, k) => {
       const [word, base, type, cs, gn, reason] = m.slice(1).map(x => x.trim());
@@ -257,7 +370,8 @@ function buildGaps(text, errs) {
       if (!(gn in SLOT)) bad.push(`Genus „${gn}“`);
       return {id: "g" + hash(plain + "#" + k), mode: "gaps", before: src.slice(0, m.index).replace(MARK, (x, w) => w),
         after: src.slice(m.index + m[0].length).replace(MARK, (x, w) => w), base, answers: [word], type,
-        case: CASES[cs], gn, reason, level: r.level, topic: r.topic, english: r.english, full: plain};
+        case: CASES[cs], gn, reason, level: r.level, topic: r.topic, english: r.english, full: plain,
+        noun: nounHint(toks, k), hint: gapHint(toks, k)};
     });
     if (bad.length) { errs.push(`b1c1 Zeile ${r._line}: unbekannt ${bad.join(", ")}`); continue; }
     out.push(...items);
@@ -319,6 +433,7 @@ const saveProg = () => { store.set("adb.prog", prog); store.set("adb.slips", sli
 let ui = Object.assign({mode: "gaps", f: {gaps: {}, sent: {}, plural: {}}, enFirst: false, smart: true}, store.get("adb.ui", {}));
 const saveUi = () => store.set("adb.ui", ui);
 let sess = {n: 0, c: 0, streak: 0}, recent = [], cur = null, answered = false, onlySlips = false;
+let hintUsed = false;
 
 const FILTERS = {
   gaps: [["level", "Niveau", it => it.level], ["case", "Fall", it => it.case], ["type", "Wortart", it => it.type]],
@@ -365,7 +480,20 @@ function pick() {
 
 function gapHtml(it, filled) {
   if (filled) return `<span class="gap filled" style="color:${CASE_COL[it.case] || "var(--ink)"}">${esc(it.answers[0])}</span>`;
+  // Lücken: base word + the noun it belongs to in the nominative, e.g. "ein (das Café)"
+  if (it.mode === "gaps" && it.noun) {
+    const n = it.noun.replace(/^Bezugswort: /, "→ ");
+    return `<span class="gap"><i>${it.type === "n-Deklination" ? esc(n) : `${esc(it.base)} <span class="nh">(${esc(n)})</span>`}</i></span>`;
+  }
   return `<span class="gap">${it.base ? `<i>${esc(it.base)}</i>` : "&nbsp;"}</span>`;
+}
+function showHint() {
+  if (!cur || answered || cur.mode !== "gaps" || !cur.hint) return;
+  hintUsed = true;
+  const h = cur.hint;
+  $("hintBox").innerHTML = `<p>${h.head}</p>${h.rule ? `<p>${esc(h.rule)}</p>` : ""}${h.why ? `<p class="why"><b>Grund:</b> ${esc(h.why)}</p>` : ""}`;
+  $("hintBox").hidden = false; $("hintBtn").hidden = true;
+  if ($("ans") && matchMedia("(pointer:fine)").matches) $("ans").focus({preventScroll: true});
 }
 
 function renderCard(filled) {
@@ -455,7 +583,7 @@ function grade(user, gaveUp) {
   let h = ok ? `<p class="verdict ok">Richtig!</p>` : `<p class="verdict bad">${gaveUp ? "Lösung" : "Leider falsch"}${!gaveUp && user ? ` <span style="color:var(--mute);font-weight:500">(du: ${esc(norm(user))})</span>` : ""}</p>`;
   notes.forEach(n => h += `<p class="note">${esc(n)}</p>`);
   if (it.mode === "gaps") {
-    h += `<p><b style="color:${CASE_COL[it.case]}">${esc(it.answers[0])}</b> · ${esc(describe(it))}</p><p class="why"><b>Grund:</b> ${esc(it.reason)}</p>`;
+    h += `<p><b style="color:${CASE_COL[it.case]}">${esc(it.answers[0])}</b> · ${esc(describe(it))}${hintUsed ? ` <span style="color:var(--mute)">(mit Hinweis)</span>` : ""}</p>${it.hint && it.hint.rule ? `<p class="why"><b>Regel:</b> ${esc(it.hint.rule)}</p>` : ""}<p class="why"><b>Grund:</b> ${esc(it.reason)}</p>`;
   } else if (it.mode === "sent") {
     h += `<p><b style="color:${CASE_COL[it.case]}">${esc(it.case)}</b> ← ${esc(it.trigger)} (${esc(it.ttype)})</p>`;
     if (it.answers.length > 1) h += `<p class="why">Beide Formen sind korrekt: ${it.answers.map(esc).join(" / ")}</p>`;
@@ -463,7 +591,7 @@ function grade(user, gaveUp) {
     h += `<p><b style="color:var(--warn)">die ${esc(it.answers[0])}</b></p><p class="why"><b>Regel:</b> ${esc(PLURAL_RULES[it.pattern][1])}</p>`;
   }
   $("fb").innerHTML = h; $("fb").classList.add("on");
-  $("ans").readOnly = true; $("goBtn").textContent = "Weiter"; $("skipBtn").hidden = true;
+  $("ans").readOnly = true; $("goBtn").textContent = "Weiter"; $("skipBtn").hidden = true; $("hintBtn").hidden = true;
   $("goBtn").focus({preventScroll: true});
   renderSess(); renderStats();
 }
@@ -472,6 +600,7 @@ function next() {
   cur = pick(); answered = false;
   $("fb").classList.remove("on"); $("fb").innerHTML = "";
   $("ans").value = ""; $("ans").readOnly = false; $("goBtn").textContent = "Prüfen"; $("skipBtn").hidden = false;
+  hintUsed = false; $("hintBox").hidden = true; $("hintBox").innerHTML = ""; $("hintBtn").hidden = !(cur && cur.mode === "gaps" && cur.hint);
   renderCard(false);
   if (cur && matchMedia("(pointer:fine)").matches) $("ans").focus({preventScroll: true});
 }
@@ -618,6 +747,7 @@ $("ansForm").addEventListener("submit", e => {
   grade(v, false);
 });
 $("skipBtn").addEventListener("click", () => { if (cur && !answered) grade("", true); });
+$("hintBtn").addEventListener("click", showHint);
 $("keys").addEventListener("pointerdown", e => { if (e.target.closest(".key")) e.preventDefault(); });
 $("keys").addEventListener("click", e => {
   const k = e.target.closest(".key"); if (!k || answered) return;
