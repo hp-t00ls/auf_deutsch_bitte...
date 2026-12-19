@@ -23,9 +23,9 @@ CONVEX_VIOLET = [(14, 44)]                        # add (86, 44) to do the same 
 def hexc(h):
     h = h.lstrip("#"); return tuple(int(h[i:i + 2], 16) / 255 for i in (0, 2, 4))
 
-def render(art_scale=0.80, rounded=True):
+def render(art_scale=0.80, rounded=True, background=True):
     scale = S * art_scale / 100
-    ox, oy = (S - 100 * scale) / 2, (S - 100 * scale) / 2 + 2 * scale
+    ox, oy = (S - 100 * scale) / 2, (S - 100 * scale) / 2 + (2 if background else -2.5) * scale   # no tile: centre the pretzel exactly
     P = lambda p: (ox + p[0] * scale, oy + p[1] * scale)
     surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, S, S); cr = cairo.Context(surf)
     cr.set_antialias(cairo.ANTIALIAS_BEST)
@@ -35,7 +35,8 @@ def render(art_scale=0.80, rounded=True):
         cr.arc(r, S - r, r, 1.5708, 3.1416); cr.arc(r, r, r, 3.1416, 4.7124); cr.close_path()
     else:
         cr.rectangle(0, 0, S, S)
-    cr.set_source_rgb(*hexc(BG)); cr.fill()
+    if background: cr.set_source_rgb(*hexc(BG)); cr.fill()
+    else: cr.new_path()                          # PC/desktop + browser tab: just the pretzel
     cr.set_line_width(ROPE_W * scale); cr.set_line_cap(cairo.LINE_CAP_ROUND); cr.set_line_join(cairo.LINE_JOIN_ROUND)
     # draw the bottom loop first so both ends rest on it; then amber, then blue (blue crosses over amber)
     for i in (1, 0, 2):
@@ -52,9 +53,9 @@ def save(img, size, path):
     img.resize((size, size), Image.LANCZOS).save(path)
 
 if __name__ == "__main__":
-    rounded, full, mask = render(0.80, True), render(0.80, False), render(0.64, False)
-    save(rounded, 512, f"{OUT}/icon-512.png")
-    save(rounded, 192, f"{OUT}/icon-192.png")
+    plain, full, mask = render(0.92, background=False), render(0.80, False), render(0.64, False)
+    save(plain, 512, f"{OUT}/icon-512.png")            # "any" icons (desktop app, browser tab): transparent
+    save(plain, 192, f"{OUT}/icon-192.png")
     save(mask, 512, f"{OUT}/icon-maskable-512.png")   # art inside the central safe zone
     save(full, 180, f"{OUT}/apple-touch-icon.png")
     print("done")
