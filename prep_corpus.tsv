@@ -1,0 +1,92 @@
+id	group	german	answer	prep	case	noun	english	why
+a01	Akkusativ	Wir gehen jeden Abend ___ Park spazieren.	durch den	durch	Akk	der Park	We walk through the park every evening.	durch + Akkusativ
+a02	Akkusativ	Das Geschenk ist ___ Lehrerin.	für die	für	Akk	die Lehrerin	The present is for the teacher.	für + Akkusativ
+a03	Akkusativ	Er ist mit dem Auto ___ Baum gefahren.	gegen den	gegen	Akk	der Baum	He drove his car into the tree.	gegen + Akkusativ
+a04	Akkusativ	Ich komme ___ Schlüssel nicht ins Haus.	ohne den	ohne	Akk	der Schlüssel	I can't get into the house without the key.	ohne + Akkusativ
+a05	Akkusativ	Die Kinder sitzen ___ Tisch herum.	um den	um	Akk	der Tisch	The children are sitting around the table.	um + Akkusativ
+a06	Akkusativ	Wir radeln die Straße ___.	entlang	entlang	Akk	die Straße	We cycle along the street.	entlang steht nach dem Nomen: die Straße entlang (+ Akkusativ)
+a07	Akkusativ	Wir kämpfen ___ Klimawandel.	gegen den	gegen	Akk	der Klimawandel	We fight against climate change.	gegen + Akkusativ
+a08	Akkusativ	Danke ___ Einladung!	für die	für	Akk	die Einladung	Thanks for the invitation!	danke für + Akkusativ
+a09	Akkusativ	Der Bus fährt ___ Tunnel.	durch den	durch	Akk	der Tunnel	The bus goes through the tunnel.	durch + Akkusativ
+a10	Akkusativ	Sie macht einen Spaziergang ___ See.	um den	um	Akk	der See	She takes a walk around the lake.	um + Akkusativ
+a11	Akkusativ	___ Kinder wäre das Haus sehr still.	ohne die	ohne	Akk	die Kinder (Pl.)	Without the children the house would be very quiet.	ohne + Akkusativ
+a12	Akkusativ	Ich habe ein Buch ___ Kind gekauft.	für das	für	Akk	das Kind	I bought a book for the child.	für + Akkusativ (gesprochen auch: fürs)
+a13	Akkusativ	Das Auto ist ___ Wand gefahren.	gegen die	gegen	Akk	die Wand	The car drove into the wall.	gegen + Akkusativ
+d01	Dativ	Sie fährt jeden Tag ___ Fahrrad zur Arbeit.	mit dem	mit	Dat	das Fahrrad	She rides to work by bike every day.	mit + Dativ (Verkehrsmittel)
+d02	Dativ	Er wohnt noch ___ Eltern.	bei den	bei	Dat	die Eltern (Pl.)	He still lives with his parents.	bei + Dativ (bei jemandem wohnen); Dativ Plural: den
+d03	Dativ	Ich lerne Deutsch ___ Jahr.	seit einem	seit	Dat	ein Jahr	I've been learning German for a year.	seit + Dativ: bis jetzt, Präsens im Deutschen
+d04	Dativ	Das ist ein Brief ___ Bank.	von der	von	Dat	die Bank	That is a letter from the bank.	von + Dativ
+d05	Dativ	___ Essen trinken wir einen Kaffee.	nach dem	nach	Dat	das Essen	After the meal we have a coffee.	nach + Dativ (zeitlich: danach)
+d06	Dativ	Die Apotheke liegt ___ Bahnhof.	gegenüber dem | gegenüber vom	gegenüber	Dat	der Bahnhof	The pharmacy is opposite the station.	gegenüber + Dativ (oft: gegenüber vom)
+d07	Dativ	Alle ___ Chef waren pünktlich.	außer dem	außer	Dat	der Chef	Everyone except the boss was on time.	außer + Dativ
+d08	Dativ	Dieser Wein kommt ___ Italien.	aus	aus	Dat	Italien	This wine comes from Italy.	aus + Dativ: Herkunft; Länder ohne Artikel
+d09	Dativ	Ich habe das Paket ___ Nachbarin bekommen.	von der	von	Dat	die Nachbarin	I got the parcel from the neighbour.	von + Dativ
+d10	Dativ	Wir sprechen ___ Kollegen über das Projekt.	mit den	mit	Dat	die Kollegen (Pl.)	We talk with the colleagues about the project.	mit + Dativ; Dativ Plural: den
+d11	Dativ	Er trinkt Wasser direkt ___ Flasche.	aus der	aus	Dat	die Flasche	He drinks water straight from the bottle.	aus + Dativ: aus etwas heraus
+d12	Dativ	Mein Bruder arbeitet ___ Siemens.	bei	bei	Dat	Siemens	My brother works at Siemens.	bei + Firma
+d13	Dativ	Was schenkst du ihr ___ Geburtstag?	zum | zu dem	zu	Dat	der Geburtstag	What are you giving her for her birthday?	zu + dem = zum
+d14	Dativ	Ich muss noch ___ Post.	zur | zu der	zu	Dat	die Post	I still have to go to the post office.	zu + der = zur
+g01	Genitiv	___ Regens bleiben wir zu Hause.	wegen des	wegen	Gen	der Regen	Because of the rain we're staying at home.	wegen + Genitiv (m/n: des …s)
+g02	Genitiv	___ Kälte gehen wir spazieren.	trotz der	trotz	Gen	die Kälte	Despite the cold we go for a walk.	trotz + Genitiv
+g03	Genitiv	___ Sitzung darf man nicht telefonieren.	während der	während	Gen	die Sitzung	During the meeting you're not allowed to make phone calls.	während + Genitiv
+g04	Genitiv	Die Bezahlung erfolgt ___ Woche.	innerhalb einer	innerhalb	Gen	eine Woche	Payment is made within a week.	innerhalb + Genitiv
+g05	Genitiv	Der Campingplatz liegt ___ Stadt.	außerhalb der	außerhalb	Gen	die Stadt	The campsite is outside the town.	außerhalb + Genitiv
+g06	Genitiv	___ Kaffees trinke ich heute Tee.	statt des | anstatt des	statt	Gen	der Kaffee	Instead of coffee I'm drinking tea today.	(an)statt + Genitiv
+g07	Genitiv	___ Urlaubs hat es nur geregnet.	während des	während	Gen	der Urlaub	It only rained during the holiday.	während + Genitiv (m/n: des …s)
+g08	Genitiv	Der Flug wurde ___ Sturms gestrichen.	wegen des	wegen	Gen	der Sturm	The flight was cancelled because of the storm.	wegen + Genitiv
+w01	Wechsel: wo?	Die Katze schläft ___ Sofa.	auf dem	auf	Dat	das Sofa	The cat is sleeping on the sofa.	wo? → Dativ (schlafen: keine Bewegung zum Ziel)
+w02	Wechsel: wo?	Das Bild hängt ___ Wand.	an der	an	Dat	die Wand	The picture is hanging on the wall.	wo? → Dativ (hängen, hing, gehangen)
+w03	Wechsel: wo?	Die Schuhe stehen ___ Bett.	unter dem	unter	Dat	das Bett	The shoes are under the bed.	wo? → Dativ (stehen)
+w04	Wechsel: wo?	Wir warten ___ Kino auf euch.	vor dem	vor	Dat	das Kino	We're waiting for you in front of the cinema.	wo? → Dativ
+w05	Wechsel: wo?	Die Lampe hängt ___ Tisch.	über dem	über	Dat	der Tisch	The lamp is hanging above the table.	wo? → Dativ
+w06	Wechsel: wo?	Der Garten liegt ___ Haus.	hinter dem	hinter	Dat	das Haus	The garden is behind the house.	wo? → Dativ (liegen)
+w07	Wechsel: wo?	Der Ball liegt ___ Stühlen.	zwischen den	zwischen	Dat	die Stühle (Pl.)	The ball is lying between the chairs.	wo? → Dativ; Dativ Plural: den …n
+w08	Wechsel: wo?	Die Milch steht ___ Kühlschrank.	im | in dem	in	Dat	der Kühlschrank	The milk is in the fridge.	wo? → Dativ; in + dem = im
+w09	Wechsel: wo?	Er wartet ___ Haltestelle.	an der	an	Dat	die Haltestelle	He's waiting at the stop.	wo? → Dativ
+w10	Wechsel: wo?	Die Apotheke ist ___ Supermarkt.	neben dem	neben	Dat	der Supermarkt	The pharmacy is next to the supermarket.	wo? → Dativ
+h01	Wechsel: wohin?	Ich lege das Buch ___ Tisch.	auf den	auf	Akk	der Tisch	I put the book on the table.	wohin? → Akkusativ (legen)
+h02	Wechsel: wohin?	Sie hängt das Bild ___ Wand.	an die	an	Akk	die Wand	She hangs the picture on the wall.	wohin? → Akkusativ (hängen, hängte, gehängt)
+h03	Wechsel: wohin?	Der Hund läuft ___ Bett.	unter das	unter	Akk	das Bett	The dog runs under the bed.	wohin? → Akkusativ (Bewegung zum Ziel)
+h04	Wechsel: wohin?	Stell das Fahrrad bitte ___ Haus!	hinter das | hinters	hinter	Akk	das Haus	Put the bike behind the house, please!	wohin? → Akkusativ (stellen)
+h05	Wechsel: wohin?	Wir hängen die Lampe ___ Tisch.	über den	über	Akk	der Tisch	We hang the lamp above the table.	wohin? → Akkusativ
+h06	Wechsel: wohin?	Stell die Milch bitte ___ Kühlschrank!	in den	in	Akk	der Kühlschrank	Put the milk in the fridge, please!	wohin? → Akkusativ (stellen)
+h07	Wechsel: wohin?	Stell den Schirm ___ Tür.	neben die	neben	Akk	die Tür	Put the umbrella next to the door.	wohin? → Akkusativ
+h08	Wechsel: wohin?	Das Auto fährt ___ Garage.	in die	in	Akk	die Garage	The car drives into the garage.	wohin? → Akkusativ
+h09	Wechsel: wohin?	Ich setze mich ___ Fenster.	ans | an das	an	Akk	das Fenster	I sit down by the window.	wohin? → Akkusativ (sich setzen); an + das = ans
+h10	Wechsel: wohin?	Er stellt sich ___ Tür.	vor die	vor	Akk	die Tür	He goes and stands in front of the door.	wohin? → Akkusativ (sich stellen)
+o01	Wo/Wohin/Woher	Am Wochenende fliegen wir ___ Spanien.	nach	nach	Dat	Spanien	At the weekend we're flying to Spain.	wohin? Länder und Städte ohne Artikel → nach
+o02	Wo/Wohin/Woher	Wir machen Urlaub ___ Schweiz.	in der	in	Dat	die Schweiz	We're on holiday in Switzerland.	wo? Länder mit Artikel → in + Dativ
+o03	Wo/Wohin/Woher	Nächstes Jahr ziehe ich ___ Türkei.	in die	in	Akk	die Türkei	Next year I'm moving to Turkey.	wohin? Länder mit Artikel → in + Akkusativ (nicht nach!)
+o04	Wo/Wohin/Woher	Ich gehe jetzt ___ Hause.	nach	nach	Dat		I'm going home now.	wohin? → nach Hause
+o05	Wo/Wohin/Woher	Bist du heute Abend ___ Hause?	zu	zu	Dat		Are you at home tonight?	wo? → zu Hause
+o06	Wo/Wohin/Woher	Sie kommt gerade ___ Hause.	von zu	von zu	Dat		She's just coming from home.	woher? → von zu Hause
+o07	Wo/Wohin/Woher	Ich muss morgen ___ Zahnarzt.	zum | zu dem	zu	Dat	der Zahnarzt	I have to go to the dentist tomorrow.	wohin? Personen → zu: zum Arzt
+o08	Wo/Wohin/Woher	Ich war gestern ___ Zahnarzt.	beim | bei dem	bei	Dat	der Zahnarzt	I was at the dentist's yesterday.	wo? Personen → bei: beim Arzt
+o09	Wo/Wohin/Woher	Ich komme gerade ___ Zahnarzt.	vom | von dem	von	Dat	der Zahnarzt	I'm just coming from the dentist.	woher? Personen → von: vom Arzt
+o10	Wo/Wohin/Woher	Heute Abend gehen wir ___ Kino.	ins | in das	in	Akk	das Kino	Tonight we're going to the cinema.	wohin? Gebäude, Räume → in + Akkusativ: ins Kino
+o11	Wo/Wohin/Woher	Gestern waren wir ___ Theater.	im | in dem	in	Dat	das Theater	Yesterday we were at the theatre.	wo? Gebäude, Räume → in + Dativ: im Theater
+o12	Wo/Wohin/Woher	Im Sommer fahren wir ___ Meer.	ans | an das	an	Akk	das Meer	In summer we go to the seaside.	wohin? Wasser, Rand → an + Akkusativ: ans Meer
+o13	Wo/Wohin/Woher	Wir wohnen direkt ___ See.	am | an dem	an	Dat	der See	We live right by the lake.	wo? Wasser, Rand → an + Dativ: am See
+o14	Wo/Wohin/Woher	Ich gehe ___ Markt, brauchst du etwas?	auf den | zum	auf	Akk	der Markt	I'm going to the market, do you need anything?	wohin? offene Plätze → auf + Akkusativ (auch: zum Markt)
+o15	Wo/Wohin/Woher	Er kommt ___ Österreich.	aus	aus	Dat	Österreich	He comes from Austria.	woher? Länder → aus
+o16	Wo/Wohin/Woher	Wir fahren am Wochenende ___ Berge.	in die	in	Akk	die Berge (Pl.)	At the weekend we're going to the mountains.	wohin? → in die Berge
+o17	Wo/Wohin/Woher	Sie ist heute Abend ___ Party bei Tom.	auf der	auf	Dat	die Party	Tonight she's at the party at Tom's.	wo? Veranstaltungen → auf + Dativ
+o18	Wo/Wohin/Woher	Wir wohnen ___ München.	in	in	Dat	München	We live in Munich.	wo? Städte, Länder ohne Artikel → in
+o19	Wo/Wohin/Woher	Wann kommst du ___ Arbeit zurück?	von der	von	Dat	die Arbeit	When are you coming back from work?	woher? → von der Arbeit
+o20	Wo/Wohin/Woher	Ich fahre jeden Morgen mit dem Bus ___ Arbeit.	zur | zu der	zu	Dat	die Arbeit	I take the bus to work every morning.	wohin? → zur Arbeit
+o21	Wo/Wohin/Woher	Wir fliegen im Herbst ___ USA.	in die	in	Akk	die USA (Pl.)	We're flying to the USA in autumn.	wohin? Länder mit Artikel → in + Akkusativ
+o22	Wo/Wohin/Woher	Er studiert ___ Universität Wien.	an der	an	Dat	die Universität	He studies at the University of Vienna.	wo? Uni, Schule (als Institution) → an + Dativ
+o23	Wo/Wohin/Woher	Ich gehe kurz ___ Bäcker.	zum | zu dem	zu	Dat	der Bäcker	I'm popping to the baker's.	wohin? Geschäft nach Person benannt → zum Bäcker
+o24	Wo/Wohin/Woher	Sie kommt gerade ___ Supermarkt.	aus dem | vom | von dem	aus	Dat	der Supermarkt	She's just coming out of the supermarket.	woher? aus dem Gebäude heraus → aus (auch: vom Supermarkt)
+z01	Zeit	___ Montag habe ich einen Termin.	am | an dem	an	Dat	der Montag	I have an appointment on Monday.	Tage → am
+z02	Zeit	Der Kurs beginnt ___ acht Uhr.	um	um	Akk		The course starts at eight o'clock.	Uhrzeit → um
+z03	Zeit	___ Sommer fahren wir nach Italien.	im	in	Dat	der Sommer	In summer we go to Italy.	Jahreszeiten, Monate → im
+z04	Zeit	Ich wohne ___ zwei Jahren in Köln.	seit	seit	Dat		I've lived in Cologne for two years.	seit + Dativ: begann in der Vergangenheit, dauert noch an
+z05	Zeit	Wir haben uns ___ drei Wochen kennengelernt.	vor	vor	Dat		We met three weeks ago.	vor + Dativ = ago
+z06	Zeit	Der Zug fährt ___ zehn Minuten ab.	in	in	Dat		The train leaves in ten minutes.	in + Dativ: Zukunft (in ten minutes)
+z07	Zeit	___ Nacht schlafe ich schlecht.	in der	in	Dat	die Nacht	At night I sleep badly.	Tageszeiten → am, aber: in der Nacht
+z08	Zeit	___ Abend gehen wir essen.	am | an dem	an	Dat	der Abend	In the evening we go out to eat.	Tageszeiten → am Morgen, am Abend
+z09	Zeit	Mein Geburtstag ist ___ Mai.	im	in	Dat	der Mai	My birthday is in May.	Monate → im
+z10	Zeit	___ Wochenende besuchen wir Oma.	am | an dem	an	Dat	das Wochenende	At the weekend we visit Grandma.	am Wochenende
+z11	Zeit	Das Geschäft ist ___ 9 Uhr geöffnet.	ab	ab	Dat		The shop is open from 9 o'clock.	ab + Zeitpunkt: from … on
+z12	Zeit	Ich fahre ___ eine Woche nach Paris.	für	für	Akk	eine Woche	I'm going to Paris for a week.	für + Akkusativ: geplante Dauer

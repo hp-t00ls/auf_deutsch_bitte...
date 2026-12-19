@@ -67,3 +67,21 @@ Give Claude your raw material in any form: course handouts, word lists, photos o
 ## Installed app
 
 The repo is a small installable web app (PWA): `manifest.webmanifest`, `sw.js` and the icons. Hosted with GitHub Pages (Settings → Pages → Deploy from a branch → `claude/phone-app`, folder `/`), it can be added to the home screen. On every start with internet, and on **Sync**, it loads the newest pages, word lists and audio index from GitHub, and it keeps a copy for offline use (recordings are saved once played).
+
+## prep_corpus.tsv (Grammatik → Präpositionen)
+
+One row per card. The gap `___` holds the preposition plus article (contracted when usual: `zum`, `im`, `ans`).
+
+| column | meaning |
+|---|---|
+| `id` | short unique id (`a01`, `w07` …) |
+| `group` | `Akkusativ`, `Dativ`, `Genitiv`, `Wechsel: wo?`, `Wechsel: wohin?`, `Wo/Wohin/Woher`, `Zeit` |
+| `german` | sentence with `___` |
+| `answer` | accepted answers separated by ` \| `, the usual form first (`zum \| zu dem`) |
+| `prep` | the preposition (`zu`) |
+| `case` | `Akk`, `Dat`, `Gen` |
+| `noun` | noun in the nominative, shown in brackets (`der Zahnarzt`, `die Kinder (Pl.)`), empty if none |
+| `english` | translation (always shown: it gives the meaning) |
+| `why` | one-line rule shown after answering; for `Wo/Wohin/Woher` start with `wo?`, `wohin?` or `woher?` |
+
+The same tab also uses `adjective_corpus.tsv` (same `{…}` gap format as `b1c1_corpus.tsv`) for the declension cards.
