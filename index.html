@@ -86,11 +86,14 @@ form.ans input[readonly]{opacity:.75}
 form.ans{align-items:stretch}
 form.ans .btn{min-height:52px;padding:0 18px;font-size:16px;align-self:stretch;height:auto}
 @media(max-width:420px){form.ans .btn{padding:0 12px}}
-.pc-g{margin:8px 0 2px;font-weight:600}
-.hintbox .pr{margin:0;padding:4px 8px;border-radius:8px;font-size:14px;line-height:1.4}
-.hintbox .pr b{white-space:nowrap}
-.hintbox .pr .ex{color:var(--mute);font-size:13px;white-space:nowrap}
-.hintbox .pr.hi{background:#f3ece614;outline:1px solid var(--line)}
+.hintbox .pg{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:14px}
+.hintbox .pr{display:contents;font-size:14px}
+.hintbox .pr>*{padding:5px 0;border-top:1px solid var(--line);line-height:1.35}
+.hintbox .pr:first-child>*{border-top:0}
+.hintbox .pr b{white-space:nowrap;color:var(--ink)}
+.hintbox .pr .ex{display:block;color:var(--mute);font-size:12px;margin-top:1px}
+.hintbox .pr.hi>*{background:#f3ece614}
+.hintbox .pr.hi>:first-child{box-shadow:inset 3px 0 0 var(--warn);padding-left:8px}
 .keys{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .key{min-width:48px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--sf2);cursor:pointer;font-size:18px}
 .keys .btn{margin-left:auto}
@@ -569,59 +572,86 @@ function ruleCardHtml(key, cs) {
     <div class="rc-wrap"><table class="rc"><thead><tr><th></th>${c.cols.map(x => `<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div>
     ${c.note ? `<p class="why">${esc(c.note)}</p>` : ""}`;
 }
-/* Plural Hinweis: one generic card per gender + rules for all genders; rows are highlighted by the noun's
-   ending (not by its stored pattern), so the hint teaches the rule without giving away the answer. */
+/* Plural Hinweis: an exhaustive rule card per gender. Rows are highlighted by the noun's ending (not by its
+   stored pattern), so the hint teaches the rule without giving away the answer. Example word lists never
+   show the word being asked or its plural. */
 const PLURAL_CARD = {
   f: {title: "Feminin (die)", rows: [
-    {id: "f1", when: "-ung, -heit, -keit, -schaft, -ion, -tät, -ik, -ei", then: "-en", ex: "Zeitung → Zeitungen"},
-    {id: "f2", when: "-e, -el, -er", then: "-n", ex: "Lampe → Lampen"},
-    {id: "f3", when: "-in", then: "-innen", ex: "Lehrerin → Lehrerinnen"},
-    {id: "f4", when: "kurze Wörter (Stadt, Hand, Nacht, Wand …)", then: "¨-e", ex: "Hand → Hände"},
-    {id: "fx", when: "Ausnahmen: Mutter, Tochter", then: "nur ¨", ex: "Tochter → Töchter"},
-    {id: "f5", when: "sonst", then: "-(e)n", ex: "Frau → Frauen"}]},
+    {id: "f1", rule: "-ung, -heit, -keit, -schaft, -ion, -tät, -ik, -ur, -ei, -enz, -anz, -ie", then: "-en", ex: ["Zeitungen", "Freiheiten", "Nationen"]},
+    {id: "f2", rule: "-e", then: "-n", ex: ["Lampen", "Straßen"]},
+    {id: "f3", rule: "-el, -er", then: "-n", ex: ["Tafeln", "Regeln"]},
+    {id: "fx", rule: "Ausnahme", words: ["Mutter", "Tochter"], then: "¨", ex: ["Mütter", "Töchter"]},
+    {id: "fin", rule: "-in", then: "-innen", ex: ["Lehrerinnen", "Freundinnen"]},
+    {id: "fnis", rule: "-nis", then: "-nisse", ex: ["Erlaubnisse"]},
+    {id: "fuml", rule: "einsilbig, oft mit a/o/u", words: ["Hand", "Stadt", "Nacht", "Wand", "Wurst", "Maus", "Kuh", "Bank", "Kraft", "Frucht", "Nuss"], then: "¨-e", ex: ["Hände", "Städte"]},
+    {id: "fs", rule: "Fremdwort, Vokal am Wortende", then: "-s", ex: ["Kameras"]},
+    {id: "f5", rule: "sonst", then: "-(e)n", ex: ["Frauen", "Zahlen", "Uhren"]}]},
   m: {title: "Maskulin (der)", rows: [
-    {id: "m1", when: "-el, -en, -er", then: "keine Endung, manchmal ¨", ex: "Lehrer → Lehrer, Vater → Väter"},
-    {id: "m2", when: "n-Deklination: -e (Personen/Tiere), -ent, -ant, -ist, -oge; Mensch, Herr …", then: "-(e)n", ex: "Kollege → Kollegen"},
-    {id: "m3", when: "meistens", then: "-e, oft mit ¨", ex: "Tag → Tage, Stuhl → Stühle"},
-    {id: "m4", when: "kleine Gruppe (Mann, Wald, Mund, Gott …)", then: "¨-er", ex: "Wald → Wälder"}]},
+    {id: "m1", rule: "-el, -en, -er", then: "–", ex: ["Lehrer", "Wagen", "Onkel"]},
+    {id: "m1u", rule: "… oft mit Umlaut", words: ["Vater", "Bruder", "Garten", "Mantel", "Vogel", "Apfel", "Boden", "Laden", "Ofen"], then: "¨", ex: ["Väter", "Gärten"]},
+    {id: "m2", rule: "n-Deklination: -e (Person/Tier), -ent, -ant, -ist, -oge, -at, -ot", words: ["Mensch", "Herr", "Nachbar", "Bauer", "Held"], then: "-(e)n", ex: ["Kollegen", "Studenten", "Polizisten"]},
+    {id: "mling", rule: "-ling", then: "-e", ex: ["Lehrlinge"]},
+    {id: "mor", rule: "-or", then: "-en", ex: ["Motoren", "Doktoren"]},
+    {id: "mismus", rule: "-ismus", then: "-ismen", ex: ["Organismen"]},
+    {id: "mtum", rule: "-tum", then: "¨-er", ex: ["Irrtümer"]},
+    {id: "m3", rule: "meistens (einsilbig)", then: "-e / ¨-e", ex: ["Tage", "Freunde", "Stühle", "Züge"]},
+    {id: "m4", rule: "kleine Gruppe", words: ["Mann", "Wald", "Gott", "Mund", "Geist", "Rand", "Wurm"], then: "¨-er", ex: ["Wälder", "Münder"]},
+    {id: "ms", rule: "Fremdwort, Vokal am Wortende", words: ["Park", "Chef", "Job"], then: "-s", ex: ["Parks", "Opas"]}]},
   n: {title: "Neutrum (das)", rows: [
-    {id: "n1", when: "-chen, -lein, -el, -er, -en, Ge-…-e", then: "keine Endung", ex: "Mädchen → Mädchen"},
-    {id: "n2", when: "kurze Wörter", then: "¨-er (Umlaut wo möglich)", ex: "Kind → Kinder, Buch → Bücher"},
-    {id: "n3", when: "meistens", then: "-e, nie Umlaut", ex: "Jahr → Jahre"},
-    {id: "n4", when: "kleine Gruppe (Auge, Ende, Ohr, Bett, Herz …)", then: "-(e)n", ex: "Ohr → Ohren"}]},
-  all: {title: "Alle Genera", rows: [
-    {id: "s", when: "Fremdwörter, Endung auf Vokal (-o, -a, -i, -y, -é)", then: "-s", ex: "Auto → Autos"},
-    {id: "nis", when: "-nis", then: "-nisse", ex: "Ergebnis → Ergebnisse"},
-    {id: "um", when: "-um", then: "-en oder -a", ex: "Museum → Museen"}]}
+    {id: "n1", rule: "-chen, -lein", then: "–", ex: ["Mädchen", "Fräulein"]},
+    {id: "n2", rule: "-el, -er, -en", then: "–", ex: ["Fenster", "Zimmer", "Kissen"]},
+    {id: "n3", rule: "Ge-…-e", then: "–", ex: ["Gebäude", "Gebirge"]},
+    {id: "n4", rule: "kurz, einsilbig", words: ["Kind", "Haus", "Buch", "Land", "Bild", "Dorf", "Glas", "Lied", "Wort", "Kleid"], then: "¨-er / -er", ex: ["Kinder", "Häuser", "Bücher"]},
+    {id: "ntum", rule: "-tum", then: "¨-er", ex: ["Altertümer"]},
+    {id: "n5", rule: "meistens, auch -ment", then: "-e (nie ¨)", ex: ["Jahre", "Spiele", "Instrumente"]},
+    {id: "n6", rule: "kleine Gruppe", words: ["Auge", "Ende", "Ohr", "Bett", "Hemd", "Herz", "Interesse", "Insekt"], then: "-(e)n", ex: ["Augen", "Ohren"]},
+    {id: "num", rule: "-um", then: "-en / -a", ex: ["Museen", "Zentren", "Praktika"]},
+    {id: "nma", rule: "-ma", then: "-men", ex: ["Themen"]},
+    {id: "nnis", rule: "-nis", then: "-nisse", ex: ["Ergebnisse"]},
+    {id: "ns", rule: "Fremdwort, Vokal am Wortende", words: ["Hotel"], then: "-s", ex: ["Autos", "Kinos", "Büros"]}]}
 };
 function pluralRows(article, singular) {
   const g = {der: "m", die: "f", das: "n"}[article], w = singular.toLowerCase(), hi = new Set();
-  if (/nis$/.test(w)) hi.add("nis");
-  else if (/um$/.test(w) && !/aum$/.test(w)) hi.add("um");             // Museum, Zentrum — not Baum, Raum
-  else if (/[aoiyé]$/.test(w) && !/(ei|ie)$/.test(w)) hi.add("s");         // Auto, Kamera, Taxi, Hobby, Café
-  if (!hi.size) {
-    if (g === "f") {
-      if (/(ung|heit|keit|schaft|ion|tät|ik|ei)$/.test(w)) hi.add("f1");
-      else if (/in$/.test(w)) hi.add("f3");
-      else if (/(e|el|er)$/.test(w)) { hi.add("f2"); if (/er$/.test(w)) hi.add("fx"); }
-      else { hi.add("f4"); hi.add("f5"); }
-    } else if (g === "m") {
-      if (/(el|en|er)$/.test(w)) hi.add("m1");
-      else if (/(e|ent|ant|ist|oge)$/.test(w)) hi.add("m2");
-      else { hi.add("m2"); hi.add("m3"); hi.add("m4"); }
-    } else if (g === "n") {
-      if (/(chen|lein|er|en)$/.test(w) || (/el$/.test(w) && !/iel$/.test(w)) || /^ge.*e$/.test(w)) hi.add("n1");   // not Spiel, Ziel
-      else if (/e$/.test(w)) { hi.add("n3"); hi.add("n4"); }
-      else { hi.add("n2"); hi.add("n3"); hi.add("n4"); }
-    }
+  const vowel = /[aoiyué]$/.test(w) && !/(ei|ie|au|eu)$/.test(w);
+  if (g === "f") {
+    if (/nis$/.test(w)) hi.add("fnis");
+    else if (/(ung|heit|keit|schaft|ion|tät|ik|ur|ei|enz|anz|ie)$/.test(w)) hi.add("f1");
+    else if (/in$/.test(w)) hi.add("fin");
+    else if (/e$/.test(w)) hi.add("f2");
+    else if (/(el|er)$/.test(w)) { hi.add("f3"); if (/er$/.test(w)) hi.add("fx"); }
+    else if (vowel) hi.add("fs");
+    else { hi.add("fuml"); hi.add("f5"); }
+  } else if (g === "m") {
+    if (/(el|en|er)$/.test(w)) { hi.add("m1"); hi.add("m1u"); }
+    else if (/ling$/.test(w)) hi.add("mling");
+    else if (/ismus$/.test(w)) hi.add("mismus");
+    else if (/tum$/.test(w)) hi.add("mtum");
+    else if (/or$/.test(w)) hi.add("mor");
+    else if (/(at|ot)$/.test(w)) { hi.add("m2"); hi.add("m3"); }          // Soldat, Pilot — but Monat, Salat
+    else if (/(e|ent|ant|ist|oge)$/.test(w)) hi.add("m2");
+    else if (vowel) hi.add("ms");
+    else { hi.add("m3"); hi.add("m4"); hi.add("m2"); hi.add("ms"); }
+  } else if (g === "n") {
+    if (/nis$/.test(w)) hi.add("nnis");
+    else if (/um$/.test(w) && !/tum$/.test(w)) hi.add("num");
+    else if (/tum$/.test(w)) hi.add("ntum");
+    else if (/ma$/.test(w)) hi.add("nma");
+    else if (/(chen|lein)$/.test(w)) hi.add("n1");
+    else if (/^ge.*e$/.test(w)) hi.add("n3");
+    else if (/(er|en)$/.test(w) || (/el$/.test(w) && !/iel$/.test(w))) { hi.add("n2"); hi.add("ns"); }
+    else if (/e$/.test(w)) { hi.add("n6"); hi.add("n5"); }
+    else if (vowel) hi.add("ns");
+    else { hi.add("n4"); hi.add("n5"); hi.add("n6"); }
   }
   return {g, hi};
 }
 function pluralCardHtml(it) {
   const {g, hi} = pluralRows(it.article, it.singular);
-  const block = key => { const c = PLURAL_CARD[key];
-    return `<p class="pc-g">${esc(c.title)}</p>${c.rows.map(r => `<p class="pr${hi.has(r.id) ? " hi" : ""}">${esc(r.when)} <b>→ ${esc(r.then)}</b> <span class="ex">${esc(r.ex)}</span></p>`).join("")}`; };
-  return `<p class="rc-t"><b>Plural-Regeln</b> <span class="why">· markiert: passt zur Endung von „${esc(it.singular)}“</span></p>${block(g)}${block("all")}`;
+  const sg = it.singular, pl = it.answers[0];              // never show the asked word or its plural
+  const when = r => r.rule + (r.words ? ` (${r.words.filter(x => x !== sg).join(", ")} …)` : "");
+  const ex = r => r.ex.filter(x => x !== pl).slice(0, 2).join(", ");
+  return `<p class="rc-t"><b>Plural · ${esc(PLURAL_CARD[g].title)}</b></p><div class="pg">` +
+    PLURAL_CARD[g].rows.map(r => `<div class="pr${hi.has(r.id) ? " hi" : ""}"><span>${esc(when(r))}${ex(r) ? `<small class="ex">${esc(ex(r))}</small>` : ""}</span><b>${esc(r.then)}</b></div>`).join("") + `</div>`;
 }
 const caseCode = name => (Object.entries(CASES).find(([k, v]) => v === name) || [])[0];
 function hintHtml(it) {
