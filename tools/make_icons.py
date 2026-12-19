@@ -1,10 +1,10 @@
 """Logos and app icons for Auf Deutsch, bitte.
 
 Two logos, each with and without the dark tile, as SVG + PNG in logos/:
-  - pose:    pose-estimation pretzel (keypoints + orange links)  → also the app icon
+  - pose:    pose-estimation pretzel (keypoints + orange links)
   - pretzel: plain pretzel rope in the three article/case colours
-App icons (repo root):
-  - icon-192.png / icon-512.png   "any" icons (desktop app, browser tab): pose logo, transparent
+App icons (repo root), drawn from the logo chosen in APP_ICON:
+  - icon-192.png / icon-512.png   "any" icons (desktop app, browser tab): transparent, no tile
   - icon-maskable-512.png         Android: full-bleed tile, art inside the safe zone
   - apple-touch-icon.png          iOS: full-bleed tile
 Usage: python tools/make_icons.py [repo_root]      (needs cairocffi + Pillow)"""
@@ -13,6 +13,7 @@ import cairocffi as cairo
 from PIL import Image
 
 ROOT = sys.argv[1] if len(sys.argv) > 1 else "."
+APP_ICON = "pretzel"                            # which logo is the app icon: "pretzel" or "pose"
 S = 1024
 BG = "#17123a"                                  # very dark blue-violet tile
 ORANGE, RING = "#e8892b", "#17123a"
@@ -106,10 +107,15 @@ if __name__ == "__main__":
     svg(draw_pretzel, f"{L}/color-pretzel-tile.svg", art=0.80, tile="rounded")
     render(draw_pretzel, S, art=0.92, tile=None, dy=-2.5).save(f"{L}/color-pretzel.png")
     render(draw_pretzel, S, art=0.80, tile="rounded").save(f"{L}/color-pretzel-tile.png")
-    # app icons = pose logo
-    any_icon = render(draw_pose, S, art=0.92, tile=None, dy=-2.0)
+    # app icons from the chosen logo
+    if APP_ICON == "pose":
+        any_icon = render(draw_pose, S, art=0.92, tile=None, dy=-2.0)
+        mask = render(draw_pose, S, art=0.66, tile="full"); apple = render(draw_pose, S, art=0.78, tile="full")
+    else:
+        any_icon = render(draw_pretzel, S, art=0.92, tile=None, dy=-2.5)
+        mask = render(draw_pretzel, S, art=0.64, tile="full"); apple = render(draw_pretzel, S, art=0.80, tile="full")
     any_icon.resize((512, 512), Image.LANCZOS).save(f"{ROOT}/icon-512.png")
     any_icon.resize((192, 192), Image.LANCZOS).save(f"{ROOT}/icon-192.png")
-    render(draw_pose, S, art=0.66, tile="full").resize((512, 512), Image.LANCZOS).save(f"{ROOT}/icon-maskable-512.png")
-    render(draw_pose, S, art=0.78, tile="full").resize((180, 180), Image.LANCZOS).save(f"{ROOT}/apple-touch-icon.png")
+    mask.resize((512, 512), Image.LANCZOS).save(f"{ROOT}/icon-maskable-512.png")
+    apple.resize((180, 180), Image.LANCZOS).save(f"{ROOT}/apple-touch-icon.png")
     print("done")
