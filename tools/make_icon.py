@@ -1,8 +1,8 @@
-"""Smooth app icon: orange pretzel with a light pose-estimation skeleton on a teal gradient.
+"""Minimal flat app icon: orange pretzel with an asymmetric pose-estimation layer on teal.
 Drawn antialiased with cairo at 1024 px, then scaled to the sizes the manifest declares."""
 import io, sys
 import cairocffi as cairo
-from PIL import Image, ImageFilter
+from PIL import Image
 
 S = 1024
 OUT = sys.argv[1] if len(sys.argv) > 1 else "."
@@ -17,10 +17,11 @@ ROPE = [
     ("C", (12, 20), (36, 18), (39, 32)),
     ("C", (42, 46), (60, 60), (66, 75)),
 ]
-# Keypoints on the rope (feet, crossing, lobes, sides, bottom) and skeleton edges
-KP = {"lf": (34, 75), "rf": (66, 75), "x": (50, 53.5), "tl": (26, 24.5), "tr": (74, 24.5),
-      "l": (14.3, 47), "r": (85.7, 47)}
-EDGES = [("lf", "x"), ("x", "tr"), ("x", "tl"), ("tl", "l"), ("tr", "r"), ("l", "lf"), ("r", "rf"), ("lf", "rf")]
+# Asymmetric pose-estimation layer: uneven points (radius varies), not mirrored
+KP = {"a": (21, 31, 4.6), "b": (63, 23.5, 3.6), "c": (52, 50, 3.9), "d": (85.5, 49, 3.0),
+      "e": (15.5, 57, 3.1), "f": (37, 74, 4.4), "g": (64, 77, 3.4)}
+EDGES = [("a", "b"), ("a", "c"), ("b", "d"), ("a", "e"), ("e", "f"), ("c", "f"), ("c", "g"), ("f", "g"), ("d", "g")]
+TEAL, ORANGE, NAVY = "#12a596", "#f7941d", "#1d1a54"
 
 def hexc(h, a=1.0):
     h = h.lstrip("#"); return (int(h[0:2], 16) / 255, int(h[2:4], 16) / 255, int(h[4:6], 16) / 255, a)
@@ -35,55 +36,29 @@ def rope_path(cr, box, scale):
 def to_pil(surf):
     return Image.frombuffer("RGBA", (S, S), bytes(surf.get_data()), "raw", "BGRA", 0, 1).copy()
 
-def render_bg(rounded):
-    surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, S, S); cr = cairo.Context(surf)
-    cr.set_antialias(cairo.ANTIALIAS_BEST)
+def shape(cr, rounded):
     if rounded:   # rounded square for the "any" icons; full bleed where the OS applies its own mask
         r = S * 0.225; cr.new_sub_path()
         cr.arc(S - r, r, r, -1.5708, 0); cr.arc(S - r, S - r, r, 0, 1.5708)
         cr.arc(r, S - r, r, 1.5708, 3.1416); cr.arc(r, r, r, 3.1416, 4.7124); cr.close_path()
     else: cr.rectangle(0, 0, S, S)
-    g = cairo.LinearGradient(0, 0, 0, S)
-    g.add_color_stop_rgba(0, *hexc("#2fd1bd")); g.add_color_stop_rgba(1, *hexc("#0b8f84"))
-    cr.set_source(g); cr.fill_preserve()
-    hl = cairo.RadialGradient(S * 0.3, S * 0.15, 0, S * 0.3, S * 0.15, S * 0.75)
-    hl.add_color_stop_rgba(0, 1, 1, 1, 0.16); hl.add_color_stop_rgba(1, 1, 1, 1, 0)
-    cr.set_source(hl); cr.fill()
-    return to_pil(surf)
 
 def render(art_scale=0.80, rounded=True):
-    """art_scale: share of the canvas the 100-unit art box covers (smaller for maskable)."""
+    """Flat: one teal, one orange, navy lines, white points. art_scale = share of canvas for the art."""
     scale = S * art_scale / 100
     box = ((S - 100 * scale) / 2, (S - 100 * scale) / 2 + 2 * scale)
-    width = 12.5 * scale
-    def ctx():
-        surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, S, S); cr = cairo.Context(surf)
-        cr.set_antialias(cairo.ANTIALIAS_BEST); cr.set_line_cap(cairo.LINE_CAP_ROUND); cr.set_line_join(cairo.LINE_JOIN_ROUND)
-        return surf, cr
-    # shadow layer (blurred at quarter size)
-    sh, sc = ctx()
-    rope_path(sc, (box[0], box[1] + 2.4 * scale), scale)
-    sc.set_source_rgba(0.02, 0.18, 0.16, 0.5); sc.set_line_width(width); sc.stroke()
-    shadow = to_pil(sh).resize((S // 4, S // 4), Image.LANCZOS).filter(ImageFilter.GaussianBlur(5)).resize((S, S), Image.LANCZOS)
-    # art layer: pretzel (rim, golden body, highlight) + skeleton
-    surf, cr = ctx()
-    rope_path(cr, box, scale); cr.set_source_rgba(*hexc("#c96a12")); cr.set_line_width(width + 2.2 * scale); cr.stroke()
-    body = cairo.LinearGradient(0, box[1], 0, box[1] + 100 * scale)
-    body.add_color_stop_rgba(0, *hexc("#ffc062")); body.add_color_stop_rgba(1, *hexc("#f08a1c"))
-    rope_path(cr, box, scale); cr.set_source(body); cr.set_line_width(width); cr.stroke()
-    rope_path(cr, (box[0] - 0.6 * scale, box[1] - 1.6 * scale), scale)
-    cr.set_source_rgba(1, 0.95, 0.85, 0.35); cr.set_line_width(width * 0.28); cr.stroke()
+    surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, S, S); cr = cairo.Context(surf)
+    cr.set_antialias(cairo.ANTIALIAS_BEST); cr.set_line_cap(cairo.LINE_CAP_ROUND); cr.set_line_join(cairo.LINE_JOIN_ROUND)
+    shape(cr, rounded); cr.set_source_rgba(*hexc(TEAL)); cr.fill()
+    rope_path(cr, box, scale); cr.set_source_rgba(*hexc(ORANGE)); cr.set_line_width(11.5 * scale); cr.stroke()
     P = lambda k: (box[0] + KP[k][0] * scale, box[1] + KP[k][1] * scale)
-    cr.set_source_rgba(*hexc("#1f1a56", 0.92)); cr.set_line_width(2.6 * scale)
+    cr.set_source_rgba(*hexc(NAVY)); cr.set_line_width(2.8 * scale)
     for a, b in EDGES:
         cr.move_to(*P(a)); cr.line_to(*P(b)); cr.stroke()
-    for k in KP:
-        x, y = P(k); rr = (4.3 if k in ("x", "lf", "rf") else 3.6) * scale
-        cr.arc(x, y, rr + 1.1 * scale, 0, 6.2832); cr.set_source_rgba(*hexc("#1f1a56")); cr.fill()
-        cr.arc(x, y, rr, 0, 6.2832); cr.set_source_rgba(1, 1, 1, 1); cr.fill()
-    bg = render_bg(rounded)
-    out = Image.alpha_composite(bg, Image.composite(shadow, Image.new("RGBA", (S, S)), bg.split()[3]))
-    return Image.alpha_composite(out, to_pil(surf))
+    cr.set_source_rgba(1, 1, 1, 1)
+    for k, (x, y, r) in KP.items():
+        cr.arc(*P(k), r * scale, 0, 6.2832); cr.fill()
+    return to_pil(surf)
 
 def save(img, size, path):
     img.resize((size, size), Image.LANCZOS).save(path)
