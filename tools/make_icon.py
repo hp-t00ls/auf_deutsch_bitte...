@@ -7,7 +7,7 @@ from PIL import Image
 
 S = 1024
 OUT = sys.argv[1] if len(sys.argv) > 1 else "."
-BG = "#16121a"                                   # app background (--bg)
+BG = "#17123a"                                   # very dark blue-violet
 COLS = ["#f0a64a", "#c58bd8", "#64b5f6"]         # der/Nom amber · die/Akk plum · das/Dat blue
 ROPE_W = 12                                       # rope thickness in units of the 100x100 art box
 
@@ -17,6 +17,8 @@ SECTIONS = [
     [((86, 44),), ((85, 63), (70, 79), (50, 80)), ((30, 79), (15, 63), (14, 44))],   # right side → bottom → left side
     [((14, 44),), ((12, 20), (36, 18), (39, 32)), ((42, 46), (60, 60), (66, 75))],   # top-left lobe → crossing → right foot
 ]
+
+CONVEX_VIOLET = [(14, 44)]                        # add (86, 44) to do the same at the amber/violet joint
 
 def hexc(h):
     h = h.lstrip("#"); return tuple(int(h[i:i + 2], 16) / 255 for i in (0, 2, 4))
@@ -41,6 +43,9 @@ def render(art_scale=0.80, rounded=True):
         cr.move_to(*P(sec[0][0]))
         for c in sec[1:]: cr.curve_to(*P(c[0]), *P(c[1]), *P(c[2]))
         cr.set_source_rgb(*hexc(col)); cr.stroke()
+    # blue/violet joint: let the violet loop end bulge (convex) into the blue section
+    for joint in CONVEX_VIOLET:
+        x, y = P(joint); cr.arc(x, y, ROPE_W * scale / 2, 0, 6.2832); cr.set_source_rgb(*hexc(COLS[1])); cr.fill()
     return Image.frombuffer("RGBA", (S, S), bytes(surf.get_data()), "raw", "BGRA", 0, 1).copy()
 
 def save(img, size, path):
