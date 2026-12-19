@@ -321,37 +321,58 @@ function gemischtEnd(cs, gn) { // after ein-word
   return "en";
 }
 const stem = w => w.replace(/(en|er|es|em|e)$/, "");
+const GN_WORD = {m: "maskulin", f: "feminin", n: "neutrum", pl: "Plural"};
+const looksLikeEnding = t => /Adjektiv|Endung|n-Deklination|Deklination|:\s*-\w|\s-(e|en|er|em|es|n)\b/i.test(t);
+const mentions = (t, w) => w && new RegExp(`(^|[^\\p{L}])${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}([^\\p{L}]|$)`, "iu").test(t);
+function caseQuestion(tokens, i) {
+  // The reason that explains the CASE (trigger / question), never one that explains the ending.
+  const ok = t => t.mark && t.f[5] && !looksLikeEnding(t.f[5]) && !mentions(t.f[5], t.f[0]);
+  if (ok(tokens[i])) return tokens[i].f[5];
+  for (let j = i - 1; j >= 0; j--) {                 // the article of the same noun phrase, if it is a gap too
+    const t = tokens[j];
+    if (t.punct) break;
+    if (t.mark && isAdj(t.f[2])) continue;
+    if (t.mark && DET_TYPES.includes(t.f[2]) && t.f[3] === tokens[i].f[3] && ok(t)) return t.f[5];
+    break;
+  }
+  return "";
+}
+/* Hinweis: three short lines — Fall (with the case question), Nomen (gender), Regel (the ending). */
 function gapHint(tokens, k) {
   const i = tokens.findIndex(t => t.mark && t.k === k);
-  const [word, base, type, cs, gn, why] = tokens[i].f;
-  const parts = [`<b class="c-${cs}">${CASE_NAME[cs]}</b>`];
-  if (GN_NAME[gn]) parts.push(GN_NAME[gn]);
-  let rule = "";
-  const low = (word || "").toLowerCase();
+  const [word, base, type, cs, gn] = tokens[i].f;
+  const low = (word || "").toLowerCase(), where = `${CASE_NAME[cs]} ${GN_WORD[gn] || ""}`.trim();
+  const noun = nounHint(tokens, k);
+  let nomen = "";
+  if (noun.startsWith("Bezugswort: ")) nomen = `Bezugswort: ${noun.slice(12).replace(/ \((Plural|maskulin|feminin|neutrum)\)$/, "")} (${GN_WORD[gn]})`;
+  else if (noun) nomen = `${noun} (${gn === "pl" ? "Plural" : `${GN_WORD[gn]}, Singular`})`;
+  let regel = "";
   if (type === "Artikel" || type === "Possessiv" || type === "Demonstrativ") {
-    if (/^der$/i.test(base) && DEF_ART[cs] && DEF_ART[cs][gn] === low) rule = `bestimmter Artikel: ${CASE_NAME[cs]} ${GN_NAME[gn]} → Signal-Endung -${DER_END[cs][gn]}`;
-    else if (EIN_WORDS.test(base) && DER_END[cs] && (base.toLowerCase().replace(/er$/, "") === "eu" ? false : true)) {
-      const e = einEnd(cs, gn), form = (base + e).toLowerCase();
-      if (form === low) rule = e ? `ein-Wort (${base}…) wie der-Artikel → Endung -${e}` : `ein-Wort im ${CASE_NAME[cs]} ${GN_NAME[gn]}: keine Endung`;
+    if (/^der$/i.test(base) && DEF_ART[cs] && DEF_ART[cs][gn] === low) regel = `bestimmter Artikel, ${where} → Endung -${DER_END[cs][gn]}`;
+    else if (EIN_WORDS.test(base) && DER_END[cs]) {
+      const e = einEnd(cs, gn);
+      if ((base + e).toLowerCase() === low) regel = e ? `wie „ein“, ${where} → Endung -${e}` : `wie „ein“, ${where} → keine Endung`;
     } else if (DIES_WORDS.test(base) && DER_END[cs]) {
       const st = base.replace(/(er|e|es)$/i, ""), e = DER_END[cs][gn];
-      if ((st + e).toLowerCase() === low) rule = `der-Wort (${st}-) wie der-Artikel → Endung -${e}`;
+      if ((st + e).toLowerCase() === low) regel = `wie „der“, ${where} → Endung -${e}`;
     }
   } else if (isAdj(type)) {
     let det = null;
     for (let j = i - 1; j >= 0; j--) { const t = tokens[j]; if (t.punct) break; if (t.mark && isAdj(t.f[2])) continue; det = t; break; }
-    const dw = det ? (det.mark ? det.f[1] : det.word) : "";
+    const dWord = det ? (det.mark ? det.f[0] : det.word) : "";
     const labelled = (/^Adjektiv-(schwach|gemischt|stark)$/.exec(type) || [])[1];
     const inferred = det && det.mark && ["Artikel", "Possessiv", "Demonstrativ"].includes(det.f[2]) ? (EIN_WORDS.test(det.f[1]) ? "gemischt" : "schwach") : (det && /^(der|die|das|dem|den|des|dies\w*|jed\w*|all\w*)$/i.test(det.word || "") ? "schwach" : det && EIN_WORDS.test((det.word || "").replace(/(e|en|em|er|es)$/, "")) ? "gemischt" : "stark");
     const kind = labelled || inferred;
     const e = kind === "schwach" ? adjEnd("schwach", cs, gn) : kind === "gemischt" ? gemischtEnd(cs, gn) : adjEnd("stark", cs, gn);
-    const label = {schwach: "nach der-Wort (schwach)", gemischt: "nach ein-Wort (gemischt)", stark: "ohne Artikel (stark): das Adjektiv zeigt den Fall"}[kind];
-    if ((stem(base) + e).toLowerCase() === low || (base + e).toLowerCase() === low) rule = `Adjektiv ${label} → Endung -${e}`;
-  } else if (type === "n-Deklination") rule = "n-Deklination: außer im Nominativ Singular Endung -(e)n" + (cs === "Gen" && /ns$/.test(word) ? " (Genitiv: -ns)" : "");
-  else if (type === "Relativpronomen") rule = "Relativpronomen: Genus/Zahl vom Bezugswort, Fall aus dem Nebensatz";
-  else if (type === "Pronomen" || type === "Reflexiv") rule = type === "Reflexiv" ? "Reflexivpronomen" : "Personalpronomen";
-  const whyOk = why && !new RegExp(`(^|[^\\p{L}])${word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}([^\\p{L}]|$)`, "iu").test(why);
-  return {head: parts.join(" · "), rule, why: whyOk ? why : ""};
+    const dl = dWord.toLowerCase();
+    const what = /^(der|die|das|dem|den|des)$/.test(dl) ? "bestimmter Artikel" : /^ein(e|en|em|er|es)?$/.test(dl) ? "unbestimmter Artikel" : kind === "gemischt" ? "wie ein" : "wie der";
+    const before = kind === "stark" ? "kein Artikel davor → das Adjektiv zeigt den Fall" : `davor steht „${dWord}“ (${what})`;
+    if ((stem(base) + e).toLowerCase() === low || (base + e).toLowerCase() === low) regel = `${before} → Endung -${e}`;
+  } else if (type === "n-Deklination") regel = "n-Deklination: außer im Nominativ Singular immer -(e)n";
+  else if (type === "Relativpronomen") regel = "Form wie der/die/das: Genus vom Nomen davor, Fall aus dem Nebensatz";
+  else if (type === "Reflexiv") regel = `Reflexivpronomen im ${CASE_NAME[cs]}`;
+  else if (type === "Pronomen") regel = `Personalpronomen im ${CASE_NAME[cs]}`;
+  return {cs, fall: CASE_NAME[cs], frage: caseQuestion(tokens, i), nomen, regel};
 }
 
 function buildGaps(text, errs) {
@@ -484,10 +505,15 @@ function gapHtml(it, filled) {
 }
 function showHint() {
   if (!cur || answered || cur.mode !== "gaps" || !cur.hint) return;
+  if (hintUsed) { grade("", true); return; }          // second tap: show the solution
   hintUsed = true;
   const h = cur.hint;
-  $("hintBox").innerHTML = `<p>${h.head}</p>${h.rule ? `<p>${esc(h.rule)}</p>` : ""}${h.why ? `<p class="why"><b>Grund:</b> ${esc(h.why)}</p>` : ""}`;
-  $("hintBox").hidden = false; $("hintBtn").hidden = true;
+  $("hintBox").innerHTML =
+    `<p><b>Fall:</b> <span class="c-${h.cs}">${esc(h.fall)}</span>${h.frage ? ` <span class="why">– ${esc(h.frage)}</span>` : ""}</p>` +
+    (h.nomen ? `<p><b>Nomen:</b> ${esc(h.nomen)}</p>` : "") +
+    (h.regel ? `<p><b>Regel:</b> ${esc(h.regel)}</p>` : "");
+  $("hintBox").hidden = false;
+  $("hintBtn").textContent = "Lösung";
   if ($("ans") && matchMedia("(pointer:fine)").matches) $("ans").focus({preventScroll: true});
 }
 
@@ -580,7 +606,7 @@ function grade(user, gaveUp) {
   let h = ok ? `<p class="verdict ok">Richtig!</p>` : `<p class="verdict bad">${gaveUp ? "Lösung" : "Leider falsch"}${!gaveUp && user ? ` <span style="color:var(--mute);font-weight:500">(du: ${esc(norm(user))})</span>` : ""}</p>`;
   notes.forEach(n => h += `<p class="note">${esc(n)}</p>`);
   if (it.mode === "gaps") {
-    h += `<p><b style="color:${CASE_COL[it.case]}">${esc(it.answers[0])}</b> · ${esc(describe(it))}${hintUsed ? ` <span style="color:var(--mute)">(mit Hinweis)</span>` : ""}</p>${it.hint && it.hint.rule ? `<p class="why"><b>Regel:</b> ${esc(it.hint.rule)}</p>` : ""}<p class="why"><b>Grund:</b> ${esc(it.reason)}</p>`;
+    h += `<p><b style="color:${CASE_COL[it.case]}">${esc(it.answers[0])}</b> · ${esc(describe(it))}${hintUsed ? ` <span style="color:var(--mute)">(mit Hinweis)</span>` : ""}</p>${it.hint && it.hint.regel ? `<p class="why"><b>Regel:</b> ${esc(it.hint.regel)}</p>` : ""}<p class="why"><b>Grund:</b> ${esc(it.reason)}</p>`;
   } else if (it.mode === "sent") {
     h += `<p><b style="color:${CASE_COL[it.case]}">${esc(it.case)}</b> ← ${esc(it.trigger)} (${esc(it.ttype)})</p>`;
     if (it.answers.length > 1) h += `<p class="why">Beide Formen sind korrekt: ${it.answers.map(esc).join(" / ")}</p>`;
@@ -597,7 +623,9 @@ function next() {
   cur = pick(); answered = false;
   $("fb").classList.remove("on"); $("fb").innerHTML = "";
   $("ans").value = ""; $("ans").readOnly = false; $("goBtn").textContent = "Prüfen"; $("skipBtn").hidden = false;
-  hintUsed = false; $("hintBox").hidden = true; $("hintBox").innerHTML = ""; $("hintBtn").hidden = !(cur && cur.mode === "gaps" && cur.hint);
+  hintUsed = false; $("hintBox").hidden = true; $("hintBox").innerHTML = "";
+  const hasHint = !!(cur && cur.mode === "gaps" && cur.hint);   // Lücken: "Hinweis" (then "Lösung") replaces "Weiß nicht"
+  $("hintBtn").hidden = !hasHint; $("hintBtn").textContent = "Hinweis"; $("skipBtn").hidden = hasHint;
   renderCard(false);
   if (cur && matchMedia("(pointer:fine)").matches) $("ans").focus({preventScroll: true});
 }
