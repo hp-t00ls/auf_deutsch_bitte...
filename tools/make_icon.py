@@ -9,7 +9,7 @@ S = 1024
 OUT = sys.argv[1] if len(sys.argv) > 1 else "."
 BG = "#17123a"                                   # very dark blue-violet
 COLS = ["#f0a64a", "#c58bd8", "#64b5f6"]         # der/Nom amber · die/Akk plum · das/Dat blue
-ROPE_W = 12                                       # rope thickness in units of the 100x100 art box
+ROPE_W = 14.5                                       # rope thickness in units of the 100x100 art box
 
 # The rope as three sections (one per colour), in a 100x100 box; ends rest on the bottom loop.
 SECTIONS = [
