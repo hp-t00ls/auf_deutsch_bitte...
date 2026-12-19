@@ -67,6 +67,7 @@ select{min-height:44px;font-size:16px;border-radius:10px;border:1px solid var(--
 .hintbox{margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--bg);border:1px dashed var(--line);font-size:15px}
 .hintbox p{margin:2px 0}
 .hintbox .rc-t{margin:0 0 6px}
+.hintbox .rc-q{margin:0 0 6px}.hintbox .rc-q.nom{color:var(--warn)}
 .rc-wrap{overflow-x:auto}
 .rc{border-collapse:collapse;font-size:14px;width:100%;font-variant-numeric:tabular-nums}
 .rc th,.rc td{padding:3px 6px;text-align:left;white-space:nowrap}
@@ -598,7 +599,9 @@ function pick() {
 
 function gapHtml(it, filled) {
   if (filled) return `<span class="gap filled" style="color:${CASE_COL[it.case] || "var(--ink)"}">${esc(it.answers[0])}</span>`;
-  return `<span class="gap">${it.base ? `<i>${esc(it.base)}</i>` : "&nbsp;"}</span>`;
+  // "der" as placeholder reads like a (wrong) answer ("der Lehrerin"): the noun in brackets already gives der/die/das
+  const ph = it.base && !/^der$/i.test(it.base) ? it.base : "";
+  return `<span class="gap">${ph ? `<i>${esc(ph)}</i>` : "&nbsp;"}</span>`;
 }
 /* Hinweis = one rule card per type (factorized): a compact endings table, with the
    gap's case highlighted. The gender comes from the noun shown after the sentence. */
@@ -651,8 +654,22 @@ function ruleCardHtml(key, cs) {
     ${c.note ? `<p class="why">${esc(c.note)}</p>` : ""}`;
 }
 const caseCode = name => (Object.entries(CASES).find(([k, v]) => v === name) || [])[0];
+/* Nominative gaps: the noun in brackets is already in the nominative, so the
+   article shown there is usually the answer as it is — say so plainly. */
+function nomTip(it) {
+  if (it.mode !== "gaps" || caseCode(it.case) !== "Nom") return "";
+  const m = /^(der|die|das)\s+(.+)$/i.exec((it.noun || "").trim());
+  if (!m) return "";
+  const same = (it.answers[0] || "").toLowerCase() === m[1].toLowerCase();
+  return same ? `Nominativ → die Klammer ist schon richtig: <b>${esc(m[1])}</b> ${esc(m[2])}. Nichts ändern.`
+              : `Nominativ → gleicher Fall wie in der Klammer (${esc(m[1])} ${esc(m[2])}), nur das Wort davor anpassen.`;
+}
 function hintHtml(it) {
-  if (it.mode === "gaps") return ruleCardHtml(ruleKey(it), caseCode(it.case));
+  if (it.mode === "gaps") {
+    const q = it.hint && it.hint.frage ? `<p class="rc-q">${esc(it.hint.frage)} → <b style="color:${CASE_COL[it.case]}">${esc(it.case)}</b></p>` : "";
+    const t = nomTip(it);
+    return q + (t ? `<p class="rc-q nom">${t}</p>` : "") + ruleCardHtml(ruleKey(it), caseCode(it.case));
+  }
   if (it.mode === "sent") return ruleCardHtml(it.article === "bestimmt" ? "def" : "ein", caseCode(it.case));
   return "";
 }
@@ -729,11 +746,12 @@ function checkPlural(user, correct) {
 
 function grade(user, gaveUp) {
   const it = cur;
-  let ok = false, notes = [];
+  let ok = false, notes = [], nomNote = "";
   if (!gaveUp) {
     if (it.mode === "gaps") {
       const r = checkWord(user, it.answers[0]); ok = !!r;
       if (r === "case" && it.type === "n-Deklination") notes.push(`Nomen schreibt man groß: „${it.answers[0]}“`);
+      if (!r) nomNote = nomTip(it);
     } else if (it.mode === "sent") {
       const r = checkSent(user, it.answers); ok = !!r;
       if (r === "case") notes.push(`Achte auf die Großschreibung: „${it.answers[0]}“`);
@@ -754,6 +772,7 @@ function grade(user, gaveUp) {
   renderCard(true);
   let h = ok ? `<p class="verdict ok">Richtig!</p>` : `<p class="verdict bad">${gaveUp ? "Lösung" : "Leider falsch"}${!gaveUp && user ? ` <span style="color:var(--mute);font-weight:500">(du: ${esc(norm(user))})</span>` : ""}</p>`;
   notes.forEach(n => h += `<p class="note">${esc(n)}</p>`);
+  if (nomNote) h += `<p class="note">${nomNote}</p>`;
   if (it.mode === "gaps") {
     h += `<p><b style="color:${CASE_COL[it.case]}">${esc(it.answers[0])}</b> · ${esc(describe(it))}${hintUsed ? ` <span style="color:var(--mute)">(mit Hinweis)</span>` : ""}</p>${it.hint && it.hint.regel ? `<p class="why"><b>Regel:</b> ${esc(it.hint.regel)}</p>` : ""}<p class="why"><b>Grund:</b> ${esc(it.reason)}</p>`;
   } else if (it.mode === "sent") {
