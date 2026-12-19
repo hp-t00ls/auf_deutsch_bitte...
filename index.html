@@ -66,6 +66,15 @@ select{min-height:44px;font-size:16px;border-radius:10px;border:1px solid var(--
 .sent .nh{color:var(--mute);font-size:.8em;white-space:nowrap}
 .hintbox{margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--bg);border:1px dashed var(--line);font-size:15px}
 .hintbox p{margin:2px 0}
+.hintbox .rc-t{margin:0 0 6px}
+.rc-wrap{overflow-x:auto}
+.rc{border-collapse:collapse;font-size:14px;width:100%;font-variant-numeric:tabular-nums}
+.rc th,.rc td{padding:3px 6px;text-align:left;white-space:nowrap}
+.rc thead th{color:var(--mute);font-weight:500;font-size:12px}
+.rc tbody th{color:var(--mute);font-weight:500}
+.rc tr.hi{background:#f3ece614;outline:1px solid var(--line)}
+.rc tr.hi th{color:var(--ink);font-weight:600}
+
 .hintbox .c-Nom{color:var(--nom)}.hintbox .c-Akk{color:var(--akk)}.hintbox .c-Dat{color:var(--dat)}.hintbox .c-Gen{color:var(--gen)}
 .gap.filled{border-color:currentColor;font-weight:600}
 .en{color:var(--mute);margin:0 0 4px;font-size:16px}
@@ -321,37 +330,58 @@ function gemischtEnd(cs, gn) { // after ein-word
   return "en";
 }
 const stem = w => w.replace(/(en|er|es|em|e)$/, "");
+const GN_WORD = {m: "maskulin", f: "feminin", n: "neutrum", pl: "Plural"};
+const looksLikeEnding = t => /Adjektiv|Endung|n-Deklination|Deklination|:\s*-\w|\s-(e|en|er|em|es|n)\b/i.test(t);
+const mentions = (t, w) => w && new RegExp(`(^|[^\\p{L}])${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}([^\\p{L}]|$)`, "iu").test(t);
+function caseQuestion(tokens, i) {
+  // The reason that explains the CASE (trigger / question), never one that explains the ending.
+  const ok = t => t.mark && t.f[5] && !looksLikeEnding(t.f[5]) && !mentions(t.f[5], t.f[0]);
+  if (ok(tokens[i])) return tokens[i].f[5];
+  for (let j = i - 1; j >= 0; j--) {                 // the article of the same noun phrase, if it is a gap too
+    const t = tokens[j];
+    if (t.punct) break;
+    if (t.mark && isAdj(t.f[2])) continue;
+    if (t.mark && DET_TYPES.includes(t.f[2]) && t.f[3] === tokens[i].f[3] && ok(t)) return t.f[5];
+    break;
+  }
+  return "";
+}
+/* Hinweis: three short lines — Fall (with the case question), Nomen (gender), Regel (the ending). */
 function gapHint(tokens, k) {
   const i = tokens.findIndex(t => t.mark && t.k === k);
-  const [word, base, type, cs, gn, why] = tokens[i].f;
-  const parts = [`<b class="c-${cs}">${CASE_NAME[cs]}</b>`];
-  if (GN_NAME[gn]) parts.push(GN_NAME[gn]);
-  let rule = "";
-  const low = (word || "").toLowerCase();
+  const [word, base, type, cs, gn] = tokens[i].f;
+  const low = (word || "").toLowerCase(), where = `${CASE_NAME[cs]} ${GN_WORD[gn] || ""}`.trim();
+  const noun = nounHint(tokens, k);
+  let nomen = "";
+  if (noun.startsWith("Bezugswort: ")) nomen = `Bezugswort: ${noun.slice(12).replace(/ \((Plural|maskulin|feminin|neutrum)\)$/, "")} (${GN_WORD[gn]})`;
+  else if (noun) nomen = `${noun} (${gn === "pl" ? "Plural" : `${GN_WORD[gn]}, Singular`})`;
+  let regel = "";
   if (type === "Artikel" || type === "Possessiv" || type === "Demonstrativ") {
-    if (/^der$/i.test(base) && DEF_ART[cs] && DEF_ART[cs][gn] === low) rule = `bestimmter Artikel: ${CASE_NAME[cs]} ${GN_NAME[gn]} → Signal-Endung -${DER_END[cs][gn]}`;
-    else if (EIN_WORDS.test(base) && DER_END[cs] && (base.toLowerCase().replace(/er$/, "") === "eu" ? false : true)) {
-      const e = einEnd(cs, gn), form = (base + e).toLowerCase();
-      if (form === low) rule = e ? `ein-Wort (${base}…) wie der-Artikel → Endung -${e}` : `ein-Wort im ${CASE_NAME[cs]} ${GN_NAME[gn]}: keine Endung`;
+    if (/^der$/i.test(base) && DEF_ART[cs] && DEF_ART[cs][gn] === low) regel = `bestimmter Artikel, ${where} → Endung -${DER_END[cs][gn]}`;
+    else if (EIN_WORDS.test(base) && DER_END[cs]) {
+      const e = einEnd(cs, gn);
+      if ((base + e).toLowerCase() === low) regel = e ? `wie „ein“, ${where} → Endung -${e}` : `wie „ein“, ${where} → keine Endung`;
     } else if (DIES_WORDS.test(base) && DER_END[cs]) {
       const st = base.replace(/(er|e|es)$/i, ""), e = DER_END[cs][gn];
-      if ((st + e).toLowerCase() === low) rule = `der-Wort (${st}-) wie der-Artikel → Endung -${e}`;
+      if ((st + e).toLowerCase() === low) regel = `wie „der“, ${where} → Endung -${e}`;
     }
   } else if (isAdj(type)) {
     let det = null;
     for (let j = i - 1; j >= 0; j--) { const t = tokens[j]; if (t.punct) break; if (t.mark && isAdj(t.f[2])) continue; det = t; break; }
-    const dw = det ? (det.mark ? det.f[1] : det.word) : "";
+    const dWord = det ? (det.mark ? det.f[0] : det.word) : "";
     const labelled = (/^Adjektiv-(schwach|gemischt|stark)$/.exec(type) || [])[1];
     const inferred = det && det.mark && ["Artikel", "Possessiv", "Demonstrativ"].includes(det.f[2]) ? (EIN_WORDS.test(det.f[1]) ? "gemischt" : "schwach") : (det && /^(der|die|das|dem|den|des|dies\w*|jed\w*|all\w*)$/i.test(det.word || "") ? "schwach" : det && EIN_WORDS.test((det.word || "").replace(/(e|en|em|er|es)$/, "")) ? "gemischt" : "stark");
     const kind = labelled || inferred;
     const e = kind === "schwach" ? adjEnd("schwach", cs, gn) : kind === "gemischt" ? gemischtEnd(cs, gn) : adjEnd("stark", cs, gn);
-    const label = {schwach: "nach der-Wort (schwach)", gemischt: "nach ein-Wort (gemischt)", stark: "ohne Artikel (stark): das Adjektiv zeigt den Fall"}[kind];
-    if ((stem(base) + e).toLowerCase() === low || (base + e).toLowerCase() === low) rule = `Adjektiv ${label} → Endung -${e}`;
-  } else if (type === "n-Deklination") rule = "n-Deklination: außer im Nominativ Singular Endung -(e)n" + (cs === "Gen" && /ns$/.test(word) ? " (Genitiv: -ns)" : "");
-  else if (type === "Relativpronomen") rule = "Relativpronomen: Genus/Zahl vom Bezugswort, Fall aus dem Nebensatz";
-  else if (type === "Pronomen" || type === "Reflexiv") rule = type === "Reflexiv" ? "Reflexivpronomen" : "Personalpronomen";
-  const whyOk = why && !new RegExp(`(^|[^\\p{L}])${word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}([^\\p{L}]|$)`, "iu").test(why);
-  return {head: parts.join(" · "), rule, why: whyOk ? why : ""};
+    const dl = dWord.toLowerCase();
+    const what = /^(der|die|das|dem|den|des)$/.test(dl) ? "bestimmter Artikel" : /^ein(e|en|em|er|es)?$/.test(dl) ? "unbestimmter Artikel" : kind === "gemischt" ? "wie ein" : "wie der";
+    const before = kind === "stark" ? "kein Artikel davor → das Adjektiv zeigt den Fall" : `davor steht „${dWord}“ (${what})`;
+    if ((stem(base) + e).toLowerCase() === low || (base + e).toLowerCase() === low) regel = `${before} → Endung -${e}`;
+  } else if (type === "n-Deklination") regel = "n-Deklination: außer im Nominativ Singular immer -(e)n";
+  else if (type === "Relativpronomen") regel = "Form wie der/die/das: Genus vom Nomen davor, Fall aus dem Nebensatz";
+  else if (type === "Reflexiv") regel = `Reflexivpronomen im ${CASE_NAME[cs]}`;
+  else if (type === "Pronomen") regel = `Personalpronomen im ${CASE_NAME[cs]}`;
+  return {cs, fall: CASE_NAME[cs], frage: caseQuestion(tokens, i), nomen, regel};
 }
 
 function buildGaps(text, errs) {
@@ -482,12 +512,63 @@ function gapHtml(it, filled) {
   if (filled) return `<span class="gap filled" style="color:${CASE_COL[it.case] || "var(--ink)"}">${esc(it.answers[0])}</span>`;
   return `<span class="gap">${it.base ? `<i>${esc(it.base)}</i>` : "&nbsp;"}</span>`;
 }
+/* Hinweis = one rule card per type (factorized): a compact endings table, with the
+   gap's case highlighted. The gender comes from the noun shown after the sentence. */
+const C4 = ["Nominativ", "Akkusativ", "Dativ", "Genitiv"], CK = ["Nom", "Akk", "Dat", "Gen"];
+const RULE_CARDS = {
+  def: {title: "Bestimmter Artikel", sub: "der, die, das", cols: ["m", "f", "n", "Pl"],
+    rows: [["der", "die", "das", "die"], ["den", "die", "das", "die"], ["dem", "der", "dem", "den"], ["des", "der", "des", "der"]]},
+  ein: {title: "ein-Wörter", sub: "ein, kein, mein, dein, sein, ihr, unser, euer", cols: ["m", "f", "n", "Pl"],
+    rows: [["kein", "keine", "kein", "keine"], ["keinen", "keine", "kein", "keine"], ["keinem", "keiner", "keinem", "keinen"], ["keines", "keiner", "keines", "keiner"]],
+    note: "Nominativ m/n und Akkusativ n: keine Endung"},
+  dies: {title: "der-Wörter", sub: "dieser, jeder, welcher, alle … (Endungen wie der/die/das)", cols: ["m", "f", "n", "Pl"],
+    rows: [["dieser", "diese", "dieses", "diese"], ["diesen", "diese", "dieses", "diese"], ["diesem", "dieser", "diesem", "diesen"], ["dieses", "dieser", "dieses", "dieser"]]},
+  schwach: {title: "Adjektiv mit bestimmtem Artikel", sub: "nach der/die/das, dieser, jeder … (schwach)", cols: ["m", "f", "n", "Pl"],
+    rows: [["-e", "-e", "-e", "-en"], ["-en", "-e", "-e", "-en"], ["-en", "-en", "-en", "-en"], ["-en", "-en", "-en", "-en"]],
+    note: "Der Artikel zeigt den Fall, das Adjektiv nimmt fast immer -en"},
+  gemischt: {title: "Adjektiv mit unbestimmtem Artikel", sub: "nach ein, kein, mein, sein … (gemischt)", cols: ["m", "f", "n", "Pl"],
+    rows: [["-er", "-e", "-es", "-en"], ["-en", "-e", "-es", "-en"], ["-en", "-en", "-en", "-en"], ["-en", "-en", "-en", "-en"]],
+    note: "Wo „ein“ keine Endung hat, zeigt das Adjektiv den Fall (-er, -es)"},
+  stark: {title: "Adjektiv ohne Artikel", sub: "kein Artikel davor (stark)", cols: ["m", "f", "n", "Pl"],
+    rows: [["-er", "-e", "-es", "-e"], ["-en", "-e", "-es", "-e"], ["-em", "-er", "-em", "-en"], ["-en", "-er", "-en", "-er"]],
+    note: "Das Adjektiv übernimmt die Endung des Artikels (Ausnahme: Genitiv m/n -en)"},
+  ndekl: {title: "n-Deklination", sub: "maskuline Nomen auf -e, -ent, -ist, -ant … (der Kollege, der Student)", cols: ["Singular", "Plural"],
+    rows: [["der Kollege", "die Kollegen"], ["den Kollegen", "die Kollegen"], ["dem Kollegen", "den Kollegen"], ["des Kollegen", "der Kollegen"]],
+    note: "Außer im Nominativ Singular immer -(e)n"},
+  rel: {title: "Relativpronomen", sub: "Genus/Zahl vom Nomen davor, Fall aus dem Nebensatz", cols: ["m", "f", "n", "Pl"],
+    rows: [["der", "die", "das", "die"], ["den", "die", "das", "die"], ["dem", "der", "dem", "denen"], ["dessen", "deren", "dessen", "deren"]],
+    note: "Wie der bestimmte Artikel, außer Dativ Pl. und Genitiv"},
+  pron: {title: "Personalpronomen", sub: "", cols: ["ich", "du", "er", "sie", "es", "wir", "ihr", "sie/Sie"],
+    rows: [["ich", "du", "er", "sie", "es", "wir", "ihr", "sie"], ["mich", "dich", "ihn", "sie", "es", "uns", "euch", "sie"], ["mir", "dir", "ihm", "ihr", "ihm", "uns", "euch", "ihnen"], null], short: true},
+  refl: {title: "Reflexivpronomen", sub: "", cols: ["ich", "du", "er/sie/es", "wir", "ihr", "sie/Sie"],
+    rows: [null, ["mich", "dich", "sich", "uns", "euch", "sich"], ["mir", "dir", "sich", "uns", "euch", "sich"], null], short: true}
+};
+function ruleKey(it) {
+  const t = it.type, b = (it.base || "").toLowerCase();
+  if (/^Adjektiv/.test(t)) {
+    const m = /^Adjektiv-(schwach|gemischt|stark)$/.exec(t);
+    if (m) return m[1];
+    const k = it.hint && /bestimmter Artikel|wie der/.test(it.hint.regel || "") ? "schwach" : it.hint && /unbestimmter|wie ein/.test(it.hint.regel || "") ? "gemischt" : "stark";
+    return k;
+  }
+  if (t === "Artikel" || t === "Possessiv" || t === "Demonstrativ") return b === "der" ? "def" : EIN_WORDS.test(b) ? "ein" : "dies";
+  return {"n-Deklination": "ndekl", "Relativpronomen": "rel", "Pronomen": "pron", "Reflexiv": "refl"}[t] || "";
+}
+function ruleCardHtml(key, cs) {
+  const c = RULE_CARDS[key]; if (!c) return "";
+  const hi = CK.indexOf(cs);
+  const rows = c.rows.map((r, i) => r ? `<tr class="${i === hi ? "hi" : ""}"><th>${c.short ? C4[i].slice(0, 3) + "." : C4[i]}</th>${r.map(x => `<td>${esc(x)}</td>`).join("")}</tr>` : "").join("");
+  return `<p class="rc-t"><b>${esc(c.title)}</b>${c.sub ? ` <span class="why">· ${esc(c.sub)}</span>` : ""}</p>
+    <div class="rc-wrap"><table class="rc"><thead><tr><th></th>${c.cols.map(x => `<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div>
+    ${c.note ? `<p class="why">${esc(c.note)}</p>` : ""}`;
+}
 function showHint() {
-  if (!cur || answered || cur.mode !== "gaps" || !cur.hint) return;
+  if (!cur || answered || cur.mode !== "gaps") return;
+  if (hintUsed) { grade("", true); return; }          // second tap: show the solution
   hintUsed = true;
-  const h = cur.hint;
-  $("hintBox").innerHTML = `<p>${h.head}</p>${h.rule ? `<p>${esc(h.rule)}</p>` : ""}${h.why ? `<p class="why"><b>Grund:</b> ${esc(h.why)}</p>` : ""}`;
-  $("hintBox").hidden = false; $("hintBtn").hidden = true;
+  $("hintBox").innerHTML = ruleCardHtml(ruleKey(cur), (Object.entries(CASES).find(([k, v]) => v === cur.case) || [])[0]) || `<p>${esc(cur.case)}</p>`;
+  $("hintBox").hidden = false;
+  $("hintBtn").textContent = "Lösung";
   if ($("ans") && matchMedia("(pointer:fine)").matches) $("ans").focus({preventScroll: true});
 }
 
@@ -580,7 +661,7 @@ function grade(user, gaveUp) {
   let h = ok ? `<p class="verdict ok">Richtig!</p>` : `<p class="verdict bad">${gaveUp ? "Lösung" : "Leider falsch"}${!gaveUp && user ? ` <span style="color:var(--mute);font-weight:500">(du: ${esc(norm(user))})</span>` : ""}</p>`;
   notes.forEach(n => h += `<p class="note">${esc(n)}</p>`);
   if (it.mode === "gaps") {
-    h += `<p><b style="color:${CASE_COL[it.case]}">${esc(it.answers[0])}</b> · ${esc(describe(it))}${hintUsed ? ` <span style="color:var(--mute)">(mit Hinweis)</span>` : ""}</p>${it.hint && it.hint.rule ? `<p class="why"><b>Regel:</b> ${esc(it.hint.rule)}</p>` : ""}<p class="why"><b>Grund:</b> ${esc(it.reason)}</p>`;
+    h += `<p><b style="color:${CASE_COL[it.case]}">${esc(it.answers[0])}</b> · ${esc(describe(it))}${hintUsed ? ` <span style="color:var(--mute)">(mit Hinweis)</span>` : ""}</p>${it.hint && it.hint.regel ? `<p class="why"><b>Regel:</b> ${esc(it.hint.regel)}</p>` : ""}<p class="why"><b>Grund:</b> ${esc(it.reason)}</p>`;
   } else if (it.mode === "sent") {
     h += `<p><b style="color:${CASE_COL[it.case]}">${esc(it.case)}</b> ← ${esc(it.trigger)} (${esc(it.ttype)})</p>`;
     if (it.answers.length > 1) h += `<p class="why">Beide Formen sind korrekt: ${it.answers.map(esc).join(" / ")}</p>`;
@@ -597,7 +678,9 @@ function next() {
   cur = pick(); answered = false;
   $("fb").classList.remove("on"); $("fb").innerHTML = "";
   $("ans").value = ""; $("ans").readOnly = false; $("goBtn").textContent = "Prüfen"; $("skipBtn").hidden = false;
-  hintUsed = false; $("hintBox").hidden = true; $("hintBox").innerHTML = ""; $("hintBtn").hidden = !(cur && cur.mode === "gaps" && cur.hint);
+  hintUsed = false; $("hintBox").hidden = true; $("hintBox").innerHTML = "";
+  const hasHint = !!(cur && cur.mode === "gaps" && cur.hint);   // Lücken: "Hinweis" (then "Lösung") replaces "Weiß nicht"
+  $("hintBtn").hidden = !hasHint; $("hintBtn").textContent = "Hinweis"; $("skipBtn").hidden = hasHint;
   renderCard(false);
   if (cur && matchMedia("(pointer:fine)").matches) $("ans").focus({preventScroll: true});
 }
