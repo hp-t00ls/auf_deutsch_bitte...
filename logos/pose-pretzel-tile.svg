@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <title>Auf Deutsch, bitte – pose-estimation pretzel</title>
+  <rect id="tile" width="1024" height="1024" rx="230.4" fill="#17123a"/>
+  <g id="links" stroke="#e8892b" fill="none">
+    <line x1="304.3" y1="663.8" x2="485.6" y2="471.3" stroke-width="50.0"/>
+    <line x1="485.6" y1="471.3" x2="670.9" y2="352.3" stroke-width="75.0"/>
+    <line x1="670.9" y1="352.3" x2="812.3" y2="522.4" stroke-width="75.0"/>
+    <line x1="812.3" y1="522.4" x2="678.9" y2="694.9" stroke-width="67.5"/>
+    <line x1="678.9" y1="694.9" x2="535.2" y2="739.6" stroke-width="67.5"/>
+    <line x1="535.2" y1="739.6" x2="304.3" y2="663.8" stroke-width="67.5"/>
+    <line x1="304.3" y1="663.8" x2="199.7" y2="511.2" stroke-width="71.0"/>
+    <line x1="199.7" y1="511.2" x2="317.1" y2="335.5" stroke-width="68.0"/>
+    <line x1="317.1" y1="335.5" x2="485.6" y2="471.3" stroke-width="79.9"/>
+    <line x1="485.6" y1="471.3" x2="678.9" y2="694.9" stroke-width="37.5"/>
+  </g>
+  <g id="rings" fill="#17123a">
+    <circle cx="485.6" cy="471.3" r="61.9"/>
+    <circle cx="670.9" cy="352.3" r="55.4"/>
+    <circle cx="812.3" cy="522.4" r="50.7"/>
+    <circle cx="678.9" cy="694.9" r="47.5"/>
+    <circle cx="535.2" cy="739.6" r="44.2"/>
+    <circle cx="304.3" cy="663.8" r="54.7"/>
+    <circle cx="199.7" cy="511.2" r="45.0"/>
+    <circle cx="317.1" cy="335.5" r="58.1"/>
+  </g>
+  <g id="dots" fill="#ffffff">
+    <circle cx="485.6" cy="471.3" r="53.9"/>
+    <circle cx="670.9" cy="352.3" r="47.4"/>
+    <circle cx="812.3" cy="522.4" r="42.7"/>
+    <circle cx="678.9" cy="694.9" r="39.5"/>
+    <circle cx="535.2" cy="739.6" r="36.3"/>
+    <circle cx="304.3" cy="663.8" r="46.7"/>
+    <circle cx="199.7" cy="511.2" r="37.1"/>
+    <circle cx="317.1" cy="335.5" r="50.1"/>
+  </g>
+</svg>
