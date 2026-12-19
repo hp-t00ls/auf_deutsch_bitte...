@@ -225,7 +225,7 @@ const PLURAL_RULES = {
   f_uml_e: ["Fem. ¨-e", "Exception: short feminine nouns (Stadt, Hand, Nacht, Wand, Wurst, Maus) → ¨-e."],
   f_uml: ["Mutter, Tochter", "Exception: die Mutter, die Tochter → umlaut only, no ending."],
   nis: ["-nis → -nisse", "-nis → -nisse (the s doubles)."],
-  m_weak: ["n-Deklination", "n-Deklination (masc. -e people/animals, -ent, -ant, -ist, -oge, + Mensch, Nachbar, Herr, Name, Gedanke) → -(e)n."],
+  m_weak: ["Mask. weak", "Weak masculine nouns (people/animals on -e, -ent, -ant, -ist, -oge, + Mensch, Nachbar, Herr, Name, Gedanke) → -(e)n."],
   m_e: ["Mask. -e", "Masculine → -e, here WITHOUT umlaut. Memorise it: der Tag, -e."],
   m_uml_e: ["Mask. ¨-e", "Masculine → -e WITH umlaut. Memorise it: der Stuhl, ¨-e."],
   m_zero: ["Mask. -el/-en/-er", "Masculine on -el, -en, -er → no ending, no umlaut."],
@@ -589,7 +589,7 @@ const PLURAL_CARD = {
   m: {title: "Maskulin (der)", rows: [
     {id: "m1", rule: "-el, -en, -er", then: "–", ex: ["Lehrer", "Wagen", "Onkel"]},
     {id: "m1u", rule: "… oft mit Umlaut", words: ["Vater", "Bruder", "Garten", "Mantel", "Vogel", "Apfel", "Boden", "Laden", "Ofen"], then: "¨", ex: ["Väter", "Gärten"]},
-    {id: "m2", rule: "n-Deklination: -e (Person/Tier), -ent, -ant, -ist, -oge, -at, -ot", words: ["Mensch", "Herr", "Nachbar", "Bauer", "Held"], then: "-(e)n", ex: ["Kollegen", "Studenten", "Polizisten"]},
+    {id: "m2", rule: "weak: -e (Person/Tier), -ent, -ant, -ist, -oge, -at, -ot", words: ["Mensch", "Herr", "Nachbar", "Bauer", "Held"], then: "-(e)n", ex: ["Kollegen", "Studenten", "Polizisten"]},
     {id: "mling", rule: "-ling", then: "-e", ex: ["Lehrlinge"]},
     {id: "mor", rule: "-or", then: "-en", ex: ["Motoren", "Doktoren"]},
     {id: "mismus", rule: "-ismus", then: "-ismen", ex: ["Organismen"]},
