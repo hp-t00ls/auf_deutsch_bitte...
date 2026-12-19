@@ -83,6 +83,14 @@ select{min-height:44px;font-size:16px;border-radius:10px;border:1px solid var(--
 form.ans{display:flex;gap:8px;margin-top:22px}
 form.ans input{flex:1;min-height:52px;font-size:20px;border-radius:12px;border:1px solid var(--line);background:var(--bg);padding:0 14px}
 form.ans input[readonly]{opacity:.75}
+form.ans{align-items:stretch}
+form.ans .btn{min-height:52px;padding:0 18px;font-size:16px;align-self:stretch;height:auto}
+@media(max-width:420px){form.ans .btn{padding:0 12px}}
+.pc-g{margin:8px 0 2px;font-weight:600}
+.hintbox .pr{margin:0;padding:4px 8px;border-radius:8px;font-size:14px;line-height:1.4}
+.hintbox .pr b{white-space:nowrap}
+.hintbox .pr .ex{color:var(--mute);font-size:13px;white-space:nowrap}
+.hintbox .pr.hi{background:#f3ece614;outline:1px solid var(--line)}
 .keys{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .key{min-width:48px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--sf2);cursor:pointer;font-size:18px}
 .keys .btn{margin-left:auto}
@@ -157,12 +165,11 @@ footer code{overflow-wrap:anywhere}
     <form class="ans" id="ansForm" autocomplete="off">
       <label class="vh" for="ans">Deine Antwort</label>
       <input id="ans" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="Antwort…">
+      <button class="btn" id="hintBtn" type="button">Hinweis</button>
       <button class="btn main" id="goBtn" type="submit">Prüfen</button>
     </form>
     <div class="keys" id="keys">
       <button class="key" type="button" data-k="ä">ä</button><button class="key" type="button" data-k="ö">ö</button><button class="key" type="button" data-k="ü">ü</button><button class="key" type="button" data-k="ß">ß</button>
-      <button class="btn small" id="hintBtn" type="button">Hinweis</button>
-      <button class="btn small" id="skipBtn" type="button">Weiß nicht</button>
     </div>
     <div class="hintbox" id="hintBox" hidden></div>
     <div class="fb" id="fb"></div>
@@ -562,11 +569,72 @@ function ruleCardHtml(key, cs) {
     <div class="rc-wrap"><table class="rc"><thead><tr><th></th>${c.cols.map(x => `<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div>
     ${c.note ? `<p class="why">${esc(c.note)}</p>` : ""}`;
 }
+/* Plural Hinweis: one generic card per gender + rules for all genders; rows are highlighted by the noun's
+   ending (not by its stored pattern), so the hint teaches the rule without giving away the answer. */
+const PLURAL_CARD = {
+  f: {title: "Feminin (die)", rows: [
+    {id: "f1", when: "-ung, -heit, -keit, -schaft, -ion, -tät, -ik, -ei", then: "-en", ex: "Zeitung → Zeitungen"},
+    {id: "f2", when: "-e, -el, -er", then: "-n", ex: "Lampe → Lampen"},
+    {id: "f3", when: "-in", then: "-innen", ex: "Lehrerin → Lehrerinnen"},
+    {id: "f4", when: "kurze Wörter (Stadt, Hand, Nacht, Wand …)", then: "¨-e", ex: "Hand → Hände"},
+    {id: "fx", when: "Ausnahmen: Mutter, Tochter", then: "nur ¨", ex: "Tochter → Töchter"},
+    {id: "f5", when: "sonst", then: "-(e)n", ex: "Frau → Frauen"}]},
+  m: {title: "Maskulin (der)", rows: [
+    {id: "m1", when: "-el, -en, -er", then: "keine Endung, manchmal ¨", ex: "Lehrer → Lehrer, Vater → Väter"},
+    {id: "m2", when: "n-Deklination: -e (Personen/Tiere), -ent, -ant, -ist, -oge; Mensch, Herr …", then: "-(e)n", ex: "Kollege → Kollegen"},
+    {id: "m3", when: "meistens", then: "-e, oft mit ¨", ex: "Tag → Tage, Stuhl → Stühle"},
+    {id: "m4", when: "kleine Gruppe (Mann, Wald, Mund, Gott …)", then: "¨-er", ex: "Wald → Wälder"}]},
+  n: {title: "Neutrum (das)", rows: [
+    {id: "n1", when: "-chen, -lein, -el, -er, -en, Ge-…-e", then: "keine Endung", ex: "Mädchen → Mädchen"},
+    {id: "n2", when: "kurze Wörter", then: "¨-er (Umlaut wo möglich)", ex: "Kind → Kinder, Buch → Bücher"},
+    {id: "n3", when: "meistens", then: "-e, nie Umlaut", ex: "Jahr → Jahre"},
+    {id: "n4", when: "kleine Gruppe (Auge, Ende, Ohr, Bett, Herz …)", then: "-(e)n", ex: "Ohr → Ohren"}]},
+  all: {title: "Alle Genera", rows: [
+    {id: "s", when: "Fremdwörter, Endung auf Vokal (-o, -a, -i, -y, -é)", then: "-s", ex: "Auto → Autos"},
+    {id: "nis", when: "-nis", then: "-nisse", ex: "Ergebnis → Ergebnisse"},
+    {id: "um", when: "-um", then: "-en oder -a", ex: "Museum → Museen"}]}
+};
+function pluralRows(article, singular) {
+  const g = {der: "m", die: "f", das: "n"}[article], w = singular.toLowerCase(), hi = new Set();
+  if (/nis$/.test(w)) hi.add("nis");
+  else if (/um$/.test(w) && !/aum$/.test(w)) hi.add("um");             // Museum, Zentrum — not Baum, Raum
+  else if (/[aoiyé]$/.test(w) && !/(ei|ie)$/.test(w)) hi.add("s");         // Auto, Kamera, Taxi, Hobby, Café
+  if (!hi.size) {
+    if (g === "f") {
+      if (/(ung|heit|keit|schaft|ion|tät|ik|ei)$/.test(w)) hi.add("f1");
+      else if (/in$/.test(w)) hi.add("f3");
+      else if (/(e|el|er)$/.test(w)) { hi.add("f2"); if (/er$/.test(w)) hi.add("fx"); }
+      else { hi.add("f4"); hi.add("f5"); }
+    } else if (g === "m") {
+      if (/(el|en|er)$/.test(w)) hi.add("m1");
+      else if (/(e|ent|ant|ist|oge)$/.test(w)) hi.add("m2");
+      else { hi.add("m2"); hi.add("m3"); hi.add("m4"); }
+    } else if (g === "n") {
+      if (/(chen|lein|er|en)$/.test(w) || (/el$/.test(w) && !/iel$/.test(w)) || /^ge.*e$/.test(w)) hi.add("n1");   // not Spiel, Ziel
+      else if (/e$/.test(w)) { hi.add("n3"); hi.add("n4"); }
+      else { hi.add("n2"); hi.add("n3"); hi.add("n4"); }
+    }
+  }
+  return {g, hi};
+}
+function pluralCardHtml(it) {
+  const {g, hi} = pluralRows(it.article, it.singular);
+  const block = key => { const c = PLURAL_CARD[key];
+    return `<p class="pc-g">${esc(c.title)}</p>${c.rows.map(r => `<p class="pr${hi.has(r.id) ? " hi" : ""}">${esc(r.when)} <b>→ ${esc(r.then)}</b> <span class="ex">${esc(r.ex)}</span></p>`).join("")}`; };
+  return `<p class="rc-t"><b>Plural-Regeln</b> <span class="why">· markiert: passt zur Endung von „${esc(it.singular)}“</span></p>${block(g)}${block("all")}`;
+}
+const caseCode = name => (Object.entries(CASES).find(([k, v]) => v === name) || [])[0];
+function hintHtml(it) {
+  if (it.mode === "gaps") return ruleCardHtml(ruleKey(it), caseCode(it.case));
+  if (it.mode === "sent") return ruleCardHtml(it.article === "bestimmt" ? "def" : "ein", caseCode(it.case));
+  if (it.mode === "plural") return pluralCardHtml(it);
+  return "";
+}
 function showHint() {
-  if (!cur || answered || cur.mode !== "gaps") return;
+  if (!cur || answered) return;
   if (hintUsed) { grade("", true); return; }          // second tap: show the solution
   hintUsed = true;
-  $("hintBox").innerHTML = ruleCardHtml(ruleKey(cur), (Object.entries(CASES).find(([k, v]) => v === cur.case) || [])[0]) || `<p>${esc(cur.case)}</p>`;
+  $("hintBox").innerHTML = hintHtml(cur) || `<p>${esc(cur.case || "")}</p>`;
   $("hintBox").hidden = false;
   $("hintBtn").textContent = "Lösung";
   if ($("ans") && matchMedia("(pointer:fine)").matches) $("ans").focus({preventScroll: true});
@@ -669,7 +737,7 @@ function grade(user, gaveUp) {
     h += `<p><b style="color:var(--warn)">die ${esc(it.answers[0])}</b></p><p class="why"><b>Regel:</b> ${esc(PLURAL_RULES[it.pattern][1])}</p>`;
   }
   $("fb").innerHTML = h; $("fb").classList.add("on");
-  $("ans").readOnly = true; $("goBtn").textContent = "Weiter"; $("skipBtn").hidden = true; $("hintBtn").hidden = true;
+  $("ans").readOnly = true; $("goBtn").textContent = "Weiter"; $("hintBtn").hidden = true;
   $("goBtn").focus({preventScroll: true});
   renderSess(); renderStats();
 }
@@ -677,10 +745,9 @@ function grade(user, gaveUp) {
 function next() {
   cur = pick(); answered = false;
   $("fb").classList.remove("on"); $("fb").innerHTML = "";
-  $("ans").value = ""; $("ans").readOnly = false; $("goBtn").textContent = "Prüfen"; $("skipBtn").hidden = false;
+  $("ans").value = ""; $("ans").readOnly = false; $("goBtn").textContent = "Prüfen";
   hintUsed = false; $("hintBox").hidden = true; $("hintBox").innerHTML = "";
-  const hasHint = !!(cur && cur.mode === "gaps" && cur.hint);   // Lücken: "Hinweis" (then "Lösung") replaces "Weiß nicht"
-  $("hintBtn").hidden = !hasHint; $("hintBtn").textContent = "Hinweis"; $("skipBtn").hidden = hasHint;
+  $("hintBtn").hidden = !cur; $("hintBtn").textContent = "Hinweis";   // all tabs: "Hinweis", then "Lösung"
   renderCard(false);
   if (cur && matchMedia("(pointer:fine)").matches) $("ans").focus({preventScroll: true});
 }
@@ -826,7 +893,6 @@ $("ansForm").addEventListener("submit", e => {
   if (!norm(v)) { $("ans").focus(); return; }
   grade(v, false);
 });
-$("skipBtn").addEventListener("click", () => { if (cur && !answered) grade("", true); });
 $("hintBtn").addEventListener("click", showHint);
 $("keys").addEventListener("pointerdown", e => { if (e.target.closest(".key")) e.preventDefault(); });
 $("keys").addEventListener("click", e => {
