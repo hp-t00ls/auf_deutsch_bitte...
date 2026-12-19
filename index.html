@@ -40,7 +40,7 @@ h2{font:600 20px/1.2 "Barlow Semi Condensed",Barlow,sans-serif;margin:0 0 10px}
 .btn.small{min-height:36px;padding:0 12px;font-size:14px}
 .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
 @media(min-width:900px){.grid{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:start}.side{position:sticky;top:16px}}
-.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:var(--sf);padding:5px;border-radius:14px;margin-bottom:12px}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;background:var(--sf);padding:5px;border-radius:14px;margin-bottom:12px}
 .tab{min-height:44px;border:0;border-radius:10px;background:none;cursor:pointer;color:var(--mute);font-weight:500;line-height:1.15}
 .tab small{display:block;font-size:13px;opacity:.85}
 .tab[aria-selected=true]{background:var(--sf2);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
@@ -86,11 +86,6 @@ form.ans input[readonly]{opacity:.75}
 form.ans{align-items:stretch}
 form.ans .btn{min-height:52px;padding:0 18px;font-size:16px;align-self:stretch;height:auto}
 @media(max-width:420px){form.ans .btn{padding:0 12px}}
-.pc-g{margin:8px 0 2px;font-weight:600}
-.hintbox .pr{margin:0;padding:4px 8px;border-radius:8px;font-size:14px;line-height:1.4}
-.hintbox .pr b{white-space:nowrap}
-.hintbox .pr .ex{color:var(--mute);font-size:13px;white-space:nowrap}
-.hintbox .pr.hi{background:#f3ece614;outline:1px solid var(--line)}
 .keys{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .key{min-width:48px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--sf2);cursor:pointer;font-size:18px}
 .keys .btn{margin-left:auto}
@@ -130,6 +125,42 @@ ul.slips small{display:block;color:var(--mute);font-size:13px}
 .err ul{margin:4px 0 0;padding-left:18px}
 footer{color:var(--mute);font-size:13px;margin-top:24px;line-height:1.6}
 footer code{overflow-wrap:anywhere}
+main.tables-on .filters,main.tables-on .card,main.tables-on .sess,.grid.tables-wide>aside{display:none}
+.grid.tables-wide{grid-template-columns:minmax(0,1fr)!important}
+.tables h2{font:600 22px/1.2 "Barlow Semi Condensed",Barlow,sans-serif;margin:18px 0 4px}
+.tables h2:first-child{margin-top:4px}
+.tables .sub{margin:0 0 10px}
+.gx{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.gb{background:var(--sf);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.gb h3{margin:0 0 6px;font-size:16px;font-weight:500;color:var(--mute)}
+.gb h3 span{font:600 22px "Barlow Semi Condensed",Barlow,sans-serif;margin-right:6px}
+.g-der h3 span{color:var(--nom)}.g-die h3 span{color:var(--akk)}.g-das h3 span{color:var(--dat)}
+.gb .lab{margin:8px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}
+.gb .chips{display:flex;flex-wrap:wrap;gap:5px;margin:0}
+.gb .chips span{border:1px solid var(--line);border-radius:999px;padding:1px 9px;font-size:14px;font-weight:600}
+.g-der .chips span{color:var(--nom)}.g-die .chips span{color:var(--akk)}.g-das .chips span{color:var(--dat)}
+.gb .chips i,.gb ul i,.pt i{font-style:normal;font-weight:400;color:var(--mute)}
+.gb ul{margin:0;padding-left:18px;font-size:14px;line-height:1.5}
+.gb .warn{margin:8px 0 0;font-size:13px;color:var(--warn)}
+.tw{overflow-x:auto;background:var(--sf);border:1px solid var(--line);border-radius:16px}
+.pt{border-collapse:collapse;width:100%;font-size:14px;line-height:1.45}
+.pt th{text-align:left;font-weight:500;color:var(--mute);font-size:12px;text-transform:uppercase;letter-spacing:.04em;padding:10px 12px 6px}
+.pt td{padding:9px 12px;border-top:1px solid var(--line);vertical-align:top}
+.pt td.pe{font:600 18px "Barlow Semi Condensed",Barlow,sans-serif;color:var(--warn);white-space:nowrap}
+.pt td.pe small{display:block;font:400 12px Barlow,sans-serif;color:var(--mute)}
+}
+.pt td.ex{color:var(--mute);white-space:nowrap}
+.pt td.ex span{display:block}
+@media(max-width:600px){
+  .pt thead{display:none}
+  .pt tr{display:block;padding:10px 12px;border-top:1px solid var(--line)}
+  .pt tbody tr:first-child{border-top:0}
+  .pt td{display:block;border:0;padding:2px 0}
+  .pt td.pe small{display:inline;margin-left:8px}
+  .pt td.ex{white-space:normal;font-size:13px}
+  .pt td.ex span{display:inline}
+  .pt td.ex span+span::before{content:" · "}
+.plink{background:none;border:0;color:var(--mute);text-decoration:underline;cursor:pointer;font-size:14px;padding:6px 0;margin-top:2px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
 </head>
@@ -156,6 +187,7 @@ footer code{overflow-wrap:anywhere}
     <button class="tab" role="tab" data-mode="gaps" aria-selected="true">Lücken<small>B1–C1</small></button>
     <button class="tab" role="tab" data-mode="sent" aria-selected="false">Fälle<small>Artikel + Nomen</small></button>
     <button class="tab" role="tab" data-mode="plural" aria-selected="false">Plural<small>Muster</small></button>
+    <button class="tab" role="tab" data-view="tables" aria-selected="false">Tabellen<small>Genus · Plural</small></button>
   </div>
   <details class="filters" id="filters"><summary id="filterSum">Filter: alles</summary><div class="frow" id="frow"></div></details>
 
@@ -175,6 +207,52 @@ footer code{overflow-wrap:anywhere}
     <div class="fb" id="fb"></div>
   </section>
   <div class="sess"><span id="sessScore">Heute: 0 / 0</span><span id="sessStreak"></span></div>
+
+  <section class="tables" id="tables" hidden>
+    <h2 id="tGenus">Genus: der, die oder das?</h2>
+    <p class="sub">Die Endung entscheidet meistens. Endung schlägt Bedeutung: das Mädchen, das Fräulein.</p>
+    <div class="gx">
+      <div class="gb g-der"><h3><span>der</span> maskulin</h3>
+        <p class="lab">Endungen</p>
+        <p class="chips"><span>-er <i>(Person, Gerät)</i></span><span>-ling</span><span>-ismus</span><span>-ist</span><span>-ent</span><span>-ant</span><span>-or</span><span>-ig</span><span>-ich</span><span>-en <i>(Garten, Wagen)</i></span></p>
+        <p class="lab">Wortgruppen</p>
+        <ul><li>männliche Personen und Tiere</li><li>Tage, Monate, Jahreszeiten: der Montag, der Mai, der Winter</li><li>Himmelsrichtungen: der Norden</li><li>Wetter: der Regen, der Wind, der Schnee</li><li>Alkohol: der Wein, der Schnaps <i>(aber das Bier)</i></li><li>Automarken: der BMW, der Audi</li><li>Nomen aus Verben ohne Endung: der Lauf, der Gang, der Schlaf</li></ul>
+        <p class="warn">Achtung: das Fenster, das Zimmer, die Butter, die Mutter</p>
+      </div>
+      <div class="gb g-die"><h3><span>die</span> feminin</h3>
+        <p class="lab">Endungen</p>
+        <p class="chips"><span>-ung</span><span>-heit</span><span>-keit</span><span>-schaft</span><span>-ion</span><span>-tät</span><span>-ik</span><span>-ur</span><span>-ei</span><span>-enz</span><span>-anz</span><span>-ie</span><span>-in</span><span>-e <i>(≈ 90 %)</i></span><span>-t <i>(aus Verben: Fahrt, Sicht)</i></span></p>
+        <p class="lab">Wortgruppen</p>
+        <ul><li>weibliche Personen und Tiere <i>(aber das Mädchen)</i></li><li>Zahlen: die Eins, die Million</li><li>viele Bäume und Blumen: die Eiche, die Rose</li><li>Schiffe und Flugzeuge: die Titanic, die Boeing</li><li>Motorräder: die Harley</li><li>deutsche Flüsse meist: die Donau, die Elbe <i>(aber der Rhein)</i></li></ul>
+        <p class="warn">Achtung -e: der Junge, der Name, der Käse, das Auge, das Ende</p>
+      </div>
+      <div class="gb g-das"><h3><span>das</span> neutral</h3>
+        <p class="lab">Endungen</p>
+        <p class="chips"><span>-chen</span><span>-lein</span><span>-um</span><span>-ment</span><span>-ma</span><span>-tum</span><span>-nis <i>(oft)</i></span><span>Ge-…(e)</span><span>-o</span><span>-ing</span></p>
+        <p class="lab">Wortgruppen</p>
+        <ul><li>Infinitive als Nomen: das Essen, das Lernen</li><li>Farben: das Rot · Sprachen: das Deutsch</li><li>Metalle und Elemente: das Gold, das Eisen</li><li>die meisten Länder und Städte: das schöne Berlin <i>(aber die Schweiz, die Türkei, der Iran)</i></li><li>Buchstaben: das A · Bruchzahlen: das Viertel <i>(aber die Hälfte)</i></li><li>junge Lebewesen: das Kind, das Kalb, das Baby</li></ul>
+        <p class="warn">Achtung: der Irrtum, der Reichtum, die Erlaubnis, die Kenntnis</p>
+      </div>
+    </div>
+
+    <h2 id="tPlural">Plural: die Muster</h2>
+    <p class="sub">Der Artikel im Plural ist immer <b>die</b>. Dativ Plural: + -n (den Kindern), außer bei Plural auf -s oder -n.</p>
+    <div class="tw"><table class="pt">
+      <thead><tr><th>Plural</th><th>Typisch für</th><th>Beispiele</th></tr></thead>
+      <tbody>
+        <tr><td class="pe">–<small>keine Endung</small></td><td>der/das auf <b>-el, -er, -en</b> · das auf <b>-chen, -lein</b> · <b>Ge-…-e</b></td><td class="ex"><span>Lehrer → Lehrer</span><span>Mädchen → Mädchen</span><span>Gebäude → Gebäude</span></td></tr>
+        <tr><td class="pe">¨<small>nur Umlaut</small></td><td>einige der auf <b>-el, -er, -en</b> · die: nur <b>Mutter, Tochter</b></td><td class="ex"><span>Vater → Väter</span><span>Garten → Gärten</span><span>Mutter → Mütter</span></td></tr>
+        <tr><td class="pe">-e</td><td>die meisten <b>der</b> und <b>das</b> (einsilbig) · der auf <b>-ling</b> · das auf <b>-ment</b> · <b>-nis → -nisse</b></td><td class="ex"><span>Tag → Tage</span><span>Jahr → Jahre</span><span>Ergebnis → Ergebnisse</span></td></tr>
+        <tr><td class="pe">¨-e</td><td>viele <b>der</b> mit a, o, u, au · ca. 30 einsilbige <b>die</b>: Hand, Stadt, Nacht, Wand, Wurst, Maus, Kuh, Kraft, Nuss</td><td class="ex"><span>Stuhl → Stühle</span><span>Baum → Bäume</span><span>Hand → Hände</span></td></tr>
+        <tr><td class="pe">-er / ¨-er</td><td>viele kurze <b>das</b>: Kind, Haus, Buch, Land, Bild, Dorf, Glas, Wort · wenige <b>der</b>: Mann, Wald, Gott, Mund, Geist · <b>-tum → -tümer</b></td><td class="ex"><span>Kind → Kinder</span><span>Haus → Häuser</span><span>Mann → Männer</span></td></tr>
+        <tr><td class="pe">-(e)n</td><td>fast alle <b>die</b> (-ung, -heit, -keit, -schaft, -ion, -tät, -e, -el, -er …) · weak masculine: <b>der</b> auf -e (Person/Tier), -ent, -ant, -ist, -oge, -at, -ot; Mensch, Herr, Nachbar · wenige <b>das</b>: Auge, Ende, Ohr, Bett, Herz, Interesse</td><td class="ex"><span>Zeitung → Zeitungen</span><span>Lampe → Lampen</span><span>Kollege → Kollegen</span><span>Auge → Augen</span></td></tr>
+        <tr><td class="pe">-nen</td><td><b>die</b> auf <b>-in</b></td><td class="ex"><span>Lehrerin → Lehrerinnen</span></td></tr>
+        <tr><td class="pe">-en / -a / -men</td><td>Fremdwörter: <b>-um → -en/-a</b> · <b>-ma → -men</b> · <b>-or → -oren</b> · <b>-ismus → -ismen</b></td><td class="ex"><span>Museum → Museen</span><span>Praktikum → Praktika</span><span>Thema → Themen</span><span>Motor → Motoren</span></td></tr>
+        <tr><td class="pe">-s</td><td>Fremdwörter, Wörter auf Vokal (außer -e), Abkürzungen, Namen</td><td class="ex"><span>Auto → Autos</span><span>Hotel → Hotels</span><span>Park → Parks</span><span>LKW → LKWs</span></td></tr>
+      </tbody>
+    </table></div>
+    <p class="sub"><b>Faustregeln:</b> die → fast immer -(e)n · der → meist -e (oft mit ¨) · das → -e oder -er · Fremdwort → -s</p>
+  </section>
 </main>
 
 <aside class="side">
@@ -569,70 +647,15 @@ function ruleCardHtml(key, cs) {
     <div class="rc-wrap"><table class="rc"><thead><tr><th></th>${c.cols.map(x => `<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div>
     ${c.note ? `<p class="why">${esc(c.note)}</p>` : ""}`;
 }
-/* Plural Hinweis: one generic card per gender + rules for all genders; rows are highlighted by the noun's
-   ending (not by its stored pattern), so the hint teaches the rule without giving away the answer. */
-const PLURAL_CARD = {
-  f: {title: "Feminin (die)", rows: [
-    {id: "f1", when: "-ung, -heit, -keit, -schaft, -ion, -tät, -ik, -ei", then: "-en", ex: "Zeitung → Zeitungen"},
-    {id: "f2", when: "-e, -el, -er", then: "-n", ex: "Lampe → Lampen"},
-    {id: "f3", when: "-in", then: "-innen", ex: "Lehrerin → Lehrerinnen"},
-    {id: "f4", when: "kurze Wörter (Stadt, Hand, Nacht, Wand …)", then: "¨-e", ex: "Hand → Hände"},
-    {id: "fx", when: "Ausnahmen: Mutter, Tochter", then: "nur ¨", ex: "Tochter → Töchter"},
-    {id: "f5", when: "sonst", then: "-(e)n", ex: "Frau → Frauen"}]},
-  m: {title: "Maskulin (der)", rows: [
-    {id: "m1", when: "-el, -en, -er", then: "keine Endung, manchmal ¨", ex: "Lehrer → Lehrer, Vater → Väter"},
-    {id: "m2", when: "n-Deklination: -e (Personen/Tiere), -ent, -ant, -ist, -oge; Mensch, Herr …", then: "-(e)n", ex: "Kollege → Kollegen"},
-    {id: "m3", when: "meistens", then: "-e, oft mit ¨", ex: "Tag → Tage, Stuhl → Stühle"},
-    {id: "m4", when: "kleine Gruppe (Mann, Wald, Mund, Gott …)", then: "¨-er", ex: "Wald → Wälder"}]},
-  n: {title: "Neutrum (das)", rows: [
-    {id: "n1", when: "-chen, -lein, -el, -er, -en, Ge-…-e", then: "keine Endung", ex: "Mädchen → Mädchen"},
-    {id: "n2", when: "kurze Wörter", then: "¨-er (Umlaut wo möglich)", ex: "Kind → Kinder, Buch → Bücher"},
-    {id: "n3", when: "meistens", then: "-e, nie Umlaut", ex: "Jahr → Jahre"},
-    {id: "n4", when: "kleine Gruppe (Auge, Ende, Ohr, Bett, Herz …)", then: "-(e)n", ex: "Ohr → Ohren"}]},
-  all: {title: "Alle Genera", rows: [
-    {id: "s", when: "Fremdwörter, Endung auf Vokal (-o, -a, -i, -y, -é)", then: "-s", ex: "Auto → Autos"},
-    {id: "nis", when: "-nis", then: "-nisse", ex: "Ergebnis → Ergebnisse"},
-    {id: "um", when: "-um", then: "-en oder -a", ex: "Museum → Museen"}]}
-};
-function pluralRows(article, singular) {
-  const g = {der: "m", die: "f", das: "n"}[article], w = singular.toLowerCase(), hi = new Set();
-  if (/nis$/.test(w)) hi.add("nis");
-  else if (/um$/.test(w) && !/aum$/.test(w)) hi.add("um");             // Museum, Zentrum — not Baum, Raum
-  else if (/[aoiyé]$/.test(w) && !/(ei|ie)$/.test(w)) hi.add("s");         // Auto, Kamera, Taxi, Hobby, Café
-  if (!hi.size) {
-    if (g === "f") {
-      if (/(ung|heit|keit|schaft|ion|tät|ik|ei)$/.test(w)) hi.add("f1");
-      else if (/in$/.test(w)) hi.add("f3");
-      else if (/(e|el|er)$/.test(w)) { hi.add("f2"); if (/er$/.test(w)) hi.add("fx"); }
-      else { hi.add("f4"); hi.add("f5"); }
-    } else if (g === "m") {
-      if (/(el|en|er)$/.test(w)) hi.add("m1");
-      else if (/(e|ent|ant|ist|oge)$/.test(w)) hi.add("m2");
-      else { hi.add("m2"); hi.add("m3"); hi.add("m4"); }
-    } else if (g === "n") {
-      if (/(chen|lein|er|en)$/.test(w) || (/el$/.test(w) && !/iel$/.test(w)) || /^ge.*e$/.test(w)) hi.add("n1");   // not Spiel, Ziel
-      else if (/e$/.test(w)) { hi.add("n3"); hi.add("n4"); }
-      else { hi.add("n2"); hi.add("n3"); hi.add("n4"); }
-    }
-  }
-  return {g, hi};
-}
-function pluralCardHtml(it) {
-  const {g, hi} = pluralRows(it.article, it.singular);
-  const block = key => { const c = PLURAL_CARD[key];
-    return `<p class="pc-g">${esc(c.title)}</p>${c.rows.map(r => `<p class="pr${hi.has(r.id) ? " hi" : ""}">${esc(r.when)} <b>→ ${esc(r.then)}</b> <span class="ex">${esc(r.ex)}</span></p>`).join("")}`; };
-  return `<p class="rc-t"><b>Plural-Regeln</b> <span class="why">· markiert: passt zur Endung von „${esc(it.singular)}“</span></p>${block(g)}${block("all")}`;
-}
 const caseCode = name => (Object.entries(CASES).find(([k, v]) => v === name) || [])[0];
 function hintHtml(it) {
   if (it.mode === "gaps") return ruleCardHtml(ruleKey(it), caseCode(it.case));
   if (it.mode === "sent") return ruleCardHtml(it.article === "bestimmt" ? "def" : "ein", caseCode(it.case));
-  if (it.mode === "plural") return pluralCardHtml(it);
   return "";
 }
 function showHint() {
   if (!cur || answered) return;
-  if (hintUsed) { grade("", true); return; }          // second tap: show the solution
+  if (hintUsed || cur.mode === "plural") { grade("", true); return; }   // second tap (Plural: first tap) shows the solution
   hintUsed = true;
   $("hintBox").innerHTML = hintHtml(cur) || `<p>${esc(cur.case || "")}</p>`;
   $("hintBox").hidden = false;
@@ -661,7 +684,7 @@ function renderCard(filled) {
     $("prompt").innerHTML = `<p class="sent">${esc(it.before)}${gapHtml(it, filled)}${esc(it.after)}</p>${en}<div class="hint"><span class="chip">${esc(it.noun)}${it.plural ? " (Pl.)" : ""}</span><span class="chip">${esc(it.article)}</span></div>`;
   } else {
     $("tag").innerHTML = `<b>Plural</b><span>${esc(it.english)}</span><span class="count">${seen}</span>`;
-    $("prompt").innerHTML = `<p class="big">${esc(it.article)} ${esc(it.singular)}</p><p class="sent">die ${filled ? `<span class="gap filled" style="color:var(--warn)">${esc(it.answers[0])}</span>` : `<span class="gap">&nbsp;</span>`}</p>`;
+    $("prompt").innerHTML = `<p class="big">${esc(it.article)} ${esc(it.singular)}</p><p class="sent">die ${filled ? `<span class="gap filled" style="color:var(--warn)">${esc(it.answers[0])}</span>` : `<span class="gap">&nbsp;</span>`}</p><button class="plink" type="button" data-goto="tPlural">Plural-Tabelle →</button>`;
   }
 }
 
@@ -747,7 +770,7 @@ function next() {
   $("fb").classList.remove("on"); $("fb").innerHTML = "";
   $("ans").value = ""; $("ans").readOnly = false; $("goBtn").textContent = "Prüfen";
   hintUsed = false; $("hintBox").hidden = true; $("hintBox").innerHTML = "";
-  $("hintBtn").hidden = !cur; $("hintBtn").textContent = "Hinweis";   // all tabs: "Hinweis", then "Lösung"
+  $("hintBtn").hidden = !cur; $("hintBtn").textContent = cur && cur.mode === "plural" ? "Lösung" : "Hinweis";   // Plural: rules live in the Tabellen tab
   renderCard(false);
   if (cur && matchMedia("(pointer:fine)").matches) $("ans").focus({preventScroll: true});
 }
@@ -877,7 +900,19 @@ $("fileIn").addEventListener("change", async e => {
   if (n) applyNew(t, "Datei"); else showErrs("Keine passende TSV-Datei erkannt (Kopfzeile prüfen).");
   e.target.value = "";
 });
-document.querySelector(".tabs").addEventListener("click", e => { const t = e.target.closest(".tab"); if (t) setMode(t.dataset.mode); });
+function showTables(on, anchor) {
+  document.querySelector("main").classList.toggle("tables-on", on);
+  document.querySelector(".grid").classList.toggle("tables-wide", on);   // use the full width, hide the stats sidebar
+  $("tables").hidden = !on;
+  document.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-selected", on ? t.dataset.view === "tables" : t.dataset.mode === ui.mode));
+  if (on) (anchor ? $(anchor) : $("tables")).scrollIntoView({block: "start"});
+}
+document.querySelector(".tabs").addEventListener("click", e => {
+  const t = e.target.closest(".tab"); if (!t) return;
+  if (t.dataset.view === "tables") { showTables(true); return; }
+  showTables(false); setMode(t.dataset.mode);
+});
+$("prompt").addEventListener("click", e => { const g = e.target.closest("[data-goto]"); if (g) showTables(true, g.dataset.goto); });
 $("frow").addEventListener("change", e => {
   const el = e.target;
   if (el.id === "f-smart") ui.smart = el.checked;
