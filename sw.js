@@ -2,8 +2,8 @@
    - Pages, code and word lists: network first (always the latest from GitHub when
      online), cached copy when offline.
    - Recordings (mp3): cached after the first play, so they work offline too. */
-const SHELL = "adb-shell-v1", AUDIO = "adb-audio-v1";
-const PRECACHE = ["./", "./wortschatz.html", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./b1c1_corpus.tsv", "./sentence_corpus.tsv", "./plural_nouns.tsv"];
+const SHELL = "adb-shell-v2", AUDIO = "adb-audio-v1";
+const PRECACHE = ["./", "./wortschatz.html", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./b1c1_corpus.tsv", "./sentence_corpus.tsv", "./plural_nouns.tsv", "./prep_corpus.tsv", "./adjective_corpus.tsv"];
 
 self.addEventListener("install", e => {
   self.skipWaiting();

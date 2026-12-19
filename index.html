@@ -40,9 +40,11 @@ h2{font:600 20px/1.2 "Barlow Semi Condensed",Barlow,sans-serif;margin:0 0 10px}
 .btn.small{min-height:36px;padding:0 12px;font-size:14px}
 .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
 @media(min-width:900px){.grid{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:start}.side{position:sticky;top:16px}}
-.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;background:var(--sf);padding:5px;border-radius:14px;margin-bottom:12px}
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;background:var(--sf);padding:5px;border-radius:14px;margin-bottom:12px}
 .tab{min-height:44px;border:0;border-radius:10px;background:none;cursor:pointer;color:var(--mute);font-weight:500;line-height:1.15}
 .tab small{display:block;font-size:13px;opacity:.85}
+.tab .sh{display:none}
+@media(max-width:640px){.tab{font-size:14px;padding:0 2px}.tab small{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tab .lg{display:none}.tab .sh{display:inline}}
 .tab[aria-selected=true]{background:var(--sf2);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
 details.filters{margin-bottom:12px}
 details.filters summary{cursor:pointer;color:var(--mute);font-size:14px;padding:6px 2px;list-style:none}
@@ -64,10 +66,6 @@ select{min-height:44px;font-size:16px;border-radius:10px;border:1px solid var(--
 .gap{display:inline-block;min-width:4.2em;border-bottom:3px solid var(--mute);padding:0 4px;text-align:center;line-height:1.2}
 .gap i{font-style:normal;font-size:.62em;color:var(--mute);font-weight:500}
 .sent .nh{color:var(--mute);font-size:.8em;white-space:nowrap}
-.hintbox{margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--bg);border:1px dashed var(--line);font-size:15px}
-.hintbox p{margin:2px 0}
-.hintbox .rc-t{margin:0 0 6px}
-.hintbox .rc-q{margin:0 0 6px}.hintbox .rc-q.nom{color:var(--warn)}
 .rc-wrap{overflow-x:auto}
 .rc{border-collapse:collapse;font-size:14px;width:100%;font-variant-numeric:tabular-nums}
 .rc th,.rc td{padding:3px 6px;text-align:left;white-space:nowrap}
@@ -161,6 +159,31 @@ main.tables-on .filters,main.tables-on .card,main.tables-on .sess,.grid.tables-w
   .pt td.ex span{display:inline}
   .pt td.ex span+span::before{content:" · "}
 }
+.backbar{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0}
+.backbar[hidden]{display:none}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 6px}
+.toc button{border:1px solid var(--line);background:var(--sf);border-radius:999px;padding:5px 11px;font-size:14px;cursor:pointer;color:var(--ink)}
+.tables h2,.tables .rcb,.tables .cb{scroll-margin-top:64px}
+.c-Nom{color:var(--nom)}.c-Akk{color:var(--akk)}.c-Dat{color:var(--dat)}.c-Gen{color:var(--gen)}
+.cx{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.cb{background:var(--sf);border:1px solid var(--line);border-radius:16px;padding:12px 14px;font-size:14px}
+.cb h3{margin:0 0 6px;font-size:15px;font-weight:500;color:var(--mute)}
+.cb h3 span{font:600 21px "Barlow Semi Condensed",Barlow,sans-serif;margin-right:6px}
+.cb ul{margin:0;padding-left:18px;line-height:1.5}.cb ul i{font-style:normal;font-weight:600}
+.cb .lab{margin:8px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}
+.cb .chips{display:flex;flex-wrap:wrap;gap:5px;margin:0}
+.cb .chips span{border:1px solid var(--line);border-radius:999px;padding:1px 9px;font-weight:600}
+.cb[data-case=Akk] .chips span{color:var(--akk)}.cb[data-case=Dat] .chips span{color:var(--dat)}.cb[data-case=Gen] .chips span{color:var(--gen)}
+.cb .also{margin:6px 0 0;color:var(--mute)}.cb .none{margin:0;color:var(--mute)}
+.cb .art{margin:0;font-variant-numeric:tabular-nums}
+.cb[data-case=Nom] .art b{color:var(--nom)}.cb[data-case=Akk] .art b{color:var(--akk)}.cb[data-case=Dat] .art b{color:var(--dat)}.cb[data-case=Gen] .art b{color:var(--gen)}
+.pt td.ok{font-weight:600}
+.rx{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.rcb{background:var(--sf);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.rcb .rc-t{margin:0 0 6px}.rcb .why{margin:6px 0 0}
+.tables .on{outline:2px solid var(--warn);outline-offset:2px}
+.pt tr.on{outline:0;background:#f3c76a1f}
+@media(max-width:600px){.pt td[data-l]::before{content:attr(data-l) " ";color:var(--mute);font-size:12px}}
 .faust{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;background:#f3c76a14;border:1px solid #f3c76a55;border-radius:14px;padding:10px 14px;margin:0 0 10px;font-size:15px}
 .faust b{color:var(--warn);font:600 17px "Barlow Semi Condensed",Barlow,sans-serif;width:100%}
 .faust i{font-style:normal;font-weight:600}.faust i.g-der{color:var(--nom)}.faust i.g-die{color:var(--akk)}.faust i.g-das{color:var(--dat)}
@@ -189,9 +212,10 @@ main.tables-on .filters,main.tables-on .card,main.tables-on .sess,.grid.tables-w
 <main>
   <div class="tabs" role="tablist">
     <button class="tab" role="tab" data-mode="gaps" aria-selected="true">Lücken<small>B1–C1</small></button>
-    <button class="tab" role="tab" data-mode="sent" aria-selected="false">Fälle<small>Artikel + Nomen</small></button>
+    <button class="tab" role="tab" data-mode="sent" aria-selected="false">Fälle<small><span class="lg">Artikel + Nomen</span><span class="sh">Artikel</span></small></button>
     <button class="tab" role="tab" data-mode="plural" aria-selected="false">Plural<small>Muster</small></button>
-    <button class="tab" role="tab" data-view="tables" aria-selected="false">Tabellen<small>Genus · Plural</small></button>
+    <button class="tab" role="tab" data-mode="prep" aria-selected="false"><span class="lg">Präpositionen</span><span class="sh">Präp.</span><small><span class="lg">+ Deklination</span><span class="sh">+ Dekl.</span></small></button>
+    <button class="tab" role="tab" data-view="tables" aria-selected="false">Tabellen<small>alle Regeln</small></button>
   </div>
   <details class="filters" id="filters"><summary id="filterSum">Filter: alles</summary><div class="frow" id="frow"></div></details>
 
@@ -207,12 +231,105 @@ main.tables-on .filters,main.tables-on .card,main.tables-on .sess,.grid.tables-w
     <div class="keys" id="keys">
       <button class="key" type="button" data-k="ä">ä</button><button class="key" type="button" data-k="ö">ö</button><button class="key" type="button" data-k="ü">ü</button><button class="key" type="button" data-k="ß">ß</button>
     </div>
-    <div class="hintbox" id="hintBox" hidden></div>
     <div class="fb" id="fb"></div>
   </section>
   <div class="sess"><span id="sessScore">Heute: 0 / 0</span><span id="sessStreak"></span></div>
 
   <section class="tables" id="tables" hidden>
+    <div class="backbar" id="backBar" hidden><button class="btn" id="backBtn" type="button">← Zurück zur Übung</button></div>
+    <nav class="toc" aria-label="Tabellen">
+      <button type="button" data-goto="tFaelle">Fälle + Präpositionen</button><button type="button" data-goto="tWechsel">Wo? / Wohin?</button><button type="button" data-goto="tOrt">Orte</button><button type="button" data-goto="tZeit">Zeit</button><button type="button" data-goto="tArtikel">Artikel</button><button type="button" data-goto="tAdjektiv">Adjektive</button><button type="button" data-goto="tPronomen">Pronomen</button><button type="button" data-goto="tGenus">Genus</button><button type="button" data-goto="tPlural">Plural</button>
+    </nav>
+
+    <h2 id="tFaelle">Fälle: wann welcher Fall?</h2>
+    <p class="sub">Den Fall bestimmt das Verb, die Präposition oder die Rolle im Satz.</p>
+    <div class="cx">
+      <div class="cb" data-case="Nom"><h3><span class="c-Nom">Nominativ</span> wer? was?</h3>
+        <ul><li>Subjekt: <i>Der Hund</i> bellt.</li><li>nach <b>sein, werden, bleiben</b>: Er ist <i>ein Freund</i>.</li></ul>
+        <p class="lab">Präpositionen</p><p class="none">keine</p>
+        <p class="lab">Artikel m · f · n · Pl</p><p class="art">der · die · das · die<br>ein · eine · ein · –</p>
+      </div>
+      <div class="cb" data-case="Akk"><h3><span class="c-Akk">Akkusativ</span> wen? was?</h3>
+        <ul><li>direktes Objekt: Ich sehe <i>den Film</i>.</li><li><b>es gibt</b> + Akk.: Es gibt <i>einen Park</i>.</li><li>Zeit ohne Präposition: <i>jeden Tag</i>, <i>nächsten Montag</i></li></ul>
+        <p class="lab">Präpositionen</p><p class="chips"><span>bis</span><span>durch</span><span>entlang</span><span>für</span><span>gegen</span><span>ohne</span><span>um</span></p>
+        <p class="also">+ Wechselpräpositionen bei <b>wohin?</b></p>
+        <p class="lab">Artikel m · f · n · Pl</p><p class="art"><b>den</b> · die · das · die<br><b>einen</b> · eine · ein · –</p>
+      </div>
+      <div class="cb" data-case="Dat"><h3><span class="c-Dat">Dativ</span> wem?</h3>
+        <ul><li>indirektes Objekt (meist Person): Ich gebe <i>dem Kind</i> ein Buch.</li><li>Dativ-Verben: <b>helfen, danken, gefallen, gehören, antworten, gratulieren, passen, schmecken, glauben, vertrauen, zuhören, wehtun</b></li></ul>
+        <p class="lab">Präpositionen</p><p class="chips"><span>ab</span><span>aus</span><span>außer</span><span>bei</span><span>gegenüber</span><span>mit</span><span>nach</span><span>seit</span><span>von</span><span>zu</span></p>
+        <p class="also">+ Wechselpräpositionen bei <b>wo?</b></p>
+        <p class="lab">Artikel m · f · n · Pl</p><p class="art"><b>dem</b> · <b>der</b> · <b>dem</b> · <b>den</b> (+n)<br><b>einem</b> · <b>einer</b> · <b>einem</b> · –</p>
+      </div>
+      <div class="cb" data-case="Gen"><h3><span class="c-Gen">Genitiv</span> wessen?</h3>
+        <ul><li>Besitz: das Auto <i>des Vaters</i></li><li>gesprochen oft Dativ: wegen <i>dem</i> Regen</li></ul>
+        <p class="lab">Präpositionen</p><p class="chips"><span>(an)statt</span><span>außerhalb</span><span>innerhalb</span><span>trotz</span><span>während</span><span>wegen</span></p>
+        <p class="lab">Artikel m · f · n · Pl</p><p class="art"><b>des</b> (+s) · <b>der</b> · <b>des</b> (+s) · <b>der</b><br><b>eines</b> · <b>einer</b> · <b>eines</b> · –</p>
+      </div>
+    </div>
+    <div class="faust"><b>Merkhilfe</b><span>Akkusativ: durch, ohne, gegen, für, um → „DOGFU“</span><span>Dativ: aus, bei, mit, nach, seit, von, zu</span><span>Kontraktionen: am · ans · beim · im · ins · vom · zum · zur</span></div>
+
+    <h2 id="tWechsel">Wechselpräpositionen: wo? oder wohin?</h2>
+    <p class="sub"><b class="c-Dat">wo?</b> (Ort, keine Richtung) → Dativ · <b class="c-Akk">wohin?</b> (Bewegung zum Ziel) → Akkusativ. Verbpaare: liegen/legen · stehen/stellen · sitzen/setzen · hängen (hing)/hängen (hängte).</p>
+    <div class="tw"><table class="pt" id="wtab">
+      <thead><tr><th>Präp.</th><th>wo? → Dativ</th><th>wohin? → Akkusativ</th></tr></thead>
+      <tbody>
+        <tr data-k="an"><td class="pe">an</td><td data-l="wo?">Das Bild hängt an <b class="c-Dat">der</b> Wand.</td><td data-l="wohin?">Ich hänge das Bild an <b class="c-Akk">die</b> Wand.</td></tr>
+        <tr data-k="auf"><td class="pe">auf</td><td data-l="wo?">Das Buch liegt auf <b class="c-Dat">dem</b> Tisch.</td><td data-l="wohin?">Ich lege das Buch auf <b class="c-Akk">den</b> Tisch.</td></tr>
+        <tr data-k="hinter"><td class="pe">hinter</td><td data-l="wo?">Das Rad steht hinter <b class="c-Dat">dem</b> Haus.</td><td data-l="wohin?">Ich stelle das Rad hinter <b class="c-Akk">das</b> Haus.</td></tr>
+        <tr data-k="in"><td class="pe">in</td><td data-l="wo?">Wir sind <b class="c-Dat">im</b> Kino.</td><td data-l="wohin?">Wir gehen <b class="c-Akk">ins</b> Kino.</td></tr>
+        <tr data-k="neben"><td class="pe">neben</td><td data-l="wo?">Der Stuhl steht neben <b class="c-Dat">dem</b> Schrank.</td><td data-l="wohin?">Ich stelle den Stuhl neben <b class="c-Akk">den</b> Schrank.</td></tr>
+        <tr data-k="über"><td class="pe">über</td><td data-l="wo?">Die Lampe hängt über <b class="c-Dat">dem</b> Tisch.</td><td data-l="wohin?">Ich hänge die Lampe über <b class="c-Akk">den</b> Tisch.</td></tr>
+        <tr data-k="unter"><td class="pe">unter</td><td data-l="wo?">Die Katze liegt unter <b class="c-Dat">dem</b> Bett.</td><td data-l="wohin?">Die Katze kriecht unter <b class="c-Akk">das</b> Bett.</td></tr>
+        <tr data-k="vor"><td class="pe">vor</td><td data-l="wo?">Wir warten vor <b class="c-Dat">dem</b> Kino.</td><td data-l="wohin?">Er stellt sich vor <b class="c-Akk">die</b> Tür.</td></tr>
+        <tr data-k="zwischen"><td class="pe">zwischen</td><td data-l="wo?">Der Ball liegt zwischen <b class="c-Dat">den</b> Stühlen.</td><td data-l="wohin?">Der Ball rollt zwischen <b class="c-Akk">die</b> Stühle.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2 id="tOrt">Orte: wo? wohin? woher?</h2>
+    <p class="sub">wo? und woher? → immer Dativ. wohin? mit in/an/auf → Akkusativ; nach und zu bleiben Dativ.</p>
+    <div class="tw"><table class="pt ot">
+      <thead><tr><th>Ort</th><th>wo?</th><th>wohin?</th><th>woher?</th></tr></thead>
+      <tbody>
+        <tr><td class="ok">Städte, Länder ohne Artikel</td><td data-l="wo?">in Berlin</td><td data-l="wohin?"><b>nach</b> Berlin</td><td data-l="woher?">aus Berlin</td></tr>
+        <tr><td class="ok">Länder mit Artikel</td><td data-l="wo?">in der Schweiz</td><td data-l="wohin?">in die Schweiz</td><td data-l="woher?">aus der Schweiz</td></tr>
+        <tr><td class="ok">Gebäude, Räume</td><td data-l="wo?">im Kino</td><td data-l="wohin?">ins Kino</td><td data-l="woher?">aus dem Kino</td></tr>
+        <tr><td class="ok">Personen, Arzt, Firma</td><td data-l="wo?"><b>beim</b> Arzt</td><td data-l="wohin?"><b>zum</b> Arzt</td><td data-l="woher?"><b>vom</b> Arzt</td></tr>
+        <tr><td class="ok">Wasser, Rand (Meer, See, Fluss)</td><td data-l="wo?">am Meer</td><td data-l="wohin?">ans Meer</td><td data-l="woher?">vom Meer</td></tr>
+        <tr><td class="ok">Plätze, Veranstaltungen, Inseln</td><td data-l="wo?">auf dem Markt</td><td data-l="wohin?">auf den Markt</td><td data-l="woher?">vom Markt</td></tr>
+        <tr><td class="ok">Uni, Schule (Institution)</td><td data-l="wo?">an der Uni</td><td data-l="wohin?">an die Uni · zur Uni</td><td data-l="woher?">von der Uni</td></tr>
+        <tr><td class="ok">Berge, Wald</td><td data-l="wo?">in den Bergen</td><td data-l="wohin?">in die Berge</td><td data-l="woher?">aus den Bergen</td></tr>
+        <tr><td class="ok">Arbeit</td><td data-l="wo?">bei der Arbeit</td><td data-l="wohin?">zur Arbeit</td><td data-l="woher?">von der Arbeit</td></tr>
+        <tr><td class="ok">Zuhause</td><td data-l="wo?"><b>zu</b> Hause</td><td data-l="wohin?"><b>nach</b> Hause</td><td data-l="woher?"><b>von zu</b> Hause</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2 id="tZeit">Zeit: am, im, um …</h2>
+    <div class="tw"><table class="pt zt">
+      <thead><tr><th>Präp.</th><th>wofür</th><th>Beispiele</th></tr></thead>
+      <tbody>
+        <tr><td class="pe">um</td><td>Uhrzeit</td><td class="ex"><span>um 8 Uhr</span><span>um Mitternacht</span></td></tr>
+        <tr><td class="pe">am</td><td>Tage, Datum, Tageszeiten, Wochenende · <b>aber: in der Nacht</b></td><td class="ex"><span>am Montag</span><span>am 3. Mai</span><span>am Abend</span></td></tr>
+        <tr><td class="pe">im</td><td>Monate, Jahreszeiten · Jahre ohne Präposition</td><td class="ex"><span>im Mai</span><span>im Sommer</span><span>2026 / im Jahr 2026</span></td></tr>
+        <tr><td class="pe">in</td><td>+ Dativ: Zeitpunkt in der Zukunft</td><td class="ex"><span>in zwei Wochen</span></td></tr>
+        <tr><td class="pe">vor</td><td>+ Dativ: in der Vergangenheit (ago) · vor einem Ereignis</td><td class="ex"><span>vor drei Jahren</span><span>vor dem Essen</span></td></tr>
+        <tr><td class="pe">nach</td><td>+ Dativ: nach einem Ereignis</td><td class="ex"><span>nach der Arbeit</span></td></tr>
+        <tr><td class="pe">seit</td><td>+ Dativ: begann früher, dauert noch an (Präsens!)</td><td class="ex"><span>seit einem Jahr</span></td></tr>
+        <tr><td class="pe">ab</td><td>+ Dativ: Beginn (from … on)</td><td class="ex"><span>ab Montag</span><span>ab 9 Uhr</span></td></tr>
+        <tr><td class="pe">bis</td><td>Ende (bis zu + Dativ)</td><td class="ex"><span>bis Freitag</span><span>bis zum Abend</span></td></tr>
+        <tr><td class="pe">für</td><td>+ Akkusativ: geplante Dauer</td><td class="ex"><span>für eine Woche</span></td></tr>
+        <tr><td class="pe">während</td><td>+ Genitiv: gleichzeitig</td><td class="ex"><span>während des Urlaubs</span></td></tr>
+      </tbody>
+    </table></div>
+
+    <h2 id="tArtikel">Artikel</h2>
+    <div class="rx"><div class="rcb" data-rc="def"></div><div class="rcb" data-rc="ein"></div><div class="rcb" data-rc="dies"></div></div>
+    <h2 id="tAdjektiv">Adjektivendungen</h2>
+    <p class="sub">Zeigt der Artikel schon den Fall? Dann nimmt das Adjektiv meist -e/-en. Sonst zeigt das Adjektiv den Fall.</p>
+    <div class="rx"><div class="rcb" data-rc="schwach"></div><div class="rcb" data-rc="gemischt"></div><div class="rcb" data-rc="stark"></div></div>
+    <h2 id="tPronomen">Pronomen und n-Deklination</h2>
+    <div class="rx"><div class="rcb" data-rc="pron"></div><div class="rcb" data-rc="refl"></div><div class="rcb" data-rc="rel"></div><div class="rcb" data-rc="ndekl"></div></div>
+
     <h2 id="tGenus">Genus: der, die oder das?</h2>
     <p class="sub">Die Endung entscheidet meistens. Endung schlägt Bedeutung: das Mädchen, das Fräulein.</p>
     <div class="gx">
@@ -277,7 +394,7 @@ main.tables-on .filters,main.tables-on .card,main.tables-on .sess,.grid.tables-w
   </section>
   <section class="panel">
     <h2>Eigene Dateien laden</h2>
-    <p class="sub">Falls Sync hier blockiert ist: die TSV-Dateien aus dem Repo auswählen (eine oder alle drei).</p>
+    <p class="sub">Falls Sync hier blockiert ist: die TSV-Dateien aus dem Repo auswählen (eine oder mehrere).</p>
     <input type="file" id="fileIn" accept=".tsv,.txt,text/tab-separated-values,text/plain" multiple>
   </section>
 </aside>
@@ -289,7 +406,7 @@ main.tables-on .filters,main.tables-on .card,main.tables-on .sess,.grid.tables-w
 {
 const HOSTED = /^https?:$/.test(location.protocol);
 const RAW = "https://raw.githubusercontent.com/hp-t00ls/auf_deutsch_bitte.../main/";
-const FILES = {b1c1: "b1c1_corpus.tsv", sent: "sentence_corpus.tsv", plural: "plural_nouns.tsv"};
+const FILES = {b1c1: "b1c1_corpus.tsv", sent: "sentence_corpus.tsv", plural: "plural_nouns.tsv", prep: "prep_corpus.tsv", adj: "adjective_corpus.tsv"};
 const CASES = {Nom: "Nominativ", Akk: "Akkusativ", Dat: "Dativ", Gen: "Genitiv"};
 const CASE_LIST = ["Nominativ", "Akkusativ", "Dativ", "Genitiv"];
 const CASE_COL = {Nominativ: "var(--nom)", Akkusativ: "var(--akk)", Dativ: "var(--dat)", Genitiv: "var(--gen)"};
@@ -473,12 +590,12 @@ function gapHint(tokens, k) {
   return {cs, fall: CASE_NAME[cs], frage: caseQuestion(tokens, i), nomen, regel};
 }
 
-function buildGaps(text, errs) {
+function buildGaps(text, errs, label = "b1c1") {
   const out = [];
   for (const r of parseTsv(text).rows) {
     const src = r.german || "";
     const marks = [...src.matchAll(MARK)];
-    if (!marks.length) { errs.push(`b1c1 Zeile ${r._line}: keine {…}-Markierung`); continue; }
+    if (!marks.length) { errs.push(`${label} Zeile ${r._line}: keine {…}-Markierung`); continue; }
     const plain = src.replace(MARK, (m, w) => w);
     const toks = tokenize(src, MARK);
     const bad = [];
@@ -492,7 +609,7 @@ function buildGaps(text, errs) {
         case: CASES[cs], gn, reason, level: r.level, topic: r.topic, english: r.english, full: plain,
         noun: nounHint(toks, k), hint: gapHint(toks, k)};
     });
-    if (bad.length) { errs.push(`b1c1 Zeile ${r._line}: unbekannt ${bad.join(", ")}`); continue; }
+    if (bad.length) { errs.push(`${label} Zeile ${r._line}: unbekannt ${bad.join(", ")}`); continue; }
     out.push(...items);
   }
   return out;
@@ -530,16 +647,47 @@ function buildPlural(text, errs) {
   return out;
 }
 
-let texts = {b1c1: "", sent: "", plural: ""}, src = "", stamp = "", D = {gaps: [], sent: [], plural: []}, loadErrs = [];
+/* Präpositionen tab: preposition cards (prep_corpus.tsv) + adjective declension sentences (adjective_corpus.tsv) */
+const PREP_GROUPS = ["Akkusativ", "Dativ", "Genitiv", "Wechsel: wo?", "Wechsel: wohin?", "Wo/Wohin/Woher", "Zeit"];
+function nounGender(noun) {
+  if (/\(Pl\.\)/.test(noun)) return "pl";
+  const a = (noun.split(" ")[0] || "").toLowerCase();
+  return {der: "m", die: "f", das: "n", eine: "f"}[a] || "-";
+}
+function buildPrep(text, adjText, errs) {
+  const out = [];
+  for (const r of parseTsv(text).rows) {
+    const answers = (r.answer || "").split("|").map(a => a.trim()).filter(Boolean);
+    const problems = [];
+    if (!PREP_GROUPS.includes(r.group)) problems.push(`Gruppe „${r.group}“`);
+    if (!CASES[r.case]) problems.push(`Fall „${r.case}“`);
+    if (!(r.german || "").includes("___")) problems.push("kein ___");
+    if (!answers.length) problems.push("keine Antwort");
+    if (problems.length) { errs.push(`prep Zeile ${r._line} (${r.id || "?"}): ${problems.join(", ")}`); continue; }
+    const [before, ...rest] = r.german.split("___");
+    const after = rest.join("___");
+    // capital letter when the gap starts the sentence
+    const fix = a => before.trim() ? a : a.charAt(0).toUpperCase() + a.slice(1);
+    out.push({id: "r" + (r.id || hash(r.german)), mode: "prep", kind: "prep", group: r.group, before, after,
+      answers: answers.map(fix), prep: r.prep, cs: r.case, case: CASES[r.case], gn: nounGender(r.noun || ""),
+      noun: r.noun, english: r.english, why: r.why, full: before + fix(answers[0]) + after});
+  }
+  for (const it of buildGaps(adjText, errs, "adjective")) out.push(Object.assign(it, {id: "a" + it.id.slice(1), mode: "prep", kind: "dekl", group: "Adjektiv-Deklination"}));
+  return out;
+}
+const isGapLike = it => it.mode === "gaps" || it.kind === "dekl";
+
+let texts = {b1c1: "", sent: "", plural: "", prep: "", adj: ""}, src = "", stamp = "", D = {gaps: [], sent: [], plural: [], prep: []}, loadErrs = [];
 function compile(t) {
   const errs = [];
-  const d = {gaps: buildGaps(t.b1c1, errs), sent: buildSent(t.sent, errs), plural: buildPlural(t.plural, errs)};
+  const d = {gaps: buildGaps(t.b1c1, errs), sent: buildSent(t.sent, errs), plural: buildPlural(t.plural, errs), prep: buildPrep(t.prep, t.adj, errs)};
   return {d, errs};
 }
+const total = () => D.gaps.length + D.sent.length + D.plural.length + D.prep.length;
 function useTexts(t, from, when) {
   const {d, errs} = compile(t);
   texts = t; D = d; src = from; stamp = when; loadErrs = errs;
-  $("corpusInfo").textContent = `${D.gaps.length + D.sent.length + D.plural.length} Karten · ${from}, ${when}`;
+  $("corpusInfo").textContent = `${total()} Karten · ${from}, ${when}`;
 }
 
 const cached = store.get("adb.corpus", null);
@@ -549,7 +697,8 @@ if (cached && cached.t && cached.t.b1c1 && cached.t.sent && cached.t.plural) use
 let prog = store.get("adb.prog", {});
 let slips = store.get("adb.slips", []);
 const saveProg = () => { store.set("adb.prog", prog); store.set("adb.slips", slips.slice(0, 40)); };
-let ui = Object.assign({mode: "gaps", f: {gaps: {}, sent: {}, plural: {}}, enFirst: false, smart: true}, store.get("adb.ui", {}));
+let ui = Object.assign({mode: "gaps", f: {}, enFirst: false, smart: true}, store.get("adb.ui", {}));
+["gaps", "sent", "plural", "prep"].forEach(m => { ui.f[m] = ui.f[m] || {}; });
 const saveUi = () => store.set("adb.ui", ui);
 let sess = {n: 0, c: 0, streak: 0}, recent = [], cur = null, answered = false, onlySlips = false;
 let hintUsed = false;
@@ -557,7 +706,8 @@ let hintUsed = false;
 const FILTERS = {
   gaps: [["level", "Niveau", it => it.level], ["case", "Fall", it => it.case], ["type", "Wortart", it => it.type]],
   sent: [["case", "Fall", it => it.case], ["ttype", "Auslöser", it => it.ttype.replace(/ \(.*\)$/, "")]],
-  plural: [["article", "Genus", it => it.article], ["pattern", "Muster", it => it.pattern]]
+  plural: [["article", "Genus", it => it.article], ["pattern", "Muster", it => it.pattern]],
+  prep: [["group", "Übung", it => it.group], ["case", "Fall", it => it.case]]
 };
 const optLabel = (key, v) => key === "pattern" ? PLURAL_RULES[v][0] : v;
 
@@ -657,30 +807,52 @@ const caseCode = name => (Object.entries(CASES).find(([k, v]) => v === name) || 
 /* Nominative gaps: the noun in brackets is already in the nominative, so the
    article shown there is usually the answer as it is — say so plainly. */
 function nomTip(it) {
-  if (it.mode !== "gaps" || caseCode(it.case) !== "Nom") return "";
+  if (!isGapLike(it) || caseCode(it.case) !== "Nom") return "";
   const m = /^(der|die|das)\s+(.+)$/i.exec((it.noun || "").trim());
   if (!m) return "";
   const same = (it.answers[0] || "").toLowerCase() === m[1].toLowerCase();
   return same ? `Nominativ → die Klammer ist schon richtig: <b>${esc(m[1])}</b> ${esc(m[2])}. Nichts ändern.`
               : `Nominativ → gleicher Fall wie in der Klammer (${esc(m[1])} ${esc(m[2])}), nur das Wort davor anpassen.`;
 }
-function hintHtml(it) {
-  if (it.mode === "gaps") {
-    const q = it.hint && it.hint.frage ? `<p class="rc-q">${esc(it.hint.frage)} → <b style="color:${CASE_COL[it.case]}">${esc(it.case)}</b></p>` : "";
-    const t = nomTip(it);
-    return q + (t ? `<p class="rc-q nom">${t}</p>` : "") + ruleCardHtml(ruleKey(it), caseCode(it.case));
+/* Hinweis = jump to the matching table in Tabellen (with the case highlighted); second tap = Lösung. */
+function hintTarget(it) {
+  if (it.mode === "plural") return {id: "tPlural"};
+  if (isGapLike(it)) { const k = ruleKey(it) || "def"; return {id: "rc-" + k, rc: k, cs: caseCode(it.case)}; }
+  if (it.mode === "sent") {
+    if (/^Wechselpräposition: Zeit/.test(it.ttype)) return {id: "tZeit"};
+    if (/^Wechselpräposition/.test(it.ttype)) return {id: "tWechsel", row: it.trigger.split(" ")[0]};
+    return {id: "tFaelle", cs: caseCode(it.case)};
   }
-  if (it.mode === "sent") return ruleCardHtml(it.article === "bestimmt" ? "def" : "ein", caseCode(it.case));
-  return "";
+  if (/^Wechsel/.test(it.group)) return {id: "tWechsel", row: it.prep};
+  if (it.group === "Wo/Wohin/Woher") return {id: "tOrt"};
+  if (it.group === "Zeit") return {id: "tZeit"};
+  return {id: "tFaelle", cs: it.cs};
+}
+function renderRuleTables(t) {
+  document.querySelectorAll("#tables [data-rc]").forEach(el => {
+    el.id = "rc-" + el.dataset.rc;
+    el.innerHTML = ruleCardHtml(el.dataset.rc, t && t.rc === el.dataset.rc ? t.cs : "");
+  });
+}
+function markTables(t) {
+  renderRuleTables(t);
+  document.querySelectorAll("#tables .on").forEach(e => e.classList.remove("on"));
+  if (!t) return null;
+  let el = $(t.id);
+  if (t.rc) el.classList.add("on");
+  else if (t.id === "tFaelle" && t.cs) { el = document.querySelector(`.cb[data-case=${t.cs}]`); el.classList.add("on"); }
+  else if (t.row) { const tr = document.querySelector(`#wtab tr[data-k="${t.row}"]`); if (tr) tr.classList.add("on"); }
+  return el;
 }
 function showHint() {
   if (!cur || answered) return;
-  if (hintUsed || cur.mode === "plural") { grade("", true); return; }   // second tap (Plural: first tap) shows the solution
+  if (hintUsed) { grade("", true); return; }   // second tap shows the solution
   hintUsed = true;
-  $("hintBox").innerHTML = hintHtml(cur) || `<p>${esc(cur.case || "")}</p>`;
-  $("hintBox").hidden = false;
   $("hintBtn").textContent = "Lösung";
-  if ($("ans") && matchMedia("(pointer:fine)").matches) $("ans").focus({preventScroll: true});
+  const t = hintTarget(cur);
+  showTables(true, null, true);
+  const el = markTables(t);
+  (el || $(t.id)).scrollIntoView({block: "start"});
 }
 
 function renderCard(filled) {
@@ -693,18 +865,24 @@ function renderCard(filled) {
   $("ans").disabled = false; $("goBtn").disabled = false;
   const r = prog[it.id];
   const seen = r ? `${r.c}/${r.n} richtig` : "neu";
-  if (it.mode === "gaps") {
-    $("tag").innerHTML = `<b>${esc(it.level)}</b><span>${esc(it.topic)}</span><span class="count">${seen}</span>`;
+  if (isGapLike(it)) {
+    $("tag").innerHTML = `<b>${esc(it.kind === "dekl" ? "Deklination" : it.level)}</b><span>${esc(it.kind === "dekl" ? it.level + " · " + it.topic : it.topic)}</span><span class="count">${seen}</span>`;
     // the noun this gap belongs to, in the nominative, at the end of the sentence: "… Film? (der Film)"
     const nh = it.noun ? ` <span class="nh">(${esc(it.noun.replace(/^Bezugswort: /, "→ "))})</span>` : "";
     $("prompt").innerHTML = `<p class="sent">${esc(it.before)}${gapHtml(it, filled)}${esc(it.after)}${nh}</p><p class="en">${esc(it.english)}</p>`;
+  } else if (it.mode === "prep") {
+    const q = /^Wechsel: /.test(it.group) ? it.group.slice(9) : it.group === "Wo/Wohin/Woher" ? ((/^(wo|wohin|woher)\?/.exec(it.why) || ["Ort"])[0]) : it.group === "Zeit" ? "Zeit" : "Präposition";
+    $("tag").innerHTML = `<b>${esc(q)}</b><span>Präposition (+ Artikel)</span><span class="count">${seen}</span>`;
+    const g = filled ? `<span class="gap filled" style="color:${CASE_COL[it.case]}">${esc(it.answers[0])}</span>` : `<span class="gap">&nbsp;</span>`;
+    const nh = it.noun ? ` <span class="nh">(${esc(it.noun)})</span>` : "";
+    $("prompt").innerHTML = `<p class="sent">${esc(it.before)}${g}${esc(it.after)}${nh}</p><p class="en">${esc(it.english)}</p>`;
   } else if (it.mode === "sent") {
     $("tag").innerHTML = `<b>${esc(it.trigger)}</b><span>${esc(it.ttype)}</span><span class="count">${seen}</span>`;
     const en = (ui.enFirst || filled) ? `<p class="en">${esc(it.english)}</p>` : "";
     $("prompt").innerHTML = `<p class="sent">${esc(it.before)}${gapHtml(it, filled)}${esc(it.after)}</p>${en}<div class="hint"><span class="chip">${esc(it.noun)}${it.plural ? " (Pl.)" : ""}</span><span class="chip">${esc(it.article)}</span></div>`;
   } else {
     $("tag").innerHTML = `<b>Plural</b><span>${esc(it.english)}</span><span class="count">${seen}</span>`;
-    $("prompt").innerHTML = `<p class="big">${esc(it.article)} ${esc(it.singular)}</p><p class="sent">die ${filled ? `<span class="gap filled" style="color:var(--warn)">${esc(it.answers[0])}</span>` : `<span class="gap">&nbsp;</span>`}</p><button class="plink" type="button" data-goto="tPlural">Plural-Tabelle →</button>`;
+    $("prompt").innerHTML = `<p class="big">${esc(it.article)} ${esc(it.singular)}</p><p class="sent">die ${filled ? `<span class="gap filled" style="color:var(--warn)">${esc(it.answers[0])}</span>` : `<span class="gap">&nbsp;</span>`}</p>`;
   }
 }
 
@@ -720,6 +898,11 @@ function checkWord(user, ans) {
   if (a === ans || translit(a) === translit(ans)) return "exact";
   if (low(a) === low(ans) || low(translit(a)) === low(translit(ans))) return "case";
   return null;
+}
+function checkPrep(user, answers) {
+  const k = x => low(translit(norm(x)));
+  const i = answers.findIndex(x => k(x) === k(user));
+  return i < 0 ? null : i === 0 ? "exact" : "alt";
 }
 function checkSent(user, answers) {
   const a = norm(user), sp = a.indexOf(" ");
@@ -748,10 +931,13 @@ function grade(user, gaveUp) {
   const it = cur;
   let ok = false, notes = [], nomNote = "";
   if (!gaveUp) {
-    if (it.mode === "gaps") {
+    if (isGapLike(it)) {
       const r = checkWord(user, it.answers[0]); ok = !!r;
       if (r === "case" && it.type === "n-Deklination") notes.push(`Nomen schreibt man groß: „${it.answers[0]}“`);
       if (!r) nomNote = nomTip(it);
+    } else if (it.mode === "prep") {
+      const r = checkPrep(user, it.answers); ok = !!r;
+      if (r === "alt") notes.push(`Auch richtig. Andere Form: „${it.answers[0]}“`);
     } else if (it.mode === "sent") {
       const r = checkSent(user, it.answers); ok = !!r;
       if (r === "case") notes.push(`Achte auf die Großschreibung: „${it.answers[0]}“`);
@@ -773,7 +959,11 @@ function grade(user, gaveUp) {
   let h = ok ? `<p class="verdict ok">Richtig!</p>` : `<p class="verdict bad">${gaveUp ? "Lösung" : "Leider falsch"}${!gaveUp && user ? ` <span style="color:var(--mute);font-weight:500">(du: ${esc(norm(user))})</span>` : ""}</p>`;
   notes.forEach(n => h += `<p class="note">${esc(n)}</p>`);
   if (nomNote) h += `<p class="note">${nomNote}</p>`;
-  if (it.mode === "gaps") {
+  if (it.mode === "prep" && it.kind === "prep") {
+    h += `<p><b style="color:${CASE_COL[it.case]}">${esc(it.answers[0])}</b> · ${esc(it.prep)} + ${esc(it.case)}${hintUsed ? ` <span style="color:var(--mute)">(mit Hinweis)</span>` : ""}</p>`;
+    if (it.why) h += `<p class="why"><b>Regel:</b> ${esc(it.why)}</p>`;
+    if (it.answers.length > 1) h += `<p class="why">Auch möglich: ${it.answers.slice(1).map(esc).join(" / ")}</p>`;
+  } else if (isGapLike(it)) {
     h += `<p><b style="color:${CASE_COL[it.case]}">${esc(it.answers[0])}</b> · ${esc(describe(it))}${hintUsed ? ` <span style="color:var(--mute)">(mit Hinweis)</span>` : ""}</p>${it.hint && it.hint.regel ? `<p class="why"><b>Regel:</b> ${esc(it.hint.regel)}</p>` : ""}<p class="why"><b>Grund:</b> ${esc(it.reason)}</p>`;
   } else if (it.mode === "sent") {
     h += `<p><b style="color:${CASE_COL[it.case]}">${esc(it.case)}</b> ← ${esc(it.trigger)} (${esc(it.ttype)})</p>`;
@@ -791,8 +981,8 @@ function next() {
   cur = pick(); answered = false;
   $("fb").classList.remove("on"); $("fb").innerHTML = "";
   $("ans").value = ""; $("ans").readOnly = false; $("goBtn").textContent = "Prüfen";
-  hintUsed = false; $("hintBox").hidden = true; $("hintBox").innerHTML = "";
-  $("hintBtn").hidden = !cur; $("hintBtn").textContent = cur && cur.mode === "plural" ? "Lösung" : "Hinweis";   // Plural: rules live in the Tabellen tab
+  hintUsed = false;
+  $("hintBtn").hidden = !cur; $("hintBtn").textContent = "Hinweis";
   renderCard(false);
   if (cur && matchMedia("(pointer:fine)").matches) $("ans").focus({preventScroll: true});
 }
@@ -838,9 +1028,10 @@ function renderStats() {
     $("heatTitle").textContent = "Schwachstellen";
     $("heatSub").textContent = "Trefferquote nach Fall und Genus. Die Linie: grün gut, gold mittel, rot üben.";
     const g = agg(items, it => it.case + "|" + it.gn);
-    const cols = m === "gaps" ? ["m", "f", "n", "pl", "-"] : ["m", "f", "n", "pl"];
+    const cols = m === "sent" ? ["m", "f", "n", "pl"] : ["m", "f", "n", "pl", "-"];
     $("heat").innerHTML = `<table class="heat"><tr><th></th>${cols.map(s => `<th title="${SLOT[s]}">${SLOT_SHORT[s]}</th>`).join("")}</tr>${CASE_LIST.map(c => `<tr><th class="c"><span class="dot" style="background:${CASE_COL[c]}"></span>${c.slice(0, 3)}</th>${cols.map(s => heatCell(g.get(c + "|" + s), CASE_COL[c])).join("")}</tr>`).join("")}</table>`;
     if (m === "gaps") { $("barsTitle").textContent = "Nach Wortart"; $("bars").innerHTML = barsHtml(agg(items, it => it.type), k => k); }
+    else if (m === "prep") { $("barsTitle").textContent = "Nach Übung"; $("bars").innerHTML = barsHtml(agg(items, it => it.group), k => k); }
     else { $("barsTitle").textContent = "Nach Auslöser"; $("bars").innerHTML = barsHtml(agg(items, it => it.ttype.replace(/ \(.*\)$/, "")), k => k); }
   }
   const byId = new Map(items.map(it => [it.id, it]));
@@ -865,12 +1056,12 @@ function showErrs(prefix) {
 }
 
 function applyNew(t, from, quiet, note) {
-  const before = {gaps: D.gaps.length, sent: D.sent.length, plural: D.plural.length};
-  const hadCards = before.gaps + before.sent + before.plural > 0;
+  const before = {gaps: D.gaps.length, sent: D.sent.length, plural: D.plural.length, prep: D.prep.length};
+  const hadCards = before.gaps + before.sent + before.plural + before.prep > 0;
   const when = new Date().toLocaleDateString("de-DE", {day: "numeric", month: "short"}) + " " + new Date().toLocaleTimeString("de-DE", {hour: "2-digit", minute: "2-digit"});
   useTexts(t, from, when);
   store.set("adb.corpus", {t, from, at: when});
-  const diff = ["gaps", "sent", "plural"].map(k => D[k].length - before[k]);
+  const diff = ["gaps", "sent", "plural", "prep"].map(k => D[k].length - before[k]);
   const added = diff.reduce((a, b) => a + b, 0);
   if (quiet && (!hadCards || !added) && !loadErrs.length) { showErrs(""); renderFilters(); renderStats(); if (!cur) next(); return; }
   showErrs((hadCards ? (added > 0 ? `+${added} neue Karten. ` : added < 0 ? `${added} Karten entfernt. ` : "Schon aktuell. ") : "") + (note ? note + " " : "") + (loadErrs.length ? `${loadErrs.length} Zeile(n) übersprungen:` : ""));
@@ -898,11 +1089,12 @@ async function fetchText(name) {
 async function sync(quiet) {
   $("syncBtn").disabled = true; $("syncBtn").textContent = "…";
   try {
-    const [b1c1, sent, plural] = await Promise.all([fetchText(FILES.b1c1), fetchText(FILES.sent), fetchText(FILES.plural)]);
+    const opt = n => fetchText(n).catch(() => ({t: "", monthly: false}));   // newer files: don't block the rest
+    const [b1c1, sent, plural, prep, adj] = await Promise.all([fetchText(FILES.b1c1), fetchText(FILES.sent), fetchText(FILES.plural), opt(FILES.prep), opt(FILES.adj)]);
     const note = (!quiet && !b1c1.monthly && !sent.monthly && !plural.monthly) ? `Für ${monthPrefix().slice(7, -1)} gibt es noch keinen Monatsordner – Standard-Korpus aktiv.` : "";
-    applyNew({b1c1: b1c1.t, sent: sent.t, plural: plural.t}, "GitHub", quiet, note);
+    applyNew({b1c1: b1c1.t, sent: sent.t, plural: plural.t, prep: prep.t, adj: adj.t}, "GitHub", quiet, note);
   } catch (e) {
-    const empty = !(D.gaps.length + D.sent.length + D.plural.length);
+    const empty = !total();
     if (empty) $("corpusInfo").textContent = "Kein Korpus geladen";
     if (!quiet || empty) showErrs(`Sync nicht möglich (offline, oder diese Seite darf GitHub nicht erreichen). ${empty ? "Noch kein Korpus gespeichert." : "Die gespeicherte Kopie bleibt aktiv."} Alternative: Dateien unten laden.`);
   }
@@ -915,14 +1107,17 @@ $("fileIn").addEventListener("change", async e => {
   let n = 0;
   for (const f of e.target.files) {
     const txt = await f.text(), head = txt.split("\n")[0];
-    if (/\bgerman\b/.test(head) && /\blevel\b/.test(head)) { t.b1c1 = txt; n++; }
+    if (/\bgroup\b/.test(head) && /\bprep\b/.test(head)) { t.prep = txt; n++; }
+    else if (/\bgerman\b/.test(head) && /\blevel\b/.test(head)) { if (/adjective/i.test(f.name)) t.adj = txt; else t.b1c1 = txt; n++; }
     else if (/\btrigger\b/.test(head)) { t.sent = txt; n++; }
     else if (/\bpattern\b/.test(head)) { t.plural = txt; n++; }
   }
   if (n) applyNew(t, "Datei"); else showErrs("Keine passende TSV-Datei erkannt (Kopfzeile prüfen).");
   e.target.value = "";
 });
-function showTables(on, anchor) {
+function showTables(on, anchor, fromHint) {
+  if (!on || !fromHint) markTables(null);
+  $("backBar").hidden = !(on && fromHint);
   document.querySelector("main").classList.toggle("tables-on", on);
   document.querySelector(".grid").classList.toggle("tables-wide", on);   // use the full width, hide the stats sidebar
   $("tables").hidden = !on;
@@ -932,8 +1127,18 @@ function showTables(on, anchor) {
 document.querySelector(".tabs").addEventListener("click", e => {
   const t = e.target.closest(".tab"); if (!t) return;
   if (t.dataset.view === "tables") { showTables(true); return; }
-  showTables(false); setMode(t.dataset.mode);
+  const open = !$("tables").hidden;
+  showTables(false);
+  if (open && t.dataset.mode === ui.mode && cur) { backToCard(); return; }   // same exercise: keep the current card
+  setMode(t.dataset.mode);
 });
+function backToCard() {
+  showTables(false);
+  document.querySelector(".tabs").scrollIntoView({block: "start"});
+  if (!answered && matchMedia("(pointer:fine)").matches) $("ans").focus({preventScroll: true});
+}
+$("backBtn").addEventListener("click", backToCard);
+$("tables").addEventListener("click", e => { const g = e.target.closest("[data-goto]"); if (g) $(g.dataset.goto).scrollIntoView({block: "start"}); });
 $("prompt").addEventListener("click", e => { const g = e.target.closest("[data-goto]"); if (g) showTables(true, g.dataset.goto); });
 $("frow").addEventListener("change", e => {
   const el = e.target;
@@ -964,7 +1169,8 @@ $("resetNo").addEventListener("click", () => { $("resetAsk").hidden = true; });
 $("resetYes").addEventListener("click", () => { prog = {}; slips = []; saveProg(); $("resetAsk").hidden = true; renderStats(); renderCard(answered); });
 
 if (loadErrs.length) showErrs(`${loadErrs.length} Zeile(n) im Korpus übersprungen:`);
-if (D.gaps.length + D.sent.length + D.plural.length) {
+renderRuleTables(null);
+if (total()) {
   setMode(D[ui.mode] ? ui.mode : "gaps");
 } else {
   ui.mode = D[ui.mode] ? ui.mode : "gaps";
@@ -973,7 +1179,7 @@ if (D.gaps.length + D.sent.length + D.plural.length) {
   $("ans").disabled = true; $("goBtn").disabled = true;
 }
 if (navigator.onLine !== false) sync(true);
-else if (!(D.gaps.length + D.sent.length + D.plural.length)) {
+else if (!total()) {
   $("corpusInfo").textContent = "Offline";
   showErrs("Offline und noch kein Korpus gespeichert. Unten TSV-Dateien laden oder online neu öffnen.");
 }
