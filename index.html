@@ -148,7 +148,6 @@ main.tables-on .filters,main.tables-on .card,main.tables-on .sess,.grid.tables-w
 .pt td{padding:9px 12px;border-top:1px solid var(--line);vertical-align:top}
 .pt td.pe{font:600 18px "Barlow Semi Condensed",Barlow,sans-serif;color:var(--warn);white-space:nowrap}
 .pt td.pe small{display:block;font:400 12px Barlow,sans-serif;color:var(--mute)}
-}
 .pt td.ex{color:var(--mute);white-space:nowrap}
 .pt td.ex span{display:block}
 @media(max-width:600px){
@@ -160,6 +159,10 @@ main.tables-on .filters,main.tables-on .card,main.tables-on .sess,.grid.tables-w
   .pt td.ex{white-space:normal;font-size:13px}
   .pt td.ex span{display:inline}
   .pt td.ex span+span::before{content:" · "}
+}
+.faust{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;background:#f3c76a14;border:1px solid #f3c76a55;border-radius:14px;padding:10px 14px;margin:0 0 10px;font-size:15px}
+.faust b{color:var(--warn);font:600 17px "Barlow Semi Condensed",Barlow,sans-serif;width:100%}
+.faust i{font-style:normal;font-weight:600}.faust i.g-der{color:var(--nom)}.faust i.g-die{color:var(--akk)}.faust i.g-das{color:var(--dat)}
 .plink{background:none;border:0;color:var(--mute);text-decoration:underline;cursor:pointer;font-size:14px;padding:6px 0;margin-top:2px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
@@ -237,6 +240,7 @@ main.tables-on .filters,main.tables-on .card,main.tables-on .sess,.grid.tables-w
 
     <h2 id="tPlural">Plural: die Muster</h2>
     <p class="sub">Der Artikel im Plural ist immer <b>die</b>. Dativ Plural: + -n (den Kindern), außer bei Plural auf -s oder -n.</p>
+    <div class="faust"><b>Faustregeln</b><span><i class="g-die">die</i> → fast immer -(e)n</span><span><i class="g-der">der</i> → meist -e (oft mit ¨)</span><span><i class="g-das">das</i> → -e oder -er</span><span><i>Fremdwort</i> → -s</span></div>
     <div class="tw"><table class="pt">
       <thead><tr><th>Plural</th><th>Typisch für</th><th>Beispiele</th></tr></thead>
       <tbody>
@@ -251,7 +255,6 @@ main.tables-on .filters,main.tables-on .card,main.tables-on .sess,.grid.tables-w
         <tr><td class="pe">-s</td><td>Fremdwörter, Wörter auf Vokal (außer -e), Abkürzungen, Namen</td><td class="ex"><span>Auto → Autos</span><span>Hotel → Hotels</span><span>Park → Parks</span><span>LKW → LKWs</span></td></tr>
       </tbody>
     </table></div>
-    <p class="sub"><b>Faustregeln:</b> die → fast immer -(e)n · der → meist -e (oft mit ¨) · das → -e oder -er · Fremdwort → -s</p>
   </section>
 </main>
 
