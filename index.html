@@ -66,6 +66,15 @@ select{min-height:44px;font-size:16px;border-radius:10px;border:1px solid var(--
 .sent .nh{color:var(--mute);font-size:.8em;white-space:nowrap}
 .hintbox{margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--bg);border:1px dashed var(--line);font-size:15px}
 .hintbox p{margin:2px 0}
+.hintbox .rc-t{margin:0 0 6px}
+.rc-wrap{overflow-x:auto}
+.rc{border-collapse:collapse;font-size:14px;width:100%;font-variant-numeric:tabular-nums}
+.rc th,.rc td{padding:3px 6px;text-align:left;white-space:nowrap}
+.rc thead th{color:var(--mute);font-weight:500;font-size:12px}
+.rc tbody th{color:var(--mute);font-weight:500}
+.rc tr.hi{background:#f3ece614;outline:1px solid var(--line)}
+.rc tr.hi th{color:var(--ink);font-weight:600}
+
 .hintbox .c-Nom{color:var(--nom)}.hintbox .c-Akk{color:var(--akk)}.hintbox .c-Dat{color:var(--dat)}.hintbox .c-Gen{color:var(--gen)}
 .gap.filled{border-color:currentColor;font-weight:600}
 .en{color:var(--mute);margin:0 0 4px;font-size:16px}
@@ -503,15 +512,61 @@ function gapHtml(it, filled) {
   if (filled) return `<span class="gap filled" style="color:${CASE_COL[it.case] || "var(--ink)"}">${esc(it.answers[0])}</span>`;
   return `<span class="gap">${it.base ? `<i>${esc(it.base)}</i>` : "&nbsp;"}</span>`;
 }
+/* Hinweis = one rule card per type (factorized): a compact endings table, with the
+   gap's case highlighted. The gender comes from the noun shown after the sentence. */
+const C4 = ["Nominativ", "Akkusativ", "Dativ", "Genitiv"], CK = ["Nom", "Akk", "Dat", "Gen"];
+const RULE_CARDS = {
+  def: {title: "Bestimmter Artikel", sub: "der, die, das", cols: ["m", "f", "n", "Pl"],
+    rows: [["der", "die", "das", "die"], ["den", "die", "das", "die"], ["dem", "der", "dem", "den"], ["des", "der", "des", "der"]]},
+  ein: {title: "ein-Wörter", sub: "ein, kein, mein, dein, sein, ihr, unser, euer", cols: ["m", "f", "n", "Pl"],
+    rows: [["kein", "keine", "kein", "keine"], ["keinen", "keine", "kein", "keine"], ["keinem", "keiner", "keinem", "keinen"], ["keines", "keiner", "keines", "keiner"]],
+    note: "Nominativ m/n und Akkusativ n: keine Endung"},
+  dies: {title: "der-Wörter", sub: "dieser, jeder, welcher, alle … (Endungen wie der/die/das)", cols: ["m", "f", "n", "Pl"],
+    rows: [["dieser", "diese", "dieses", "diese"], ["diesen", "diese", "dieses", "diese"], ["diesem", "dieser", "diesem", "diesen"], ["dieses", "dieser", "dieses", "dieser"]]},
+  schwach: {title: "Adjektiv mit bestimmtem Artikel", sub: "nach der/die/das, dieser, jeder … (schwach)", cols: ["m", "f", "n", "Pl"],
+    rows: [["-e", "-e", "-e", "-en"], ["-en", "-e", "-e", "-en"], ["-en", "-en", "-en", "-en"], ["-en", "-en", "-en", "-en"]],
+    note: "Der Artikel zeigt den Fall, das Adjektiv nimmt fast immer -en"},
+  gemischt: {title: "Adjektiv mit unbestimmtem Artikel", sub: "nach ein, kein, mein, sein … (gemischt)", cols: ["m", "f", "n", "Pl"],
+    rows: [["-er", "-e", "-es", "-en"], ["-en", "-e", "-es", "-en"], ["-en", "-en", "-en", "-en"], ["-en", "-en", "-en", "-en"]],
+    note: "Wo „ein“ keine Endung hat, zeigt das Adjektiv den Fall (-er, -es)"},
+  stark: {title: "Adjektiv ohne Artikel", sub: "kein Artikel davor (stark)", cols: ["m", "f", "n", "Pl"],
+    rows: [["-er", "-e", "-es", "-e"], ["-en", "-e", "-es", "-e"], ["-em", "-er", "-em", "-en"], ["-en", "-er", "-en", "-er"]],
+    note: "Das Adjektiv übernimmt die Endung des Artikels (Ausnahme: Genitiv m/n -en)"},
+  ndekl: {title: "n-Deklination", sub: "maskuline Nomen auf -e, -ent, -ist, -ant … (der Kollege, der Student)", cols: ["Singular", "Plural"],
+    rows: [["der Kollege", "die Kollegen"], ["den Kollegen", "die Kollegen"], ["dem Kollegen", "den Kollegen"], ["des Kollegen", "der Kollegen"]],
+    note: "Außer im Nominativ Singular immer -(e)n"},
+  rel: {title: "Relativpronomen", sub: "Genus/Zahl vom Nomen davor, Fall aus dem Nebensatz", cols: ["m", "f", "n", "Pl"],
+    rows: [["der", "die", "das", "die"], ["den", "die", "das", "die"], ["dem", "der", "dem", "denen"], ["dessen", "deren", "dessen", "deren"]],
+    note: "Wie der bestimmte Artikel, außer Dativ Pl. und Genitiv"},
+  pron: {title: "Personalpronomen", sub: "", cols: ["ich", "du", "er", "sie", "es", "wir", "ihr", "sie/Sie"],
+    rows: [["ich", "du", "er", "sie", "es", "wir", "ihr", "sie"], ["mich", "dich", "ihn", "sie", "es", "uns", "euch", "sie"], ["mir", "dir", "ihm", "ihr", "ihm", "uns", "euch", "ihnen"], null], short: true},
+  refl: {title: "Reflexivpronomen", sub: "", cols: ["ich", "du", "er/sie/es", "wir", "ihr", "sie/Sie"],
+    rows: [null, ["mich", "dich", "sich", "uns", "euch", "sich"], ["mir", "dir", "sich", "uns", "euch", "sich"], null], short: true}
+};
+function ruleKey(it) {
+  const t = it.type, b = (it.base || "").toLowerCase();
+  if (/^Adjektiv/.test(t)) {
+    const m = /^Adjektiv-(schwach|gemischt|stark)$/.exec(t);
+    if (m) return m[1];
+    const k = it.hint && /bestimmter Artikel|wie der/.test(it.hint.regel || "") ? "schwach" : it.hint && /unbestimmter|wie ein/.test(it.hint.regel || "") ? "gemischt" : "stark";
+    return k;
+  }
+  if (t === "Artikel" || t === "Possessiv" || t === "Demonstrativ") return b === "der" ? "def" : EIN_WORDS.test(b) ? "ein" : "dies";
+  return {"n-Deklination": "ndekl", "Relativpronomen": "rel", "Pronomen": "pron", "Reflexiv": "refl"}[t] || "";
+}
+function ruleCardHtml(key, cs) {
+  const c = RULE_CARDS[key]; if (!c) return "";
+  const hi = CK.indexOf(cs);
+  const rows = c.rows.map((r, i) => r ? `<tr class="${i === hi ? "hi" : ""}"><th>${c.short ? C4[i].slice(0, 3) + "." : C4[i]}</th>${r.map(x => `<td>${esc(x)}</td>`).join("")}</tr>` : "").join("");
+  return `<p class="rc-t"><b>${esc(c.title)}</b>${c.sub ? ` <span class="why">· ${esc(c.sub)}</span>` : ""}</p>
+    <div class="rc-wrap"><table class="rc"><thead><tr><th></th>${c.cols.map(x => `<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div>
+    ${c.note ? `<p class="why">${esc(c.note)}</p>` : ""}`;
+}
 function showHint() {
-  if (!cur || answered || cur.mode !== "gaps" || !cur.hint) return;
+  if (!cur || answered || cur.mode !== "gaps") return;
   if (hintUsed) { grade("", true); return; }          // second tap: show the solution
   hintUsed = true;
-  const h = cur.hint;
-  $("hintBox").innerHTML =
-    `<p><b>Fall:</b> <span class="c-${h.cs}">${esc(h.fall)}</span>${h.frage ? ` <span class="why">– ${esc(h.frage)}</span>` : ""}</p>` +
-    (h.nomen ? `<p><b>Nomen:</b> ${esc(h.nomen)}</p>` : "") +
-    (h.regel ? `<p><b>Regel:</b> ${esc(h.regel)}</p>` : "");
+  $("hintBox").innerHTML = ruleCardHtml(ruleKey(cur), (Object.entries(CASES).find(([k, v]) => v === cur.case) || [])[0]) || `<p>${esc(cur.case)}</p>`;
   $("hintBox").hidden = false;
   $("hintBtn").textContent = "Lösung";
   if ($("ans") && matchMedia("(pointer:fine)").matches) $("ans").focus({preventScroll: true});
